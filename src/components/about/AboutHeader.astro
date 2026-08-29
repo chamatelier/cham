@@ -6,26 +6,29 @@ const locale = Astro.currentLocale ?? 'vi';
 
 <section class="app-layout">
 	<nav
-		class="text-muted-foreground mb-4 flex gap-2 text-xl"
+		class="text-muted-foreground mb-4 flex gap-2 text-sm sm:text-base font-serif"
 		aria-label="Breadcrumb"
 	>
 		<a
 			href={getRelativeLocaleUrl(locale, "")}
-			class="hover:text-accent transition-colors"
+			class="hover:text-[#b45309] transition-colors"
 			>Trang chủ</a
 		>
 		<span>/</span>
-		<span class="text-foreground font-medium">Giới thiệu</span>
+		<span class="text-stone-900 font-medium">Giới thiệu</span>
 	</nav>
 	<div class="space-y-4">
+		<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+			CÂU CHUYỆN & SỨ MỆNH
+		</span>
 		<h1
-			class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
+			class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
+			style="font-family: var(--font-serif-heading), Georgia, serif;"
 		>
-			Giới thiệu về ISD VIETNAM
+			Giới thiệu về Chạm Atelier
 		</h1>
-		<p class="text-muted-foreground max-w-3xl text-xl leading-relaxed">
-			Đồng hành cùng doanh nghiệp Việt trên con đường chuẩn hóa chất lượng, tối
-			ưu vận hành và tự tin bước ra thế giới.
+		<p class="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+			Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.
 		</p>
 	</div>
 </section>

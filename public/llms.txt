@@ -1,17 +1,20 @@
-# ISD VIETNAM
+# Chạm Atelier
 
-CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM (ISD) là đơn vị chuyên nghiệp với hơn 10 năm kinh nghiệm hoạt động trong lĩnh vực đào tạo, tư vấn và xây dựng hệ thống quản lý theo các tiêu chuẩn quốc tế (ISO 9001, ISO 14001, ISO 45001, ISO 22000...) cũng như các tiêu chuẩn khắt khe về trách nhiệm xã hội (BSCI, SMETA, RBA,...), phát triển bền vững & chuỗi hành trình sản phẩm (GRS, RCS, FSC COC/FM, PEFC COC/FM...). Đồng thời, chúng tôi tự hào là đối tác chiến lược hàng đầu hỗ trợ các doanh nghiệp nâng cao năng lực, chuẩn bị kỹ lưỡng cho các kỳ nghiệm xưởng của Khách hàng và Bên thứ ba.
+Chạm Atelier là đơn vị tiên phong cung cấp giải pháp trọn gói: thiết kế sáng tạo, in ấn chuyên nghiệp, quà tặng văn hóa VIP và các sản phẩm thủ công nghệ thuật decor mang tinh thần Việt đương đại. Chúng tôi liên kết chặt chẽ cùng các nghệ nhân tại các làng nghề truyền thống trứ danh (Sơn mài Hạ Thái, Gốm Bát Tràng, Khảm trai Chuôn Ngọ, Lụa Vạn Phúc, Mây tre đan Phú Vinh, Mộc Duyên Thái) để kiến tạo nên những tác phẩm tinh xảo, giàu giá trị văn hóa và để lại dấu ấn sâu sắc.
 
-## Services & Intro
+## Hệ sinh thái & Dịch vụ
 
-- [Services](https://isdvietnam.vn/services): Thông tin chi tiết các dịch vụ tư vấn và đào tạo hệ thống quản lý (ISO 9001, ISO 14001, ISO 45001), trách nhiệm xã hội, phát triển bền vững & chuỗi hành trình sản phẩm lâm nghiệp (GRS, RCS, FSC, PEFC, BSCI, SMETA) và hỗ trợ nghiệm xưởng (Audit Prep).
-- [Introduction](https://isdvietnam.vn/about): Tầm nhìn, Sứ mệnh, Giá trị cốt lõi và hồ sơ năng lực của ISD VIETNAM.
-- [Projects](https://isdvietnam.vn/projects): Các dự án tư vấn, nghiệm xưởng tiêu biểu đã triển khai thành công cho các đối tác, nhà máy trên toàn quốc.
-- [Contact](https://isdvietnam.vn/contact): Gửi thông tin đăng ký tư vấn trực tuyến và thông tin liên hệ văn phòng ISD (Hotline: 0948.951.333, Email: isd.vn.ltd@gmail.com).
+- [Sản phẩm & Chế tác](https://chamatelier.vn/products): Các bộ sưu tập quà tặng văn hóa VIP, đồ gốm mộc, sơn mài khảm trai và mây tre đan thủ công.
+- [Giới thiệu](https://chamatelier.vn/about): Tầm nhìn, Sứ mệnh, Giá trị cốt lõi và Câu chuyện thương hiệu Chạm Atelier.
+- [Khách hàng & Dự án](https://chamatelier.vn/projects): Các dự án may đo quà tặng văn hóa cho đối tác chiến lược (Mầm Distillery, Vinacontrol & Upgrade, Urban Home...).
+- [Liên hệ](https://chamatelier.vn/contact): Tư vấn đặt hàng quà tặng doanh nghiệp (Hotline: (+84) 838.340.904, Email: chamatelierforwork@gmail.com, Địa chỉ: 186 Kim Ngưu, Bạch Mai, Hà Nội).
 
 ## Site map
 
-- [Services](https://isdvietnam.vn/services)
-- [About](https://isdvietnam.vn/about)
-- [Projects](https://isdvietnam.vn/projects)
-- [Contact](https://isdvietnam.vn/contact)
+- [Trang chủ](https://chamatelier.vn/)
+- [Giới thiệu](https://chamatelier.vn/about)
+- [Sản phẩm](https://chamatelier.vn/products)
+- [Bài viết & Câu chuyện di sản](https://chamatelier.vn/news)
+- [Khách hàng & Dự án](https://chamatelier.vn/projects)
+- [Liên hệ](https://chamatelier.vn/contact)
+
