@@ -3,7 +3,7 @@ interface Props {
 	phoneNumber?: string;
 }
 
-const { phoneNumber = "0948951333" } = Astro.props;
+const { phoneNumber = '0948951333' } = Astro.props;
 const zaloUrl = `https://zalo.me/${phoneNumber}`;
 const phoneUrl = `tel:${phoneNumber}`;
 ---
@@ -38,7 +38,8 @@ const phoneUrl = `tel:${phoneNumber}`;
 				<span
 					class="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75"
 				></span>
-				<span class="relative inline-flex h-2 w-2 rounded-full bg-blue-500"
+				<span
+					class="relative inline-flex h-2 w-2 rounded-full bg-blue-500"
 				></span>
 			</span>
 			Chat Zalo: {phoneNumber}
@@ -50,12 +51,10 @@ const phoneUrl = `tel:${phoneNumber}`;
 		>
 			<div
 				class="animate-pulse-slow absolute inset-0 rounded-full bg-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.4)]"
-			>
-			</div>
+			></div>
 			<div
 				class="absolute -inset-1 animate-ping rounded-full bg-blue-400/25 [animation-duration:3s]"
-			>
-			</div>
+			></div>
 
 			<div
 				class="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-[#0068FF] to-[#00B2FE] text-white shadow-lg transition-all duration-300 ease-out group-hover:scale-110 group-hover:rotate-[360deg] group-hover:shadow-[0_0_25px_rgba(0,104,255,0.6)] sm:h-14 sm:w-14"
@@ -88,7 +87,8 @@ const phoneUrl = `tel:${phoneNumber}`;
 				<span
 					class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
 				></span>
-				<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"
+				<span
+					class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"
 				></span>
 			</span>
 			Gọi ngay: {phoneNumber}
@@ -100,12 +100,10 @@ const phoneUrl = `tel:${phoneNumber}`;
 		>
 			<div
 				class="animate-pulse-slow absolute inset-0 rounded-full bg-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.4)]"
-			>
-			</div>
+			></div>
 			<div
 				class="absolute -inset-1 animate-ping rounded-full bg-emerald-400/25 [animation-duration:3s]"
-			>
-			</div>
+			></div>
 
 			<div
 				class="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 text-white shadow-lg transition-all duration-300 ease-out group-hover:scale-110 group-hover:rotate-12 group-hover:shadow-[0_0_25px_rgba(16,185,129,0.6)] sm:h-14 sm:w-14"
@@ -127,18 +125,18 @@ const phoneUrl = `tel:${phoneNumber}`;
 </div>
 
 <style>
-	@keyframes pulse-slow {
-		0%,
-		100% {
-			transform: scale(1);
-			opacity: 0.8;
-		}
-		50% {
-			transform: scale(1.12);
-			opacity: 0.4;
-		}
+@keyframes pulse-slow {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.8;
 	}
-	.animate-pulse-slow {
-		animation: pulse-slow 2.5s infinite ease-in-out;
+	50% {
+		transform: scale(1.12);
+		opacity: 0.4;
 	}
+}
+.animate-pulse-slow {
+	animation: pulse-slow 2.5s infinite ease-in-out;
+}
 </style>

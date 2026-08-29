@@ -1,17 +1,17 @@
-import { defineAstroPaperConfig } from "./src/types/config";
+import { defineAstroPaperConfig } from './src/types/config';
 
 export default defineAstroPaperConfig({
 	site: {
-		url: "https://bamboocraft.vn/",
-		title: "BAMBOO CRAFT",
+		url: 'https://bamboocraft.vn/',
+		title: 'BAMBOO CRAFT',
 		description:
-			"Giỏ tre thủ công cao cấp. Thân thiện môi trường – Tinh tế & bền đẹp.",
-		author: "BAMBOO CRAFT",
-		profile: "https://bamboocraft.vn",
-		ogImage: "logo.png",
-		lang: "vi",
-		timezone: "Asia/Ho_Chi_Minh",
-		dir: "ltr",
+			'Giỏ tre thủ công cao cấp. Thân thiện môi trường – Tinh tế & bền đẹp.',
+		author: 'BAMBOO CRAFT',
+		profile: 'https://bamboocraft.vn',
+		ogImage: 'logo.png',
+		lang: 'vi',
+		timezone: 'Asia/Ho_Chi_Minh',
+		dir: 'ltr',
 	},
 	posts: {
 		perPage: 6,
@@ -29,9 +29,9 @@ export default defineAstroPaperConfig({
 		},
 		search: false,
 	},
-	socials: [{ name: "mail", url: "mailto:isd.vn.ltd@gmail.com" }],
+	socials: [{ name: 'mail', url: 'mailto:isd.vn.ltd@gmail.com' }],
 	shareLinks: [
-		{ name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
-		{ name: "mail", url: "mailto:?subject=Xem%20trang%20nay&body=" },
+		{ name: 'facebook', url: 'https://www.facebook.com/sharer.php?u=' },
+		{ name: 'mail', url: 'mailto:?subject=Xem%20trang%20nay&body=' },
 	],
 });

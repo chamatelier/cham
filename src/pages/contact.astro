@@ -1,11 +1,11 @@
 ---
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
-import Layout from "@/layouts/Layout.astro";
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Layout from '@/layouts/Layout.astro';
 
 // Contact Page Sections
-import ContactHeader from "@/components/contact/ContactHeader.astro";
-import ContactSection from "@/components/contact/ContactSection.astro";
+import ContactHeader from '@/components/contact/ContactHeader.astro';
+import ContactSection from '@/components/contact/ContactSection.astro';
 ---
 
 <Layout
@@ -23,33 +23,33 @@ import ContactSection from "@/components/contact/ContactSection.astro";
 </Layout>
 
 <script>
-	function setupContactForm() {
-		const form = document.querySelector(
-			"#contact-consult-form"
-		) as HTMLFormElement;
-		const successState = document.querySelector("#form-success");
-		const resetBtn = document.querySelector("#reset-form-btn");
+function setupContactForm() {
+	const form = document.querySelector(
+		'#contact-consult-form',
+	) as HTMLFormElement;
+	const successState = document.querySelector('#form-success');
+	const resetBtn = document.querySelector('#reset-form-btn');
 
-		if (!form || !successState || !resetBtn) return;
+	if (!form || !successState || !resetBtn) return;
 
-		form.addEventListener("submit", e => {
-			e.preventDefault();
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
 
-			// Simulate form submission
-			form.classList.add("hidden");
-			successState.classList.remove("hidden");
-		});
+		// Simulate form submission
+		form.classList.add('hidden');
+		successState.classList.remove('hidden');
+	});
 
-		resetBtn.addEventListener("click", () => {
-			successState.classList.add("hidden");
-			form.classList.remove("hidden");
-			form.reset();
-		});
-	}
+	resetBtn.addEventListener('click', () => {
+		successState.classList.add('hidden');
+		form.classList.remove('hidden');
+		form.reset();
+	});
+}
 
-	// Setup on page load
-	setupContactForm();
+// Setup on page load
+setupContactForm();
 
-	// Setup after Astro ClientRouter swap
-	document.addEventListener("astro:after-swap", setupContactForm);
+// Setup after Astro ClientRouter swap
+document.addEventListener('astro:after-swap', setupContactForm);
 </script>

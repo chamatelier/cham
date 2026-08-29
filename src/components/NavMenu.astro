@@ -1,5 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
 interface Props {
 	locale: string;
@@ -9,19 +9,47 @@ interface Props {
 const { locale, currentPath } = Astro.props;
 
 const isActive = (path: string) => {
-	const currentPathArray = currentPath.split("/").filter(p => p.trim());
-	const pathArray = path.split("/").filter(p => p.trim());
+	const currentPathArray = currentPath.split('/').filter((p) => p.trim());
+	const pathArray = path.split('/').filter((p) => p.trim());
 	return currentPath === path || currentPathArray[0] === pathArray[0];
 };
 
 const navItems = [
-	{ label: "Trang chủ", href: getRelativeLocaleUrl(locale, ""), active: currentPath === "/" || currentPath === "" },
-	{ label: "Giới thiệu", href: getRelativeLocaleUrl(locale, "about"), active: isActive("/about") },
-	{ label: "Dịch vụ", href: getRelativeLocaleUrl(locale, "services"), active: isActive("/services") },
-	{ label: "Dự án", href: getRelativeLocaleUrl(locale, "projects"), active: isActive("/projects") },
-	{ label: "Đối tác", href: getRelativeLocaleUrl(locale, "") + "#customers", active: false },
-	{ label: "Tài liệu & Tin tức", href: getRelativeLocaleUrl(locale, "news"), active: isActive("/news") },
-	{ label: "Liên hệ", href: getRelativeLocaleUrl(locale, "contact"), active: isActive("/contact") },
+	{
+		label: 'Trang chủ',
+		href: getRelativeLocaleUrl(locale, ''),
+		active: currentPath === '/' || currentPath === '',
+	},
+	{
+		label: 'Giới thiệu',
+		href: getRelativeLocaleUrl(locale, 'about'),
+		active: isActive('/about'),
+	},
+	{
+		label: 'Dịch vụ',
+		href: getRelativeLocaleUrl(locale, 'services'),
+		active: isActive('/services'),
+	},
+	{
+		label: 'Dự án',
+		href: getRelativeLocaleUrl(locale, 'projects'),
+		active: isActive('/projects'),
+	},
+	{
+		label: 'Đối tác',
+		href: getRelativeLocaleUrl(locale, '') + '#customers',
+		active: false,
+	},
+	{
+		label: 'Tài liệu & Tin tức',
+		href: getRelativeLocaleUrl(locale, 'news'),
+		active: isActive('/news'),
+	},
+	{
+		label: 'Liên hệ',
+		href: getRelativeLocaleUrl(locale, 'contact'),
+		active: isActive('/contact'),
+	},
 ];
 ---
 
@@ -29,13 +57,14 @@ const navItems = [
 	id="nav-menu"
 	class="relative mt-2 flex w-full items-center justify-between rounded-lg bg-primary px-4 py-2 text-white shadow-md sm:px-6 sm:py-2.5"
 >
-	<div class="flex w-full items-center justify-center sm:px-8 md:px-12 lg:px-16">
+	<div
+		class="flex w-full items-center justify-center sm:px-8 md:px-12 lg:px-16"
+	>
 		<ul
 			id="menu-items"
 			class="mt-4 hidden w-full grid-cols-2 place-content-center gap-2 text-white sm:mt-0 sm:flex sm:w-auto sm:items-center sm:justify-center sm:gap-x-1 sm:gap-y-0 md:gap-x-2 [&>li>a]:block [&>li>a]:rounded-md [&>li>a]:px-3 [&>li>a]:py-2 [&>li>a]:text-center [&>li>a]:font-semibold [&>li>a]:text-white [&>li>a]:transition-colors [&>li>a]:hover:bg-white/10 lg:[&>li>a]:px-4"
 		>
-			{
-				navItems.map(item => (
+			{navItems.map(item => (
 					<li>
 						<a
 							href={item.href}
@@ -46,8 +75,7 @@ const navItems = [
 							{item.label}
 						</a>
 					</li>
-				))
-			}
+				))}
 		</ul>
 	</div>
 </nav>

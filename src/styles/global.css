@@ -2,7 +2,7 @@
 @import "./theme.css";
 @import "./typography.css";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
 	* {
@@ -48,4 +48,3 @@
 	border-bottom-color: var(--border);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
-

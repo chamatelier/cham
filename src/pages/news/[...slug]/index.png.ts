@@ -6,24 +6,24 @@
  * for all non-draft posts lacking a custom `ogImage`, writing them directly to `dist/`.
  * In development (`astro dev`), it generates the image on-demand when requested.
  */
-import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
-import { fontData, experimental_getFontFileURL } from "astro:assets";
-import satori from "satori";
-import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
-import { getPostSlug } from "@/utils/getPostPaths";
-import config from "@/config";
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { fontData, experimental_getFontFileURL } from 'astro:assets';
+import satori from 'satori';
+import { getFontPathByWeight } from '@/utils/getFontPathByWeight';
+import { getPostSlug } from '@/utils/getPostPaths';
+import config from '@/config';
 
 export async function getStaticPaths() {
 	if (!config.features.dynamicOgImage) {
 		return [];
 	}
 
-	const posts = await getCollection("posts").then(p =>
-		p.filter(({ data }) => !data.draft && !data.ogImage)
+	const posts = await getCollection('posts').then((p) =>
+		p.filter(({ data }) => !data.draft && !data.ogImage),
 	);
 
-	return posts.map(post => ({
+	return posts.map((post) => ({
 		params: { slug: getPostSlug(post.id, post.filePath) },
 		props: post,
 	}));
@@ -31,125 +31,125 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props, url }) => {
 	if (!config.features.dynamicOgImage) {
-		return new Response(null, { status: 404, statusText: "Not found" });
+		return new Response(null, { status: 404, statusText: 'Not found' });
 	}
 
-	const fonts = fontData["--font-inter"];
+	const fonts = fontData['--font-inter'];
 	const regularFontPath = getFontPathByWeight(fonts, 400);
 	const boldFontPath = getFontPathByWeight(fonts, 700);
 
 	if (regularFontPath === undefined || boldFontPath === undefined) {
-		throw new Error("Cannot find the font path.");
+		throw new Error('Cannot find the font path.');
 	}
 
 	const [regularData, boldData] = await Promise.all([
-		fetch(experimental_getFontFileURL(regularFontPath, url)).then(res =>
-			res.arrayBuffer()
+		fetch(experimental_getFontFileURL(regularFontPath, url)).then((res) =>
+			res.arrayBuffer(),
 		),
-		fetch(experimental_getFontFileURL(boldFontPath, url)).then(res =>
-			res.arrayBuffer()
+		fetch(experimental_getFontFileURL(boldFontPath, url)).then((res) =>
+			res.arrayBuffer(),
 		),
 	]);
 
 	const svg = await satori(
 		{
-			type: "div",
+			type: 'div',
 			props: {
 				style: {
-					background: "#fefbfb",
-					width: "100%",
-					height: "100%",
-					display: "flex",
-					alignItems: "center",
-					justifyContent: "center",
-					fontFamily: "Inter",
+					background: '#fefbfb',
+					width: '100%',
+					height: '100%',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					fontFamily: 'Inter',
 				},
 				children: [
 					{
-						type: "div",
+						type: 'div',
 						props: {
 							style: {
-								position: "absolute",
-								top: "-1px",
-								right: "-1px",
-								border: "4px solid #000",
-								background: "#ecebeb",
-								opacity: "0.9",
-								borderRadius: "4px",
-								display: "flex",
-								justifyContent: "center",
-								margin: "2.5rem",
-								width: "88%",
-								height: "80%",
+								position: 'absolute',
+								top: '-1px',
+								right: '-1px',
+								border: '4px solid #000',
+								background: '#ecebeb',
+								opacity: '0.9',
+								borderRadius: '4px',
+								display: 'flex',
+								justifyContent: 'center',
+								margin: '2.5rem',
+								width: '88%',
+								height: '80%',
 							},
 						},
 					},
 					{
-						type: "div",
+						type: 'div',
 						props: {
 							style: {
-								border: "4px solid #000",
-								background: "#fefbfb",
-								borderRadius: "4px",
-								display: "flex",
-								justifyContent: "center",
-								margin: "2rem",
-								width: "88%",
-								height: "80%",
+								border: '4px solid #000',
+								background: '#fefbfb',
+								borderRadius: '4px',
+								display: 'flex',
+								justifyContent: 'center',
+								margin: '2rem',
+								width: '88%',
+								height: '80%',
 							},
 							children: {
-								type: "div",
+								type: 'div',
 								props: {
 									style: {
-										display: "flex",
-										flexDirection: "column",
-										justifyContent: "space-between",
-										margin: "20px",
-										width: "90%",
-										height: "90%",
+										display: 'flex',
+										flexDirection: 'column',
+										justifyContent: 'space-between',
+										margin: '20px',
+										width: '90%',
+										height: '90%',
 									},
 									children: [
 										{
-											type: "p",
+											type: 'p',
 											props: {
 												style: {
 													fontSize: 72,
-													fontWeight: "bold",
-													maxHeight: "84%",
-													overflow: "hidden",
+													fontWeight: 'bold',
+													maxHeight: '84%',
+													overflow: 'hidden',
 												},
 												children: props.data.title,
 											},
 										},
 										{
-											type: "div",
+											type: 'div',
 											props: {
 												style: {
-													display: "flex",
-													justifyContent: "space-between",
-													width: "100%",
-													marginBottom: "8px",
+													display: 'flex',
+													justifyContent: 'space-between',
+													width: '100%',
+													marginBottom: '8px',
 													fontSize: 28,
 												},
 												children: [
 													{
-														type: "span",
+														type: 'span',
 														props: {
 															children: [
-																"by ",
+																'by ',
 																{
-																	type: "span",
+																	type: 'span',
 																	props: {
-																		style: { color: "transparent" },
+																		style: { color: 'transparent' },
 																		children: '"',
 																	},
 																},
 																{
-																	type: "span",
+																	type: 'span',
 																	props: {
 																		style: {
-																			overflow: "hidden",
-																			fontWeight: "bold",
+																			overflow: 'hidden',
+																			fontWeight: 'bold',
 																		},
 																		children: props.data.author,
 																	},
@@ -158,9 +158,9 @@ export const GET: APIRoute = async ({ props, url }) => {
 														},
 													},
 													{
-														type: "span",
+														type: 'span',
 														props: {
-															style: { overflow: "hidden", fontWeight: "bold" },
+															style: { overflow: 'hidden', fontWeight: 'bold' },
 															children: config.site.title,
 														},
 													},
@@ -181,19 +181,19 @@ export const GET: APIRoute = async ({ props, url }) => {
 			embedFont: true,
 			fonts: [
 				{
-					name: "Inter",
+					name: 'Inter',
 					data: regularData,
 					weight: 400,
-					style: "normal",
+					style: 'normal',
 				},
 				{
-					name: "Inter",
+					name: 'Inter',
 					data: boldData,
 					weight: 700,
-					style: "normal",
+					style: 'normal',
 				},
 			],
-		}
+		},
 	);
 
 	const pngBlob = await new Bun.Image(Buffer.from(svg)).png().blob();

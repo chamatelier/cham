@@ -1,1 +1,1 @@
-export { tplStr } from "./format";
+export { tplStr } from './format';

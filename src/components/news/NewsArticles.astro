@@ -1,24 +1,22 @@
 ---
-import { getCollection } from "astro:content";
-import { getSortedPosts } from "@/utils/getSortedPosts";
-import { getPostUrl } from "@/utils/getPostPaths";
+import { getCollection } from 'astro:content';
+import { getSortedPosts } from '@/utils/getSortedPosts';
+import { getPostUrl } from '@/utils/getPostPaths';
 
-const posts = await getCollection("posts", ({ data }) => !data.draft);
+const posts = await getCollection('posts', ({ data }) => !data.draft);
 const sortedPosts = getSortedPosts(posts);
 ---
 
 <div class="space-y-8">
 	<div class="border-border flex items-center justify-between border-b pb-4">
 		<h2 class="text-foreground text-2xl font-bold">Tin tức ngành tiêu chuẩn</h2>
-		<span
-			class="text-accent bg-accent/10 rounded-lg px-2 py-1 font-semibold"
+		<span class="text-accent bg-accent/10 rounded-lg px-2 py-1 font-semibold"
 			>Mới nhất</span
 		>
 	</div>
 
 	<div class="space-y-8">
-		{
-			sortedPosts.map(post => {
+		{sortedPosts.map(post => {
 				const dateStr = new Date(post.data.pubDatetime).toLocaleDateString("vi-VN", {
 					day: "2-digit",
 					month: "2-digit",
@@ -67,7 +65,6 @@ const sortedPosts = getSortedPosts(posts);
 						</div>
 					</article>
 				);
-			})
-		}
+			})}
 	</div>
 </div>

@@ -1,7 +1,7 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const locale = Astro.currentLocale ?? "vi";
+const locale = Astro.currentLocale ?? 'vi';
 ---
 
 <section class="app-layout">
@@ -11,7 +11,8 @@ const locale = Astro.currentLocale ?? "vi";
 	>
 		<a
 			href={getRelativeLocaleUrl(locale, "")}
-			class="hover:text-accent transition-colors">Trang chủ</a
+			class="hover:text-accent transition-colors"
+			>Trang chủ</a
 		>
 		<span>/</span>
 		<span class="text-foreground font-medium">Tài liệu & Tin tức</span>

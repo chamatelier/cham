@@ -1,12 +1,12 @@
 ---
-import { Font } from "astro:assets";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import { ClientRouter } from "astro:transitions";
-import config from "@/config";
-import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
-import { getAssetPath } from "@/utils/withBase";
-import "@/styles/global.css";
-import ZaloButton from "@/components/ZaloButton.astro";
+import { Font } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ClientRouter } from 'astro:transitions';
+import config from '@/config';
+import { resolveDefaultOgImagePath } from '@/utils/resolveDefaultOgImagePath';
+import { getAssetPath } from '@/utils/withBase';
+import '@/styles/global.css';
+import ZaloButton from '@/components/ZaloButton.astro';
 
 type Props = {
 	title?: string;
@@ -23,13 +23,13 @@ const {
 	description = site.description,
 	ogImage = resolveDefaultOgImagePath(config),
 	canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
-	robots = "index, follow",
+	robots = 'index, follow',
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 const rssHref = getRelativeLocaleUrl(
 	Astro.currentLocale ?? config.site.lang,
-	"rss.xml"
+	'rss.xml',
 );
 ---
 
@@ -41,24 +41,24 @@ const rssHref = getRelativeLocaleUrl(
 	class="overflow-y-scroll scroll-smooth"
 >
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="32x32"
 			href={getAssetPath("favicon-32x32.png")}
-		/>
+		>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="16x16"
 			href={getAssetPath("favicon-16x16.png")}
-		/>
-		<link rel="manifest" href={getAssetPath("site.webmanifest")} />
+		>
+		<link rel="manifest" href={getAssetPath("site.webmanifest")}>
 		{canonicalURL && <link rel="canonical" href={canonicalURL} />}
-		<meta name="robots" content={robots} />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="robots" content={robots}>
+		<meta name="generator" content={Astro.generator}>
 
 		<!-- Font -->
 		<Font
@@ -78,26 +78,26 @@ const rssHref = getRelativeLocaleUrl(
 
 		<!-- Primary meta -->
 		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<meta name="author" content={site.author} />
-		<link rel="sitemap" href={getAssetPath("sitemap-index.xml")} />
+		<meta name="title" content={title}>
+		<meta name="description" content={description}>
+		<meta name="author" content={site.author}>
+		<link rel="sitemap" href={getAssetPath("sitemap-index.xml")}>
 
 		<!-- Open Graph -->
-		<meta property="og:locale" content={"vi_VN"} />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content={site.title} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		<meta property="og:locale" content={"vi_VN"}>
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content={site.title}>
+		<meta property="og:title" content={title}>
+		<meta property="og:description" content={description}>
 		{canonicalURL && <meta property="og:url" content={canonicalURL} />}
-		<meta property="og:image" content={socialImageURL} />
+		<meta property="og:image" content={socialImageURL}>
 
 		<!-- Twitter / X -->
-		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:card" content="summary_large_image">
 		{canonicalURL && <meta property="twitter:url" content={canonicalURL} />}
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={socialImageURL} />
+		<meta property="twitter:title" content={title}>
+		<meta property="twitter:description" content={description}>
+		<meta property="twitter:image" content={socialImageURL}>
 
 		<!-- RSS autodiscovery -->
 		<link
@@ -105,21 +105,19 @@ const rssHref = getRelativeLocaleUrl(
 			type="application/rss+xml"
 			title={site.title}
 			href={new URL(rssHref, Astro.site)}
-		/>
+		>
 
-		<meta name="theme-color" content="#fcfcfd" />
+		<meta name="theme-color" content="#fcfcfd">
 
 		<!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
 		<slot name="head" />
 
-		{
-			site.googleVerification && (
+		{site.googleVerification && (
 				<meta
 					name="google-site-verification"
 					content={site.googleVerification}
 				/>
-			)
-		}
+			)}
 
 		<ClientRouter />
 	</head>

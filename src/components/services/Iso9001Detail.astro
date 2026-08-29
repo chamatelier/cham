@@ -1,32 +1,32 @@
 ---
-import ProcessStepCard from "./ProcessStepCard.astro";
+import ProcessStepCard from './ProcessStepCard.astro';
 
 const isoSteps = [
 	{
 		step: 1,
-		title: "Khảo sát & Đánh giá thực trạng",
-		desc: "Chuyên gia trực tiếp đến khảo sát nhà xưởng, nhận diện bối cảnh doanh nghiệp và xác định các khoảng trống so với yêu cầu tiêu chuẩn."
+		title: 'Khảo sát & Đánh giá thực trạng',
+		desc: 'Chuyên gia trực tiếp đến khảo sát nhà xưởng, nhận diện bối cảnh doanh nghiệp và xác định các khoảng trống so với yêu cầu tiêu chuẩn.',
 	},
 	{
 		step: 2,
-		title: "Đào tạo nhận thức & chuyên sâu",
-		desc: "Tổ chức các khóa đào tạo nhận thức chung cho toàn bộ cán bộ công nhân viên và đào tạo kỹ năng đánh giá nội bộ cho đội ngũ cốt lõi."
+		title: 'Đào tạo nhận thức & chuyên sâu',
+		desc: 'Tổ chức các khóa đào tạo nhận thức chung cho toàn bộ cán bộ công nhân viên và đào tạo kỹ năng đánh giá nội bộ cho đội ngũ cốt lõi.',
 	},
 	{
 		step: 3,
-		title: "Hướng dẫn xây dựng hệ tài liệu",
-		desc: "Hỗ trợ doanh nghiệp thiết lập, chuẩn hóa các quy trình, biểu mẫu, hướng dẫn công việc một cách thực tế, tinh gọn và dễ áp dụng."
+		title: 'Hướng dẫn xây dựng hệ tài liệu',
+		desc: 'Hỗ trợ doanh nghiệp thiết lập, chuẩn hóa các quy trình, biểu mẫu, hướng dẫn công việc một cách thực tế, tinh gọn và dễ áp dụng.',
 	},
 	{
 		step: 4,
-		title: "Áp dụng vận hành & Đánh giá nội bộ",
-		desc: "Hướng dẫn doanh nghiệp chạy thử hệ thống, tiến hành hoạt động đánh giá nội bộ để tìm ra các điểm chưa phù hợp nhằm khắc phục."
+		title: 'Áp dụng vận hành & Đánh giá nội bộ',
+		desc: 'Hướng dẫn doanh nghiệp chạy thử hệ thống, tiến hành hoạt động đánh giá nội bộ để tìm ra các điểm chưa phù hợp nhằm khắc phục.',
 	},
 	{
 		step: 5,
-		title: "Đồng hành đánh giá chứng nhận",
-		desc: "Hỗ trợ doanh nghiệp trong quá trình tổ chức chứng nhận (Bên thứ ba) vào đánh giá chính thức, đảm bảo doanh nghiệp nhận chứng chỉ."
-	}
+		title: 'Đồng hành đánh giá chứng nhận',
+		desc: 'Hỗ trợ doanh nghiệp trong quá trình tổ chức chứng nhận (Bên thứ ba) vào đánh giá chính thức, đảm bảo doanh nghiệp nhận chứng chỉ.',
+	},
 ];
 ---
 
@@ -35,7 +35,9 @@ const isoSteps = [
 	<div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
 		<!-- Table of Contents Sidebar / Sticky Badge -->
 		<div class="h-fit space-y-4 lg:sticky lg:top-8 lg:col-span-3">
-			<div class="bg-primary rounded-2xl border border-white/20 p-6 text-white shadow-md">
+			<div
+				class="bg-primary rounded-2xl border border-white/20 p-6 text-white shadow-md"
+			>
 				<h4
 					class="text-white mb-4 text-xl font-extrabold tracking-wider uppercase"
 				>
@@ -68,9 +70,7 @@ const isoSteps = [
 			<div
 				class="bg-accent/10 text-accent border-accent/20 rounded-2xl border p-6"
 			>
-				<p class="font-bold tracking-wider uppercase">
-					Hotline Tư Vấn ISO
-				</p>
+				<p class="font-bold tracking-wider uppercase">Hotline Tư Vấn ISO</p>
 				<p class="mt-1 text-lg font-extrabold">0948.951.333</p>
 			</div>
 		</div>
@@ -99,10 +99,10 @@ const isoSteps = [
 					1. Tiêu chuẩn ISO 9001 là gì? Đối tượng nào cần áp dụng?
 				</h3>
 				<p class="text-muted-foreground text-lg leading-relaxed">
-					<strong>ISO 9001</strong> là tiêu chuẩn quốc tế về Hệ thống quản lý chất
-					lượng (QMS), đưa ra các nguyên tắc cốt lõi giúp doanh nghiệp kiểm soát chặt
-					chẽ quy trình vận hành, giảm thiểu sai lỗi và nâng cao sự thỏa mãn của khách
-					hàng.
+					<strong>ISO 9001</strong>
+					là tiêu chuẩn quốc tế về Hệ thống quản lý chất lượng (QMS), đưa ra các
+					nguyên tắc cốt lõi giúp doanh nghiệp kiểm soát chặt chẽ quy trình vận
+					hành, giảm thiểu sai lỗi và nâng cao sự thỏa mãn của khách hàng.
 				</p>
 
 				<div class="bg-muted/40 border-border space-y-3 rounded-2xl border p-6">
@@ -138,7 +138,8 @@ const isoSteps = [
 								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+									d="M13 10V3L4 14h7v7l9-11h-7z"
+								></path>
 							</svg>
 						</div>
 						<h4 class="text-foreground text-xl font-bold">
@@ -203,8 +204,8 @@ const isoSteps = [
 							Kiểm soát rủi ro chặt chẽ
 						</h4>
 						<p class="text-muted-foreground leading-relaxed">
-							Chủ động nhận diện các rủi ro tiềm ẩn trong vận hành, xây dựng kịch
-							bản ứng phó và cải tiến liên tục hiệu suất làm việc.
+							Chủ động nhận diện các rủi ro tiềm ẩn trong vận hành, xây dựng
+							kịch bản ứng phó và cải tiến liên tục hiệu suất làm việc.
 						</p>
 					</div>
 				</div>
@@ -222,16 +223,14 @@ const isoSteps = [
 
 				<!-- Horizontal Infographic for Large Screens / Vertical for Mobile -->
 				<div class="flex flex-col items-center gap-6">
-					{
-						isoSteps.map((item, index) => (
+					{isoSteps.map((item, index) => (
 							<ProcessStepCard
 								step={item.step}
 								title={item.title}
 								desc={item.desc}
 								isLast={index === isoSteps.length - 1}
 							/>
-						))
-					}
+						))}
 				</div>
 			</div>
 		</div>

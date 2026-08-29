@@ -5,21 +5,21 @@
  * apply defaults and expose a fully-resolved config shape (`ResolvedAstroPaperConfig`).
  */
 
-import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
-import userConfig from "@/astro-paper.config";
-import type { ResolvedAstroPaperConfig } from "./types/config";
+import { PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
+import userConfig from '@/astro-paper.config';
+import type { ResolvedAstroPaperConfig } from './types/config';
 
-const DEFAULT_OG_IMAGE = "logo.png";
+const DEFAULT_OG_IMAGE = 'logo.png';
 
-export const COMPANY_NAME = "CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM";
+export const COMPANY_NAME = 'CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM';
 
 const config: ResolvedAstroPaperConfig = {
 	site: {
 		...userConfig.site,
 		ogImage: userConfig.site.ogImage ?? DEFAULT_OG_IMAGE,
-		lang: userConfig.site.lang ?? "vi",
-		timezone: userConfig.site.timezone ?? "UTC+7",
-		dir: userConfig.site.dir ?? "ltr",
+		lang: userConfig.site.lang ?? 'vi',
+		timezone: userConfig.site.timezone ?? 'UTC+7',
+		dir: userConfig.site.dir ?? 'ltr',
 		googleVerification:
 			userConfig.site.googleVerification || PUBLIC_GOOGLE_SITE_VERIFICATION,
 	},
@@ -36,7 +36,7 @@ const config: ResolvedAstroPaperConfig = {
 		showArchives: userConfig.features?.showArchives ?? true,
 		showBackButton: userConfig.features?.showBackButton ?? true,
 		editPost: userConfig.features?.editPost ?? { enabled: false },
-		search: userConfig.features?.search ?? "pagefind",
+		search: userConfig.features?.search ?? 'pagefind',
 	},
 	socials: userConfig.socials ?? [],
 	shareLinks: userConfig.shareLinks ?? [],

@@ -6,115 +6,115 @@
  * this endpoint once to prerender and emit `/og.png` into the `dist/` directory.
  * In development (`astro dev`), it is executed on-demand when `/og.png` is requested.
  */
-import type { APIRoute } from "astro";
-import satori from "satori";
-import { fontData, experimental_getFontFileURL } from "astro:assets";
-import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
-import config from "@/config";
+import type { APIRoute } from 'astro';
+import satori from 'satori';
+import { fontData, experimental_getFontFileURL } from 'astro:assets';
+import { getFontPathByWeight } from '@/utils/getFontPathByWeight';
+import config from '@/config';
 
-export const GET: APIRoute = async context => {
+export const GET: APIRoute = async (context) => {
 	if (!config.features.dynamicOgImage) {
-		return new Response(null, { status: 404, statusText: "Not found" });
+		return new Response(null, { status: 404, statusText: 'Not found' });
 	}
 
-	const fonts = fontData["--font-inter"];
+	const fonts = fontData['--font-inter'];
 	const regularFontPath = getFontPathByWeight(fonts, 400);
 	const boldFontPath = getFontPathByWeight(fonts, 700);
 
 	if (regularFontPath === undefined || boldFontPath === undefined) {
-		throw new Error("Cannot find the font path.");
+		throw new Error('Cannot find the font path.');
 	}
 
 	const [regularData, boldData] = await Promise.all([
-		fetch(experimental_getFontFileURL(regularFontPath, context.url)).then(res =>
-			res.arrayBuffer()
+		fetch(experimental_getFontFileURL(regularFontPath, context.url)).then(
+			(res) => res.arrayBuffer(),
 		),
-		fetch(experimental_getFontFileURL(boldFontPath, context.url)).then(res =>
-			res.arrayBuffer()
+		fetch(experimental_getFontFileURL(boldFontPath, context.url)).then((res) =>
+			res.arrayBuffer(),
 		),
 	]);
 
 	const svg = await satori(
 		{
-			type: "div",
+			type: 'div',
 			props: {
 				style: {
-					background: "#fefbfb",
-					width: "100%",
-					height: "100%",
-					display: "flex",
-					alignItems: "center",
-					justifyContent: "center",
-					fontFamily: "Inter",
+					background: '#fefbfb',
+					width: '100%',
+					height: '100%',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					fontFamily: 'Inter',
 				},
 				children: [
 					{
-						type: "div",
+						type: 'div',
 						props: {
 							style: {
-								position: "absolute",
-								top: "-1px",
-								right: "-1px",
-								border: "4px solid #000",
-								background: "#ecebeb",
-								opacity: "0.9",
-								borderRadius: "4px",
-								display: "flex",
-								justifyContent: "center",
-								margin: "2.5rem",
-								width: "88%",
-								height: "80%",
+								position: 'absolute',
+								top: '-1px',
+								right: '-1px',
+								border: '4px solid #000',
+								background: '#ecebeb',
+								opacity: '0.9',
+								borderRadius: '4px',
+								display: 'flex',
+								justifyContent: 'center',
+								margin: '2.5rem',
+								width: '88%',
+								height: '80%',
 							},
 						},
 					},
 					{
-						type: "div",
+						type: 'div',
 						props: {
 							style: {
-								border: "4px solid #000",
-								background: "#fefbfb",
-								borderRadius: "4px",
-								display: "flex",
-								justifyContent: "center",
-								margin: "2rem",
-								width: "88%",
-								height: "80%",
+								border: '4px solid #000',
+								background: '#fefbfb',
+								borderRadius: '4px',
+								display: 'flex',
+								justifyContent: 'center',
+								margin: '2rem',
+								width: '88%',
+								height: '80%',
 							},
 							children: {
-								type: "div",
+								type: 'div',
 								props: {
 									style: {
-										display: "flex",
-										flexDirection: "column",
-										justifyContent: "space-between",
-										margin: "20px",
-										width: "90%",
-										height: "90%",
+										display: 'flex',
+										flexDirection: 'column',
+										justifyContent: 'space-between',
+										margin: '20px',
+										width: '90%',
+										height: '90%',
 									},
 									children: [
 										{
-											type: "div",
+											type: 'div',
 											props: {
 												style: {
-													display: "flex",
-													flexDirection: "column",
-													justifyContent: "center",
-													alignItems: "center",
-													height: "90%",
-													maxHeight: "90%",
-													overflow: "hidden",
-													textAlign: "center",
+													display: 'flex',
+													flexDirection: 'column',
+													justifyContent: 'center',
+													alignItems: 'center',
+													height: '90%',
+													maxHeight: '90%',
+													overflow: 'hidden',
+													textAlign: 'center',
 												},
 												children: [
 													{
-														type: "p",
+														type: 'p',
 														props: {
-															style: { fontSize: 72, fontWeight: "bold" },
+															style: { fontSize: 72, fontWeight: 'bold' },
 															children: config.site.title,
 														},
 													},
 													{
-														type: "p",
+														type: 'p',
 														props: {
 															style: { fontSize: 28 },
 															children: config.site.description,
@@ -124,19 +124,19 @@ export const GET: APIRoute = async context => {
 											},
 										},
 										{
-											type: "div",
+											type: 'div',
 											props: {
 												style: {
-													display: "flex",
-													justifyContent: "flex-end",
-													width: "100%",
-													marginBottom: "8px",
+													display: 'flex',
+													justifyContent: 'flex-end',
+													width: '100%',
+													marginBottom: '8px',
 													fontSize: 28,
 												},
 												children: {
-													type: "span",
+													type: 'span',
 													props: {
-														style: { overflow: "hidden", fontWeight: "bold" },
+														style: { overflow: 'hidden', fontWeight: 'bold' },
 														children: new URL(config.site.url).hostname,
 													},
 												},
@@ -156,19 +156,19 @@ export const GET: APIRoute = async context => {
 			embedFont: true,
 			fonts: [
 				{
-					name: "Inter",
+					name: 'Inter',
 					data: regularData,
 					weight: 400,
-					style: "normal",
+					style: 'normal',
 				},
 				{
-					name: "Inter",
+					name: 'Inter',
 					data: boldData,
 					weight: 700,
-					style: "normal",
+					style: 'normal',
 				},
 			],
-		}
+		},
 	);
 
 	const pngBlob = await new Bun.Image(Buffer.from(svg)).png().blob();

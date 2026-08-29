@@ -1,15 +1,15 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
-import type { HTMLAttributes } from "astro/types";
-import Socials from "./Socials.astro";
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { HTMLAttributes } from 'astro/types';
+import Socials from './Socials.astro';
 
 type Props = {
 	noMarginTop?: boolean;
-} & HTMLAttributes<"footer">;
+} & HTMLAttributes<'footer'>;
 
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 const currentYear = new Date().getFullYear();
-const locale = Astro.currentLocale ?? "vi";
+const locale = Astro.currentLocale ?? 'vi';
 ---
 
 <footer
@@ -35,10 +35,12 @@ const locale = Astro.currentLocale ?? "vi";
 					BAMBOO CRAFT
 				</h3>
 				<p class="text-stone-300 max-w-md leading-relaxed">
-					Thương hiệu sản phẩm mây tre thủ công cao cấp. Tôn vinh nét đẹp làng nghề truyền thống Việt Nam với phong cách sống tinh tế và bền vững.
+					Thương hiệu sản phẩm mây tre thủ công cao cấp. Tôn vinh nét đẹp làng
+					nghề truyền thống Việt Nam với phong cách sống tinh tế và bền vững.
 				</p>
 				<p class="text-stone-400 italic font-serif">
-					"Được làm thủ công với sự kiên nhẫn và tình yêu dành cho nghề thủ công truyền thống."
+					"Được làm thủ công với sự kiên nhẫn và tình yêu dành cho nghề thủ công
+					truyền thống."
 				</p>
 			</div>
 
@@ -48,11 +50,41 @@ const locale = Astro.currentLocale ?? "vi";
 					Liên kết nhanh
 				</h4>
 				<ul class="space-y-2 text-stone-400">
-					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">Trang chủ</a></li>
-					<li><a href={getRelativeLocaleUrl(locale, "about")} class="hover:text-white transition-colors">Giới thiệu</a></li>
-					<li><a href={getRelativeLocaleUrl(locale, "products")} class="hover:text-white transition-colors">Sản phẩm thủ công</a></li>
-					<li><a href={getRelativeLocaleUrl(locale, "news")} class="hover:text-white transition-colors">Bài viết & Câu chuyện</a></li>
-					<li><a href={getRelativeLocaleUrl(locale, "contact")} class="hover:text-white transition-colors">Liên hệ</a></li>
+					<li>
+						<a
+							href={getRelativeLocaleUrl(locale, "")}
+							class="hover:text-white transition-colors"
+							>Trang chủ</a
+						>
+					</li>
+					<li>
+						<a
+							href={getRelativeLocaleUrl(locale, "about")}
+							class="hover:text-white transition-colors"
+							>Giới thiệu</a
+						>
+					</li>
+					<li>
+						<a
+							href={getRelativeLocaleUrl(locale, "products")}
+							class="hover:text-white transition-colors"
+							>Sản phẩm thủ công</a
+						>
+					</li>
+					<li>
+						<a
+							href={getRelativeLocaleUrl(locale, "news")}
+							class="hover:text-white transition-colors"
+							>Bài viết & Câu chuyện</a
+						>
+					</li>
+					<li>
+						<a
+							href={getRelativeLocaleUrl(locale, "contact")}
+							class="hover:text-white transition-colors"
+							>Liên hệ</a
+						>
+					</li>
 				</ul>
 			</div>
 
@@ -62,10 +94,18 @@ const locale = Astro.currentLocale ?? "vi";
 					Thông tin liên hệ
 				</h4>
 				<p class="text-stone-400">
-					Hotline: <a href="tel:0948951333" class="text-white hover:underline">0948.951.333</a>
+					Hotline:
+					<a href="tel:0948951333" class="text-white hover:underline"
+						>0948.951.333</a
+					>
 				</p>
 				<p class="text-stone-400">
-					Email: <a href="mailto:contact@bamboocraft.vn" class="text-white hover:underline">contact@bamboocraft.vn</a>
+					Email:
+					<a
+						href="mailto:contact@bamboocraft.vn"
+						class="text-white hover:underline"
+						>contact@bamboocraft.vn</a
+					>
 				</p>
 				<p class="text-stone-400 leading-relaxed">
 					Làng nghề mây tre đan thủ công truyền thống, Việt Nam.
@@ -77,19 +117,19 @@ const locale = Astro.currentLocale ?? "vi";
 		<div
 			class="flex flex-col items-center justify-between gap-4 border-t border-stone-800 pt-8 text-sm text-stone-500 sm:flex-row"
 		>
-			<p>
-				© {currentYear} BAMBOO CRAFT. Bảo lưu mọi quyền.
-			</p>
+			<p>© {currentYear} BAMBOO CRAFT. Bảo lưu mọi quyền.</p>
 
 			<div class="flex items-center gap-5 text-stone-400">
 				<a
 					href={getRelativeLocaleUrl(locale, "about")}
-					class="transition-colors hover:text-white">Chính sách bảo mật</a
+					class="transition-colors hover:text-white"
+					>Chính sách bảo mật</a
 				>
 				<span>•</span>
 				<a
 					href={getRelativeLocaleUrl(locale, "contact")}
-					class="transition-colors hover:text-white">Điều khoản sử dụng</a
+					class="transition-colors hover:text-white"
+					>Điều khoản sử dụng</a
 				>
 			</div>
 		</div>

@@ -1,18 +1,18 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
-import { stripBase, stripLocale } from "@/utils/withBase";
-import config from "@/config";
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { stripBase, stripLocale } from '@/utils/withBase';
+import config from '@/config';
 
 const locale = Astro.currentLocale ?? config.site.lang;
 
 // Strip base prefix and trailing slash, then locale prefix so segments
 // reflect the logical page path only.
-const pathWithoutBase = stripBase(Astro.url.pathname).replace(/\/+$/, "");
+const pathWithoutBase = stripBase(Astro.url.pathname).replace(/\/+$/, '');
 const currentUrlPath = stripLocale(pathWithoutBase, locale);
 
 // Get url array from path
 // eg: /tags/tailwindcss => ['tags', 'tailwindcss']
-const breadcrumbList = currentUrlPath.split("/").slice(1).filter(Boolean);
+const breadcrumbList = currentUrlPath.split('/').slice(1).filter(Boolean);
 
 const decodeSegment = (value: string) => {
 	try {
@@ -23,28 +23,28 @@ const decodeSegment = (value: string) => {
 };
 
 const navLabels: Record<string, string> = {
-	posts: "Bài viết",
-	tags: "Thẻ",
-	about: "Giới thiệu",
-	archives: "Lưu trữ",
-	search: "Tìm kiếm",
+	posts: 'Bài viết',
+	tags: 'Thẻ',
+	about: 'Giới thiệu',
+	archives: 'Lưu trữ',
+	search: 'Tìm kiếm',
 };
 
 // if breadcrumb is Home > Posts > [page] <etc>
 // replace Posts with localized "Posts (page number)"
-if (breadcrumbList[0] === "posts") {
+if (breadcrumbList[0] === 'posts') {
 	breadcrumbList.splice(0, 2, `Bài viết (trang ${breadcrumbList[1] || 1})`);
 }
 
 // if breadcrumb is Home > Tags > [tag] > [page] <etc>
 // replace [tag] > [page] with localized [tag] (page number)
-if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
+if (breadcrumbList[0] === 'tags' && !isNaN(Number(breadcrumbList[2]))) {
 	breadcrumbList.splice(
 		1,
 		3,
 		`${decodeSegment(breadcrumbList[1])} ${
-			Number(breadcrumbList[2]) === 1 ? "" : `(trang ${breadcrumbList[2]})`
-		}`
+			Number(breadcrumbList[2]) === 1 ? '' : `(trang ${breadcrumbList[2]})`
+		}`,
 	);
 }
 ---
@@ -54,13 +54,15 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
 		class="font-light [&>li]:inline [&>li:not(:last-child)>a]:hover:opacity-100"
 	>
 		<li>
-			<a href={getRelativeLocaleUrl(locale, "")} class="opacity-80 hover:text-accent transition-colors">
+			<a
+				href={getRelativeLocaleUrl(locale, "")}
+				class="opacity-80 hover:text-accent transition-colors"
+			>
 				Trang chủ
 			</a>
 			<span aria-hidden="true" class="mx-2 opacity-80">&raquo;</span>
 		</li>
-		{
-			breadcrumbList.map((breadcrumb, index) =>
+		{breadcrumbList.map((breadcrumb, index) =>
 				index + 1 === breadcrumbList.length ? (
 					<li>
 						<span
@@ -84,7 +86,6 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
 						</span>
 					</li>
 				)
-			)
-		}
+			)}
 	</ul>
 </nav>

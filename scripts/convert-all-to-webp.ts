@@ -20,46 +20,46 @@
 
 const targetDir =
 	process.argv.find(
-		arg =>
-			!arg.startsWith("-") &&
+		(arg) =>
+			!arg.startsWith('-') &&
 			arg !== process.argv[0] &&
-			arg !== process.argv[1]
-	) || "./";
+			arg !== process.argv[1],
+	) || './';
 
 const deleteOriginal = process.argv.some(
-	arg => arg === "--delete" || arg === "-d"
+	(arg) => arg === '--delete' || arg === '-d',
 );
 
-const qualityArg = process.argv.find(arg => arg.startsWith("--quality="));
+const qualityArg = process.argv.find((arg) => arg.startsWith('--quality='));
 const quality = qualityArg
-	? Number(qualityArg.split("=")[1])
+	? Number(qualityArg.split('=')[1])
 	: Number(process.env.QUALITY || 82);
 
 // Default ignored directories regardless of .gitignore
 const DEFAULT_IGNORED_DIRS = [
-	"node_modules",
-	".git",
-	".astro",
-	"dist",
-	"pagefind",
-	".gemini",
-	".agents",
+	'node_modules',
+	'.git',
+	'.astro',
+	'dist',
+	'pagefind',
+	'.gemini',
+	'.agents',
 ];
 
 async function loadGitignorePatterns(): Promise<(path: string) => boolean> {
-	const gitignoreFile = Bun.file(".gitignore");
+	const gitignoreFile = Bun.file('.gitignore');
 	if (!(await gitignoreFile.exists())) {
 		return () => false;
 	}
 
 	const content = await gitignoreFile.text();
 	const lines = content
-		.split("\n")
-		.map(line => line.trim())
-		.filter(line => line && !line.startsWith("#"));
+		.split('\n')
+		.map((line) => line.trim())
+		.filter((line) => line && !line.startsWith('#'));
 
-	const matchers = lines.map(pattern => {
-		const cleanPattern = pattern.replace(/\/$/, "");
+	const matchers = lines.map((pattern) => {
+		const cleanPattern = pattern.replace(/\/$/, '');
 		return {
 			globExact: new Bun.Glob(cleanPattern),
 			globDeep: new Bun.Glob(`${cleanPattern}/**`),
@@ -69,43 +69,53 @@ async function loadGitignorePatterns(): Promise<(path: string) => boolean> {
 	});
 
 	return (filePath: string) => {
-		const normalized = filePath.replace(/^\.\//, "").replace(/\\/g, "/");
+		const normalized = filePath.replace(/^\.\//, '').replace(/\\/g, '/');
 		return matchers.some(
-			m =>
+			(m) =>
 				m.globExact.match(normalized) ||
 				m.globDeep.match(normalized) ||
 				m.globAnywhere.match(normalized) ||
-				m.globAnywhereExact.match(normalized)
+				m.globAnywhereExact.match(normalized),
 		);
 	};
 }
 
 function replaceExtWithWebp(filePath: string): string {
-	const lastDot = filePath.lastIndexOf(".");
-	return lastDot === -1 ? `${filePath}.webp` : `${filePath.slice(0, lastDot)}.webp`;
+	const lastDot = filePath.lastIndexOf('.');
+	return lastDot === -1
+		? `${filePath}.webp`
+		: `${filePath.slice(0, lastDot)}.webp`;
 }
 
 function getFileName(filePath: string): string {
-	const lastSlash = Math.max(filePath.lastIndexOf("/"), filePath.lastIndexOf("\\"));
+	const lastSlash = Math.max(
+		filePath.lastIndexOf('/'),
+		filePath.lastIndexOf('\\'),
+	);
 	return lastSlash === -1 ? filePath : filePath.slice(lastSlash + 1);
 }
 
 const isGitignored = await loadGitignorePatterns();
-const cleanTargetDir = targetDir.replace(/\/$/, "");
+const cleanTargetDir = targetDir.replace(/\/$/, '');
 
 console.log(
-	`🔍 Scanning "${cleanTargetDir}" for images to convert to WebP (quality: ${quality})...`
+	`🔍 Scanning "${cleanTargetDir}" for images to convert to WebP (quality: ${quality})...`,
 );
 
-const imageGlob = new Bun.Glob("**/*.{png,jpg,jpeg,tiff,bmp,PNG,JPG,JPEG,TIFF,BMP}");
+const imageGlob = new Bun.Glob(
+	'**/*.{png,jpg,jpeg,tiff,bmp,PNG,JPG,JPEG,TIFF,BMP}',
+);
 
 for await (const match of imageGlob.scan({ cwd: cleanTargetDir, dot: false })) {
-	const normalizedMatch = match.replace(/\\/g, "/");
-	const fullPath = cleanTargetDir === "." ? normalizedMatch : `${cleanTargetDir}/${normalizedMatch}`;
+	const normalizedMatch = match.replace(/\\/g, '/');
+	const fullPath =
+		cleanTargetDir === '.'
+			? normalizedMatch
+			: `${cleanTargetDir}/${normalizedMatch}`;
 
 	// Skip ignored directories
-	const pathSegments = fullPath.split("/");
-	if (pathSegments.some(segment => DEFAULT_IGNORED_DIRS.includes(segment))) {
+	const pathSegments = fullPath.split('/');
+	if (pathSegments.some((segment) => DEFAULT_IGNORED_DIRS.includes(segment))) {
 		continue;
 	}
 
@@ -118,9 +128,9 @@ for await (const match of imageGlob.scan({ cwd: cleanTargetDir, dot: false })) {
 
 	// Skip special favicon/apple-touch pngs
 	if (
-		fileName.startsWith("android-chrome-") ||
-		fileName.startsWith("apple-touch-") ||
-		fileName.startsWith("favicon-")
+		fileName.startsWith('android-chrome-') ||
+		fileName.startsWith('apple-touch-') ||
+		fileName.startsWith('favicon-')
 	) {
 		continue;
 	}
@@ -138,7 +148,7 @@ for await (const match of imageGlob.scan({ cwd: cleanTargetDir, dot: false })) {
 		const saved = (((beforeSize - afterSize) / beforeSize) * 100).toFixed(1);
 
 		console.log(
-			`✓ Converted: ${fullPath} -> ${outputPath} [${(beforeSize / 1024).toFixed(1)}KB -> ${(afterSize / 1024).toFixed(1)}KB, -${saved}%]`
+			`✓ Converted: ${fullPath} -> ${outputPath} [${(beforeSize / 1024).toFixed(1)}KB -> ${(afterSize / 1024).toFixed(1)}KB, -${saved}%]`,
 		);
 
 		if (deleteOriginal && fullPath !== outputPath) {
@@ -150,4 +160,4 @@ for await (const match of imageGlob.scan({ cwd: cleanTargetDir, dot: false })) {
 	}
 }
 
-console.log("✨ All images converted to WebP successfully!");
+console.log('✨ All images converted to WebP successfully!');

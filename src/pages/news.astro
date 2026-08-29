@@ -15,7 +15,11 @@ import DownloadModal from '@/components/news/DownloadModal.astro';
 >
 	<Header />
 
-	<main id="main-content" data-backUrl={Astro.url.pathname} class="w-full space-y-24 py-16">
+	<main
+		id="main-content"
+		data-backUrl={Astro.url.pathname}
+		class="w-full space-y-24 py-16"
+	>
 		<NewsHeader />
 
 		<section class="app-layout mb-32">
@@ -95,10 +99,12 @@ function setupDownloads() {
 setupDownloads();
 
 function setBackUrl() {
-	const mainContent = document.querySelector("#main-content") as HTMLElement | null;
+	const mainContent = document.querySelector(
+		'#main-content',
+	) as HTMLElement | null;
 	const backUrl = mainContent?.dataset?.backurl;
 	if (backUrl) {
-		sessionStorage.setItem("backUrl", backUrl);
+		sessionStorage.setItem('backUrl', backUrl);
 	}
 }
 setBackUrl();

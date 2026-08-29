@@ -9,8 +9,7 @@ const images = Array.from({ length: 23 }, (_, i) => `/imgs/${i}.webp`);
 >
 	<!-- Carousel Track -->
 	<div class="hero-carousel-container relative h-full w-full">
-		{
-			images.map((src, index) => (
+		{images.map((src, index) => (
 				<div
 					class={`hero-carousel-slide absolute inset-0 size-full transition-opacity duration-700 ease-in-out ${
 						index === 0 ? "z-10 opacity-100" : "z-0 opacity-0"
@@ -26,8 +25,7 @@ const images = Array.from({ length: 23 }, (_, i) => `/imgs/${i}.webp`);
 					/>
 					<div class="from-background/40 absolute inset-0 bg-linear-to-t via-transparent to-transparent" />
 				</div>
-			))
-		}
+			))}
 	</div>
 
 	<!-- Navigation Controls -->
@@ -44,7 +42,10 @@ const images = Array.from({ length: 23 }, (_, i) => `/imgs/${i}.webp`);
 			stroke="currentColor"
 			stroke-width="2.5"
 		>
-			<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M15 19l-7-7 7-7"
 			></path>
 		</svg>
 	</button>
@@ -62,7 +63,10 @@ const images = Array.from({ length: 23 }, (_, i) => `/imgs/${i}.webp`);
 			stroke="currentColor"
 			stroke-width="2.5"
 		>
-			<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M9 5l7 7-7 7"
 			></path>
 		</svg>
 	</button>
@@ -78,91 +82,86 @@ const images = Array.from({ length: 23 }, (_, i) => `/imgs/${i}.webp`);
 </div>
 
 <script>
-	function setupHeroCarousel() {
-		let currentIndex = 0;
-		const slides = document.querySelectorAll<HTMLElement>(
-			".hero-carousel-slide"
-		);
-		const totalSlides = slides.length;
-		const currentIndicator = document.getElementById("hero-carousel-current");
-		const prevBtn = document.getElementById("hero-carousel-prev");
-		const nextBtn = document.getElementById("hero-carousel-next");
-		let intervalId: ReturnType<typeof setInterval> | null = null;
+function setupHeroCarousel() {
+	let currentIndex = 0;
+	const slides = document.querySelectorAll<HTMLElement>('.hero-carousel-slide');
+	const totalSlides = slides.length;
+	const currentIndicator = document.getElementById('hero-carousel-current');
+	const prevBtn = document.getElementById('hero-carousel-prev');
+	const nextBtn = document.getElementById('hero-carousel-next');
+	let intervalId: ReturnType<typeof setInterval> | null = null;
 
-		if (totalSlides === 0) return;
+	if (totalSlides === 0) return;
 
-		// Preload adjacent images immediately so clicking Next/Prev doesn't wait on network
-		function preloadAdjacent(idx: number) {
-			const nextIdx = (idx + 1) % totalSlides;
-			const prevIdx = (idx - 1 + totalSlides) % totalSlides;
-			[nextIdx, prevIdx].forEach(i => {
-				const img = slides[i]?.querySelector("img");
-				if (img && img.loading === "lazy") {
-					img.loading = "eager";
-				}
-			});
-		}
-
-		function updateCarousel(newIndex: number) {
-			// Hide current slide
-			slides[currentIndex]?.classList.remove("opacity-100", "z-10");
-			slides[currentIndex]?.classList.add("opacity-0", "z-0");
-
-			// Update index
-			currentIndex = (newIndex + totalSlides) % totalSlides;
-
-			// Show new slide
-			slides[currentIndex]?.classList.remove("opacity-0", "z-0");
-			slides[currentIndex]?.classList.add("opacity-100", "z-10");
-
-			// Update text counter
-			if (currentIndicator) {
-				currentIndicator.textContent = String(currentIndex + 1).padStart(
-					2,
-					"0"
-				);
+	// Preload adjacent images immediately so clicking Next/Prev doesn't wait on network
+	function preloadAdjacent(idx: number) {
+		const nextIdx = (idx + 1) % totalSlides;
+		const prevIdx = (idx - 1 + totalSlides) % totalSlides;
+		[nextIdx, prevIdx].forEach((i) => {
+			const img = slides[i]?.querySelector('img');
+			if (img && img.loading === 'lazy') {
+				img.loading = 'eager';
 			}
-
-			// Preload next & previous images in background
-			preloadAdjacent(currentIndex);
-		}
-
-		function nextSlide() {
-			updateCarousel(currentIndex + 1);
-		}
-
-		function prevSlide() {
-			updateCarousel(currentIndex - 1);
-		}
-
-		function startAutoPlay() {
-			stopAutoPlay();
-			intervalId = setInterval(nextSlide, 4000);
-		}
-
-		function stopAutoPlay() {
-			if (intervalId) {
-				clearInterval(intervalId);
-				intervalId = null;
-			}
-		}
-
-		// Event Listeners
-		prevBtn?.addEventListener("click", () => {
-			prevSlide();
-			startAutoPlay();
 		});
-
-		nextBtn?.addEventListener("click", () => {
-			nextSlide();
-			startAutoPlay();
-		});
-
-		// Initial preload of nearby images & start autoplay
-		preloadAdjacent(0);
-		startAutoPlay();
 	}
 
-	setupHeroCarousel();
-	document.addEventListener("astro:page-load", setupHeroCarousel);
+	function updateCarousel(newIndex: number) {
+		// Hide current slide
+		slides[currentIndex]?.classList.remove('opacity-100', 'z-10');
+		slides[currentIndex]?.classList.add('opacity-0', 'z-0');
+
+		// Update index
+		currentIndex = (newIndex + totalSlides) % totalSlides;
+
+		// Show new slide
+		slides[currentIndex]?.classList.remove('opacity-0', 'z-0');
+		slides[currentIndex]?.classList.add('opacity-100', 'z-10');
+
+		// Update text counter
+		if (currentIndicator) {
+			currentIndicator.textContent = String(currentIndex + 1).padStart(2, '0');
+		}
+
+		// Preload next & previous images in background
+		preloadAdjacent(currentIndex);
+	}
+
+	function nextSlide() {
+		updateCarousel(currentIndex + 1);
+	}
+
+	function prevSlide() {
+		updateCarousel(currentIndex - 1);
+	}
+
+	function startAutoPlay() {
+		stopAutoPlay();
+		intervalId = setInterval(nextSlide, 4000);
+	}
+
+	function stopAutoPlay() {
+		if (intervalId) {
+			clearInterval(intervalId);
+			intervalId = null;
+		}
+	}
+
+	// Event Listeners
+	prevBtn?.addEventListener('click', () => {
+		prevSlide();
+		startAutoPlay();
+	});
+
+	nextBtn?.addEventListener('click', () => {
+		nextSlide();
+		startAutoPlay();
+	});
+
+	// Initial preload of nearby images & start autoplay
+	preloadAdjacent(0);
+	startAutoPlay();
+}
+
+setupHeroCarousel();
+document.addEventListener('astro:page-load', setupHeroCarousel);
 </script>
