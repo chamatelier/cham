@@ -2,14 +2,33 @@
 
 ## Cloudflare Pages
 
+### Configuration
+
+1. **`wrangler.jsonc`**:
+   Configures project name and output directory:
+   ```jsonc
+   {
+     "$schema": "node_modules/wrangler/config-schema.json",
+     "name": "cham",
+     "compatibility_date": "2026-08-30",
+     "pages_build_output_dir": "./dist"
+   }
+   ```
+
+2. **`.env`** (ignored in git):
+   Contains your Cloudflare Account ID:
+   ```env
+   CLOUDFLARE_ACCOUNT_ID=77999a6adf8623a938a76b5217525680
+   ```
+
+### Commands
+
 ```bash
-# clean dist & build
-rm -rf dist && bun run build
+# Build and deploy via package.json script
+bun run deploy
 
-# deploy
-wrangler pages deploy ./dist --project-name=cham
-
-rm -rf dist && bun run build && wrangler pages deploy ./dist --project-name=cham
+# Or run directly:
+rm -rf dist && bun run build && bunx wrangler pages deploy
 ```
 
 ## Notes
