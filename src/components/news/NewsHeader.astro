@@ -6,26 +6,29 @@ const locale = Astro.currentLocale ?? 'vi';
 
 <section class="app-layout">
 	<nav
-		class="text-muted-foreground mb-4 flex gap-2 text-xl"
+		class="text-muted-foreground mb-4 flex gap-2 text-sm sm:text-base font-serif"
 		aria-label="Breadcrumb"
 	>
 		<a
 			href={getRelativeLocaleUrl(locale, "")}
-			class="hover:text-accent transition-colors"
+			class="hover:text-[#b45309] transition-colors"
 			>Trang chủ</a
 		>
 		<span>/</span>
-		<span class="text-foreground font-medium">Tài liệu & Tin tức</span>
+		<span class="text-stone-900 font-medium">Bài viết & Câu chuyện làng nghề</span>
 	</nav>
 	<div class="space-y-4">
+		<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+			GÓC CHUYỆN DI SẢN
+		</span>
 		<h1
-			class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
+			class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
+			style="font-family: var(--font-serif-heading), Georgia, serif;"
 		>
-			Tài liệu & Tin tức
+			Bài viết & Câu chuyện di sản
 		</h1>
-		<p class="text-muted-foreground max-w-3xl text-xl leading-relaxed">
-			Cập nhật thông tin tiêu chuẩn mới nhất và tải xuống tài liệu chuyên môn
-			được biên soạn bởi các chuyên gia thực chiến của ISD.
+		<p class="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+			Khám phá chiều sâu văn hóa dân tộc, quy trình chế tác thủ công tinh hoa và những câu chuyện xúc động phía sau bàn tay vàng của các nghệ nhân Chạm Atelier.
 		</p>
 	</div>
 </section>
