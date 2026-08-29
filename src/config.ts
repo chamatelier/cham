@@ -9,7 +9,7 @@ import { PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
 import userConfig from '@/astro-paper.config';
 import type { ResolvedAstroPaperConfig } from './types/config';
 
-const DEFAULT_OG_IMAGE = 'logo.png';
+const DEFAULT_OG_IMAGE = 'og.png';
 
 export const COMPANY_NAME = 'CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM';
 

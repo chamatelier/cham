@@ -16,6 +16,7 @@
 		"deploy": "astro build && pagefind --site dist && cp -r dist/pagefind public/ && wrangler pages deploy",
 		"deploy:dry": "astro build && pagefind --site dist && cp -r dist/pagefind public/ && wrangler pages deploy --dry-run",
 		"astro": "astro",
+		"generate:og": "bun scripts/generate-og.ts",
 		"convert:webp": "bun scripts/convert-webp.ts",
 		"format:check": "biome check .",
 		"format": "biome check --write .",
@@ -43,6 +44,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.11",
+		"@resvg/resvg-js": "^2.6.2",
 		"@typescript-eslint/parser": "^8.68.0",
 		"eslint": "^10.9.1",
 		"eslint-plugin-astro": "^3.1.0"
