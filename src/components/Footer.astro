@@ -14,172 +14,83 @@ const locale = Astro.currentLocale ?? "vi";
 
 <footer
 	class:list={[
-		"bg-primary relative mt-24 overflow-hidden pt-16 pb-16 text-lg font-bold text-white",
+		"bg-[#292524] relative overflow-hidden pt-16 pb-16 text-base text-stone-300",
 		{ "mt-auto": !noMarginTop },
 		className,
 	]}
 	{...attrs}
 >
 	<!-- Top Accent Line -->
-	<div class="absolute inset-x-0 top-0 h-1 bg-white/30"></div>
+	<div class="absolute inset-x-0 top-0 h-1 bg-[#b45309]"></div>
 
-	<div class="app-layout relative z-10">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 		<!-- Main Footer Grid -->
 		<div class="grid grid-cols-1 gap-10 pb-12 lg:grid-cols-12">
-			<!-- Col 1: About the Company -->
+			<!-- Col 1: About the Brand -->
 			<div class="space-y-4 lg:col-span-6">
-				<div
-					class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 font-extrabold tracking-wider text-white uppercase backdrop-blur-md"
-				>
-					<span class="size-2.5 animate-pulse rounded-full bg-white"></span>
-					ISD Vietnam
-				</div>
 				<h3
-					class="text-2xl font-black tracking-tight text-white sm:text-3xl lg:text-4xl"
+					class="text-2xl sm:text-3xl font-serif font-black tracking-wider text-white uppercase"
+					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM
+					BAMBOO CRAFT
 				</h3>
-				<p class="font-mono font-extrabold tracking-wider text-white">
-					VIETNAM QUALITY IMPROVEMENT CONSULTING COMPANY LIMITED
+				<p class="text-stone-300 max-w-md leading-relaxed">
+					Thương hiệu sản phẩm mây tre thủ công cao cấp. Tôn vinh nét đẹp làng nghề truyền thống Việt Nam với phong cách sống tinh tế và bền vững.
 				</p>
-				<p class="text-lg font-bold text-white italic">
-					"Cải tiến chất lượng, Vững bước tương lai"
+				<p class="text-stone-400 italic font-serif">
+					"Được làm thủ công với sự kiên nhẫn và tình yêu dành cho nghề thủ công truyền thống."
 				</p>
-
-				<div class="pt-2">
-					<div
-						class="inline-block rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-lg backdrop-blur-sm"
-					>
-						<span class="font-bold text-white">Mã số thuế / Số ĐKKD:</span>
-						<span class="ml-2 font-mono font-black text-white">0110824507</span>
-					</div>
-				</div>
 			</div>
 
-			<!-- Col 2: Contact Info -->
-			<div class="space-y-4 lg:col-span-6">
-				<h4 class="flex items-center gap-2 text-xl font-black text-white">
-					<span class="h-5 w-1.5 rounded-full bg-white"></span>
-					Thông Tin Liên Hệ
+			<!-- Col 2: Quick Links & Contact -->
+			<div class="space-y-4 lg:col-span-3">
+				<h4 class="text-lg font-bold text-white tracking-wider uppercase">
+					Liên kết nhanh
 				</h4>
+				<ul class="space-y-2 text-stone-400">
+					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">Trang chủ</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "about")} class="hover:text-white transition-colors">Giới thiệu</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "products")} class="hover:text-white transition-colors">Sản phẩm thủ công</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "news")} class="hover:text-white transition-colors">Bài viết & Câu chuyện</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "contact")} class="hover:text-white transition-colors">Liên hệ</a></li>
+				</ul>
+			</div>
 
-				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-					<!-- Phone Card -->
-					<a
-						href="tel:0948951333"
-						class="group flex items-center gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4 transition-all duration-300 hover:border-white hover:bg-white/20 hover:shadow-lg"
-					>
-						<div
-							class="group-hover:text-primary flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/20 text-white transition-colors group-hover:bg-white"
-						>
-							<svg
-								class="size-6"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2.5"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-								></path>
-							</svg>
-						</div>
-						<div>
-							<div class="font-bold text-white/90">Hotline tư vấn</div>
-							<div class="text-lg font-black text-white">0948.951.333</div>
-						</div>
-					</a>
-
-					<!-- Email Card -->
-					<a
-						href="mailto:isd.vn.ltd@gmail.com"
-						class="group flex items-center gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4 transition-all duration-300 hover:border-white hover:bg-white/20 hover:shadow-lg"
-					>
-						<div
-							class="group-hover:text-primary flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/20 text-white transition-colors group-hover:bg-white"
-						>
-							<svg
-								class="size-6"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2.5"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-								></path>
-							</svg>
-						</div>
-						<div class="min-w-0">
-							<div class="font-bold text-white/90">Email hỗ trợ</div>
-							<div class="truncate text-lg font-black text-white">
-								isd.vn.ltd@gmail.com
-							</div>
-						</div>
-					</a>
-				</div>
-
-				<!-- Address Box -->
-				<div
-					class="flex items-start gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4"
-				>
-					<div
-						class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/20 text-white"
-					>
-						<svg
-							class="size-6"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="2.5"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-							></path>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-						</svg>
-					</div>
-					<div class="leading-relaxed font-bold text-white">
-						<span class="mb-0.5 block text-lg font-black text-white"
-							>Trụ sở chính</span
-						>
-						Số 152 Phố Định Công Thượng, Phường Định Công, Thành phố Hà Nội, Việt
-						Nam.
-					</div>
-				</div>
+			<!-- Col 3: Contact Info -->
+			<div class="space-y-4 lg:col-span-3">
+				<h4 class="text-lg font-bold text-white tracking-wider uppercase">
+					Thông tin liên hệ
+				</h4>
+				<p class="text-stone-400">
+					Hotline: <a href="tel:0948951333" class="text-white hover:underline">0948.951.333</a>
+				</p>
+				<p class="text-stone-400">
+					Email: <a href="mailto:contact@bamboocraft.vn" class="text-white hover:underline">contact@bamboocraft.vn</a>
+				</p>
+				<p class="text-stone-400 leading-relaxed">
+					Làng nghề mây tre đan thủ công truyền thống, Việt Nam.
+				</p>
 			</div>
 		</div>
 
 		<!-- Bottom Copyright Area -->
 		<div
-			class="flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 font-bold text-white sm:flex-row"
+			class="flex flex-col items-center justify-between gap-4 border-t border-stone-800 pt-8 text-sm text-stone-500 sm:flex-row"
 		>
 			<p>
-				© {currentYear} CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM. Bảo lưu
-				mọi quyền.
+				© {currentYear} BAMBOO CRAFT. Bảo lưu mọi quyền.
 			</p>
 
-			<div class="flex items-center gap-5">
+			<div class="flex items-center gap-5 text-stone-400">
 				<a
 					href={getRelativeLocaleUrl(locale, "about")}
-					class="transition-colors hover:underline">Giới thiệu</a
+					class="transition-colors hover:text-white">Chính sách bảo mật</a
 				>
-				<span class="text-white/40">•</span>
+				<span>•</span>
 				<a
 					href={getRelativeLocaleUrl(locale, "contact")}
-					class="transition-colors hover:underline">Liên hệ</a
+					class="transition-colors hover:text-white">Điều khoản sử dụng</a
 				>
-				<span class="text-white/40">•</span>
-				<Socials />
 			</div>
 		</div>
 	</div>

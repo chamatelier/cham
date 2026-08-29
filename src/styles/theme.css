@@ -10,32 +10,33 @@
 	--color-muted-foreground: var(--muted-foreground);
 	--color-border: var(--border);
 	--font-app: var(--font-inter);
-	--font-heading: var(--font-manrope);
+	--font-heading: var(--font-serif-heading);
 }
 
-/* Light theme values */
+/* Light theme values - Warm Craftsmanship Palette */
 :root,
 [data-theme="light"] {
-	--primary: #007F53;
-	--background: #fcfcfd;
-	--foreground: #1e293b;
-	--accent: #059669; /* Emerald-600 — Sustainable Green */
+	--primary: #6d4c2b; /* Rich earthy brown */
+	--background: #fdfbf7; /* Clean warm soft white */
+	--foreground: #1c1917; /* Dark warm charcoal */
+	--accent: #b45309; /* Warm amber / terracotta */
 	--accent-foreground: #ffffff;
-	--accent-blue: #2563eb; /* Blue-600 — Quality */
-	--muted: #f1f5f9;
-	--muted-foreground: #64748b;
-	--border: #e2e8f0;
+	--accent-blue: #78350f;
+	--muted: #f4efe6; /* Light warm beige */
+	--muted-foreground: #78716c; /* Stone grey */
+	--border: #e7dfd5; /* Soft warm border */
 }
 
 /* Dark theme values */
 [data-theme="dark"] {
-	--primary: #007F53;
-	--background: #0f172a;
-	--foreground: #f8fafc;
-	--accent: #34d399; /* Emerald-400 */
+	--primary: #8d633b;
+	--background: #1c1917;
+	--foreground: #fdfbf7;
+	--accent: #d97706;
 	--accent-foreground: #ffffff;
-	--accent-blue: #60a5fa; /* Blue-400 */
-	--muted: #1e293b;
-	--muted-foreground: #94a3b8;
-	--border: #334155;
+	--accent-blue: #b45309;
+	--muted: #292524;
+	--muted-foreground: #a8a29e;
+	--border: #44403c;
 }
+

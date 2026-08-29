@@ -2,12 +2,12 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
 	site: {
-		url: "https://isdvietnam.vn/",
-		title: "ISD VIETNAM",
+		url: "https://bamboocraft.vn/",
+		title: "BAMBOO CRAFT",
 		description:
-			"Chuyên gia tư vấn, đào tạo hệ thống tiêu chuẩn & Hỗ trợ nghiệm xưởng uy tín.",
-		author: "ISD",
-		profile: "https://isdvietnam.vn",
+			"Giỏ tre thủ công cao cấp. Thân thiện môi trường – Tinh tế & bền đẹp.",
+		author: "BAMBOO CRAFT",
+		profile: "https://bamboocraft.vn",
 		ogImage: "logo.png",
 		lang: "vi",
 		timezone: "Asia/Ho_Chi_Minh",

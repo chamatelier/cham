@@ -2,32 +2,25 @@
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import Layout from "@/layouts/Layout.astro";
-import Customers from "@/components/Customers.astro";
 
 // Home Page Sections
 import Hero from "@/components/home/Hero.astro";
-import Stats from "@/components/home/Stats.astro";
 import AboutSnippet from "@/components/home/AboutSnippet.astro";
 import FeaturedServices from "@/components/home/FeaturedServices.astro";
-import WhyChooseUs from "@/components/home/WhyChooseUs.astro";
-import CTA from "@/components/home/CTA.astro";
 ---
 
 <Layout
-	title="ISD VIETNAM | Chuyên gia Tư vấn Tiêu chuẩn & Nghiệm xưởng"
-	description="ISD là đơn vị uy tín với hơn 10 năm kinh nghiệm tư vấn, đào tạo hệ thống quản lý theo tiêu chuẩn quốc tế và hỗ trợ nghiệm xưởng chuyên nghiệp."
+	title="BAMBOO CRAFT | Giỏ tre thủ công cao cấp"
+	description="Chạm vào tinh hoa thủ công Việt - Giỏ tre thủ công cao cấp, thân thiện môi trường, tinh tế & bền đẹp."
 >
 	<Header />
 
-	<main id="main-content" class="w-full">
+	<main id="main-content" class="w-full bg-[#fdfbf7]">
 		<Hero />
-		<Stats />
 		<AboutSnippet />
 		<FeaturedServices />
-		<WhyChooseUs />
-		<Customers />
-		<CTA />
 	</main>
 
 	<Footer />
 </Layout>
+
