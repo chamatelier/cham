@@ -1,78 +1,125 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const locale = Astro.currentLocale ?? "vi";
+const locale = Astro.currentLocale ?? 'vi';
 ---
 
-<section class="relative w-full bg-[#4a3017] text-white overflow-hidden py-16 sm:py-20 lg:py-28 select-none" id="hero-touch-section">
+<section
+	class="relative w-full bg-[#4a3017] text-white overflow-hidden py-16 sm:py-20 lg:py-28 select-none"
+	id="hero-touch-section"
+>
 	<!-- Background Luxury Texture & Ambient Glow -->
-	<div class="absolute inset-0 opacity-15 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
-	<div class="hero-ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+	<div
+		class="absolute inset-0 opacity-15 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"
+	></div>
+	<div
+		class="hero-ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none"
+	></div>
 
 	<!-- Giant Background Watermark Seal SVG (Subtle Craft Heritage) -->
-	<div class="absolute -right-16 -top-16 w-96 h-96 opacity-[0.04] pointer-events-none rotate-12 text-white">
+	<div
+		class="absolute -right-16 -top-16 w-96 h-96 opacity-[0.04] pointer-events-none rotate-12 text-white"
+	>
 		<svg viewBox="0 0 381.01 381.01" fill="currentColor">
-			<path d="M39.53,180.44h140.92V99.93h-20.13v40.12c0,11.18-9.06,20.26-20.26,20.26H79.94 c-11.2,0-20.26-9.09-20.26-20.26V79.94c0-11.2,9.06-20.29,20.26-20.29h60.11c11.15,0,20.17,9,20.26,20.13h20.13V39.53H39.53V180.44 z" />
-			<path d="M240.87,59.65h60.34c11.11,0,20.13,9.02,20.15,20.13h20.13V39.53H200.57v140.92h20.13v-40.28 c0-11.11,9.02-20.11,20.11-20.11h60.45c11.11,0,20.11,9,20.11,20.11v40.28h20.13V99.93H220.7V79.83 C220.7,68.69,229.74,59.65,240.87,59.65z" />
-			<path d="M39.53,240.82h20.13c0.02-11.11,9.04-20.13,20.15-20.13h60.34c11.13,0,20.17,9.04,20.17,20.17v20.11H39.53 v80.51h140.92V200.57H39.53V240.82z M160.31,321.36H59.65v-20.15c0-11.11,9-20.11,20.11-20.11h60.45c11.09,0,20.11,9,20.11,20.11 V321.36z" />
-			<path d="M291.85,220.7l-6.5,6.5c-7.92,7.92-20.76,7.94-28.67,0.02l-6.52-6.52l-20.13-20.13h-29.46v140.92h20.13v-0.01 h100.66v0.01h20.13V200.57h-29.51L291.85,220.7z M321.36,220.7v100.65H220.7V220.7h1.01l49.32,49.32l49.32-49.32H321.36z" />
+			<path
+				d="M39.53,180.44h140.92V99.93h-20.13v40.12c0,11.18-9.06,20.26-20.26,20.26H79.94 c-11.2,0-20.26-9.09-20.26-20.26V79.94c0-11.2,9.06-20.29,20.26-20.29h60.11c11.15,0,20.17,9,20.26,20.13h20.13V39.53H39.53V180.44 z"
+			/>
+			<path
+				d="M240.87,59.65h60.34c11.11,0,20.13,9.02,20.15,20.13h20.13V39.53H200.57v140.92h20.13v-40.28 c0-11.11,9.02-20.11,20.11-20.11h60.45c11.11,0,20.11,9,20.11,20.11v40.28h20.13V99.93H220.7V79.83 C220.7,68.69,229.74,59.65,240.87,59.65z"
+			/>
+			<path
+				d="M39.53,240.82h20.13c0.02-11.11,9.04-20.13,20.15-20.13h60.34c11.13,0,20.17,9.04,20.17,20.17v20.11H39.53 v80.51h140.92V200.57H39.53V240.82z M160.31,321.36H59.65v-20.15c0-11.11,9-20.11,20.11-20.11h60.45c11.09,0,20.11,9,20.11,20.11 V321.36z"
+			/>
+			<path
+				d="M291.85,220.7l-6.5,6.5c-7.92,7.92-20.76,7.94-28.67,0.02l-6.52-6.52l-20.13-20.13h-29.46v140.92h20.13v-0.01 h100.66v0.01h20.13V200.57h-29.51L291.85,220.7z M321.36,220.7v100.65H220.7V220.7h1.01l49.32,49.32l49.32-49.32H321.36z"
+			/>
 		</svg>
 	</div>
 
 	<!-- Floating Gold Particles Canvas (Motion Powered) -->
-	<div id="hero-sparks-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+	<div
+		id="hero-sparks-container"
+		class="absolute inset-0 pointer-events-none overflow-hidden z-0"
+	></div>
 
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-			
 			<!-- Left Column: Handcrafted Art Gallery Cards with Magnetic Parallax -->
-			<div class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4" data-hero-gallery-left>
+			<div
+				class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4"
+				data-hero-gallery-left
+			>
 				<!-- Main Top Card (Chạm Lacquer Box) -->
-				<div class="hero-interactive-card hero-card-left-main relative w-64 sm:w-76 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/30 transform -rotate-1 cursor-pointer will-change-transform group">
+				<div
+					class="hero-interactive-card hero-card-left-main relative w-64 sm:w-76 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/30 transform -rotate-1 cursor-pointer will-change-transform group"
+				>
 					<img
 						src="/images/cham/cham_lacquer_box.jpg"
 						alt="Hộp sơn mài thủ công cao cấp Chạm Atelier"
 						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 						loading="eager"
-					/>
-					<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+					>
+					<div
+						class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"
+					></div>
 					<!-- Touch ripple overlay container -->
-					<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
+					<div
+						class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"
+					></div>
 					<!-- Touch Hint Badge -->
-					<div class="touch-hint absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-amber-300/40 text-[11px] font-serif tracking-wider text-amber-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center gap-1.5 shadow-md">
-						<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+					<div
+						class="touch-hint absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-amber-300/40 text-[11px] font-serif tracking-wider text-amber-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center gap-1.5 shadow-md"
+					>
+						<span
+							class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"
+						></span>
 						<span>Chạm để cảm nhận</span>
 					</div>
 				</div>
 
 				<!-- Floating Bottom Cards -->
 				<div class="flex gap-3 sm:gap-4 -mt-4 lg:-mt-6 ml-4 sm:ml-8">
-					<div class="hero-interactive-card hero-card-left-sub1 relative w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 cursor-pointer will-change-transform group">
+					<div
+						class="hero-interactive-card hero-card-left-sub1 relative w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 cursor-pointer will-change-transform group"
+					>
 						<img
 							src="/images/cham/cham_bat_trang_ceramic.jpg"
 							alt="Gốm sứ Bát Tràng tinh hoa"
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 							loading="eager"
-						/>
-						<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"></div>
+						>
+						<div
+							class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"
+						></div>
 					</div>
-					<div class="hero-interactive-card hero-card-left-sub2 relative w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 cursor-pointer will-change-transform group">
+					<div
+						class="hero-interactive-card hero-card-left-sub2 relative w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 cursor-pointer will-change-transform group"
+					>
 						<img
 							src="/images/cham/basket_hero_card1.jpg"
 							alt="Mây tre đan Phú Vinh thủ công"
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 							loading="eager"
-						/>
-						<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"></div>
+						>
+						<div
+							class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"
+						></div>
 					</div>
 				</div>
 			</div>
 
 			<!-- Center Column: Main Headline & Call To Action -->
-			<div class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0" data-hero-center>
+			<div
+				class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0"
+				data-hero-center
+			>
 				<!-- Brand Tagline Badge with Touch pulse -->
-				<div class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-white/10 backdrop-blur-md text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider will-change-transform shadow-md">
-					<span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+				<div
+					class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-white/10 backdrop-blur-md text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider will-change-transform shadow-md"
+				>
+					<span
+						class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"
+					></span>
 					<span>✦ A Touch to Remember ✦</span>
 				</div>
 
@@ -80,8 +127,10 @@ const locale = Astro.currentLocale ?? "vi";
 					class="hero-title text-4xl sm:text-5xl lg:text-[58px] font-serif font-bold text-white tracking-tight leading-[1.12] will-change-transform"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					Nghệ thuật<br />
-					<span class="relative inline-block text-amber-100 font-extrabold group">
+					Nghệ thuật<br>
+					<span
+						class="relative inline-block text-amber-100 font-extrabold group"
+					>
 						thủ công tinh hoa
 						<!-- Handcrafted Calligraphy Brush Stroke Underline -->
 						<svg
@@ -106,217 +155,68 @@ const locale = Astro.currentLocale ?? "vi";
 					</span>
 				</h1>
 
-				<p class="hero-desc text-stone-200 text-sm sm:text-base font-light tracking-wide max-w-md mx-auto leading-relaxed will-change-transform">
-					Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.
+				<p
+					class="hero-desc text-stone-200 text-sm sm:text-base font-light tracking-wide max-w-md mx-auto leading-relaxed will-change-transform"
+				>
+					Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công
+					mang tinh thần Việt đương đại.
 				</p>
 
-				<div class="hero-cta pt-3 will-change-transform flex flex-col sm:flex-row items-center justify-center gap-3">
+				<div
+					class="hero-cta pt-3 will-change-transform flex flex-col sm:flex-row items-center justify-center gap-3"
+				>
 					<a
 						href={getRelativeLocaleUrl(locale, "products")}
 						class="hero-button inline-flex items-center gap-2.5 px-8 py-3 rounded-full bg-amber-100 text-stone-900 font-semibold text-sm sm:text-base hover:bg-white hover:shadow-[0_0_25px_rgba(251,191,36,0.5)] transition-all duration-300 shadow-xl group cursor-pointer"
 					>
 						<span>Khám phá bộ sưu tập</span>
-						<svg class="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-							<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+						<svg
+							class="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="2.5"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+							/>
 						</svg>
 					</a>
 				</div>
 			</div>
 
 			<!-- Right Column: Accent Lifestyle Card with Touch Interaction -->
-			<div class="lg:col-span-3 relative flex flex-col items-center lg:items-end" data-hero-gallery-right>
-				<div class="hero-interactive-card hero-card-right relative w-56 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/30 transform rotate-1 cursor-pointer will-change-transform group">
+			<div
+				class="lg:col-span-3 relative flex flex-col items-center lg:items-end"
+				data-hero-gallery-right
+			>
+				<div
+					class="hero-interactive-card hero-card-right relative w-56 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/30 transform rotate-1 cursor-pointer will-change-transform group"
+				>
 					<img
 						src="/images/cham/side_lifestyle_basket.jpg"
 						alt="Không gian sống đậm chất thủ công đương đại Chạm"
 						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 						loading="eager"
-					/>
-					<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
-					<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
-					<div class="touch-hint absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-amber-300/40 text-[11px] font-serif tracking-wider text-amber-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center gap-1.5 shadow-md">
-						<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+					>
+					<div
+						class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"
+					></div>
+					<div
+						class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"
+					></div>
+					<div
+						class="touch-hint absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-amber-300/40 text-[11px] font-serif tracking-wider text-amber-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center gap-1.5 shadow-md"
+					>
+						<span
+							class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"
+						></span>
 						<span>Chạm để cảm nhận</span>
 					</div>
 				</div>
 			</div>
-
 		</div>
 	</div>
 </section>
-
-<script>
-	import { animate, spring, hover } from "motion";
-
-	function initHeroAnimations() {
-		// 1. Core Entrance Animations
-		const badge = document.querySelector(".hero-badge");
-		const title = document.querySelector(".hero-title");
-		const desc = document.querySelector(".hero-desc");
-		const cta = document.querySelector(".hero-cta");
-		const strokePath = document.querySelector("#hero-stroke-path");
-
-		if (badge) {
-			animate(badge, { opacity: [0, 1], y: [-20, 0], scale: [0.9, 1] }, { duration: 0.7, easing: spring({ stiffness: 300, damping: 20 }) });
-		}
-		if (title) {
-			animate(title, { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, delay: 0.1, easing: "ease-out" });
-		}
-		if (desc) {
-			animate(desc, { opacity: [0, 1], y: [25, 0] }, { duration: 0.7, delay: 0.25, easing: "ease-out" });
-		}
-		if (cta) {
-			animate(cta, { opacity: [0, 1], y: [20, 0], scale: [0.95, 1] }, { duration: 0.6, delay: 0.35, easing: spring({ stiffness: 220, damping: 15 }) });
-		}
-
-		// 2. SVG Calligraphy Stroke Draw-on Animation
-		if (strokePath) {
-			animate(strokePath, { strokeDashoffset: [300, 0] }, { duration: 1.1, delay: 0.5, easing: "ease-out" });
-		}
-
-		// 3. Floating Ambient Glow Pulse
-		const glow = document.querySelector(".hero-ambient-glow");
-		if (glow) {
-			animate(glow, { scale: [1, 1.3, 1], opacity: [0.35, 0.65, 0.35] }, { duration: 7, repeat: Infinity, easing: "ease-in-out" });
-		}
-
-		// 4. Cards Entrance Orchestration
-		const leftMain = document.querySelector(".hero-card-left-main");
-		const leftSub1 = document.querySelector(".hero-card-left-sub1");
-		const leftSub2 = document.querySelector(".hero-card-left-sub2");
-		const rightCard = document.querySelector(".hero-card-right");
-
-		if (leftMain) {
-			animate(leftMain, { opacity: [0, 1], x: [-35, 0], y: [25, 0] }, { duration: 0.9, delay: 0.2, easing: spring({ stiffness: 250, damping: 22 }) });
-		}
-		if (leftSub1) {
-			animate(leftSub1, { opacity: [0, 1], y: [35, 0], rotate: [0, 2] }, { duration: 0.85, delay: 0.35, easing: spring({ stiffness: 280, damping: 20 }) });
-		}
-		if (leftSub2) {
-			animate(leftSub2, { opacity: [0, 1], y: [35, 0], rotate: [0, -2] }, { duration: 0.85, delay: 0.45, easing: spring({ stiffness: 280, damping: 20 }) });
-		}
-		if (rightCard) {
-			animate(rightCard, { opacity: [0, 1], x: [35, 0], y: [25, 0] }, { duration: 0.9, delay: 0.3, easing: spring({ stiffness: 250, damping: 22 }) });
-		}
-
-		// 5. Ambient Gold Dust Spark Generation
-		const sparksContainer = document.querySelector("#hero-sparks-container");
-		if (sparksContainer && !sparksContainer.hasChildNodes()) {
-			for (let i = 0; i < 18; i++) {
-				const spark = document.createElement("div");
-				const size = Math.random() * 4 + 2;
-				const startX = Math.random() * 100;
-				const startY = Math.random() * 100;
-				const duration = Math.random() * 6 + 5;
-				const delay = Math.random() * 4;
-
-				spark.className = "absolute rounded-full bg-amber-300/40 pointer-events-none blur-[0.5px] shadow-[0_0_8px_rgba(251,191,36,0.6)]";
-				spark.style.width = `${size}px`;
-				spark.style.height = `${size}px`;
-				spark.style.left = `${startX}%`;
-				spark.style.top = `${startY}%`;
-				sparksContainer.appendChild(spark);
-
-				animate(
-					spark,
-					{
-						y: [0, -40 - Math.random() * 50],
-						x: [0, (Math.random() - 0.5) * 30],
-						opacity: [0, 0.7, 0],
-						scale: [0.8, 1.3, 0.8]
-					},
-					{
-						duration,
-						delay,
-						repeat: Infinity,
-						easing: "ease-in-out"
-					}
-				);
-			}
-		}
-
-		// 6. Interactive "Chạm" (Tactile Touch) on Art Cards with Explosive Gold Sparks
-		const interactiveCards = document.querySelectorAll(".hero-interactive-card");
-		interactiveCards.forEach((card) => {
-			// Magnetic tilt on mouse move
-			const handleMouseMove = (e: Event) => {
-				const mouseEvent = e as MouseEvent;
-				const rect = (card as HTMLElement).getBoundingClientRect();
-				const x = mouseEvent.clientX - rect.left;
-				const y = mouseEvent.clientY - rect.top;
-				const xPct = (x / rect.width - 0.5) * 14;
-				const yPct = (y / rect.height - 0.5) * -14;
-				(card as HTMLElement).style.transform = `perspective(800px) rotateX(${yPct}deg) rotateY(${xPct}deg) translateY(-8px) scale(1.05)`;
-			};
-
-			const handleMouseLeave = () => {
-				(card as HTMLElement).style.transform = "";
-			};
-
-			card.addEventListener("mousemove", handleMouseMove);
-			card.addEventListener("mouseleave", handleMouseLeave);
-
-			// Tactile Gold Touch Ripple & Spark Burst on Click
-			card.addEventListener("click", (e: Event) => {
-				const mouseEvent = e as MouseEvent;
-				const rect = (card as HTMLElement).getBoundingClientRect();
-				const rippleContainer = card.querySelector(".touch-ripple-container");
-				if (!rippleContainer) return;
-
-				const clickX = mouseEvent.clientX - rect.left;
-				const clickY = mouseEvent.clientY - rect.top;
-
-				// 1. Concentric gold wave ripple
-				const ripple = document.createElement("div");
-				ripple.className = "absolute rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 bg-radial from-amber-200/70 via-amber-400/40 to-transparent border border-amber-300 shadow-[0_0_24px_rgba(251,191,36,0.9)]";
-				ripple.style.left = `${clickX}px`;
-				ripple.style.top = `${clickY}px`;
-				ripple.style.width = "24px";
-				ripple.style.height = "24px";
-				rippleContainer.appendChild(ripple);
-
-				animate(ripple, { scale: [1, 18], opacity: [1, 0] }, { duration: 0.8, easing: "ease-out" }).then(() => ripple.remove());
-
-				// 2. Micro spark burst particles
-				for (let i = 0; i < 8; i++) {
-					const particle = document.createElement("div");
-					const angle = (i / 8) * Math.PI * 2;
-					const distance = Math.random() * 45 + 30;
-					const destX = Math.cos(angle) * distance;
-					const destY = Math.sin(angle) * distance;
-
-					particle.className = "absolute rounded-full pointer-events-none bg-amber-300 shadow-[0_0_10px_rgba(251,191,36,1)]";
-					particle.style.left = `${clickX}px`;
-					particle.style.top = `${clickY}px`;
-					particle.style.width = "5px";
-					particle.style.height = "5px";
-					rippleContainer.appendChild(particle);
-
-					animate(particle, { x: [0, destX], y: [0, destY], scale: [1.2, 0], opacity: [1, 0] }, { duration: 0.6, easing: "ease-out" }).then(() => particle.remove());
-				}
-
-				// 3. Tactile compression spring bounce
-				animate(card, { scale: [1.05, 0.95, 1.06, 1.05] }, { duration: 0.45, easing: spring({ stiffness: 600, damping: 14 }) });
-			});
-		});
-
-		// 7. Button Spring Feedback
-		const button = document.querySelector(".hero-button");
-		if (button) {
-			hover(button, () => {
-				animate(button, { scale: 1.06, y: -2 }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
-				return () => {
-					animate(button, { scale: 1, y: 0 }, { duration: 0.25 });
-				};
-			});
-		}
-	}
-
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initHeroAnimations);
-	} else {
-		initHeroAnimations();
-	}
-	document.addEventListener("astro:page-load", initHeroAnimations);
-	document.addEventListener("astro:after-swap", initHeroAnimations);
-</script>

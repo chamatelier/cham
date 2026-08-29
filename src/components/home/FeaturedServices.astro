@@ -1,97 +1,111 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const locale = Astro.currentLocale ?? "vi";
+const locale = Astro.currentLocale ?? 'vi';
 
 const ecosystemServices = [
 	{
-		number: "01",
-		title: "Quà tặng văn hóa VIP",
-		enTitle: "VIP Cultural Gifts",
-		desc: "Bộ quà tặng may đo kết hợp hộp gỗ thủ công mỹ nghệ, sơn mài tinh xảo và thức uống bản địa thượng hạng — hoàn hảo cho ngoại giao và các sự kiện tầm cỡ.",
-		tags: ["Sơn mài Hạ Thái", "Hộp gỗ khắc", "Khảm xà cừ", "Quà ngoại giao"],
-		accentColor: "from-amber-700/20 to-stone-900/40"
+		number: '01',
+		title: 'Quà tặng văn hóa VIP',
+		enTitle: 'VIP Cultural Gifts',
+		desc: 'Bộ quà tặng may đo kết hợp hộp gỗ thủ công mỹ nghệ, sơn mài tinh xảo và thức uống bản địa thượng hạng — hoàn hảo cho ngoại giao và các sự kiện tầm cỡ.',
+		tags: ['Sơn mài Hạ Thái', 'Hộp gỗ khắc', 'Khảm xà cừ', 'Quà ngoại giao'],
+		accentColor: 'from-amber-700/20 to-stone-900/40',
 	},
 	{
-		number: "02",
-		title: "Nội thất & Décor kiến trúc",
-		enTitle: "Architectural Deco",
-		desc: "Đưa chất liệu bản địa (mây, tre, gỗ tự nhiên, gốm thủ công) vào không gian nội thất đương đại (F&B, khách sạn nghỉ dưỡng, văn phòng cao cấp) tạo điểm nhấn văn hóa sâu sắc.",
-		tags: ["F&B & Resort", "Mây tre đan", "Gốm Bát Tràng", "Không gian xanh"],
-		accentColor: "from-stone-700/20 to-amber-900/40"
+		number: '02',
+		title: 'Nội thất & Décor kiến trúc',
+		enTitle: 'Architectural Deco',
+		desc: 'Đưa chất liệu bản địa (mây, tre, gỗ tự nhiên, gốm thủ công) vào không gian nội thất đương đại (F&B, khách sạn nghỉ dưỡng, văn phòng cao cấp) tạo điểm nhấn văn hóa sâu sắc.',
+		tags: ['F&B & Resort', 'Mây tre đan', 'Gốm Bát Tràng', 'Không gian xanh'],
+		accentColor: 'from-stone-700/20 to-amber-900/40',
 	},
 	{
-		number: "03",
-		title: "Quà tặng du lịch & thương mại",
-		enTitle: "Tourism & Commercial Gifts",
-		desc: "Linh vật thủ công mang đậm bản sắc Việt, bộ quà tặng văn phòng thân thiện môi trường (sổ tay, bút gỗ, túi tote in logo) cho các chiến dịch quảng bá thương hiệu quy mô.",
-		tags: ["Eco-friendly", "Marketing Kit", "Linh vật văn hóa", "Tùy biến Logo"],
-		accentColor: "from-amber-900/20 to-stone-800/40"
-	}
+		number: '03',
+		title: 'Quà tặng du lịch & thương mại',
+		enTitle: 'Tourism & Commercial Gifts',
+		desc: 'Linh vật thủ công mang đậm bản sắc Việt, bộ quà tặng văn phòng thân thiện môi trường (sổ tay, bút gỗ, túi tote in logo) cho các chiến dịch quảng bá thương hiệu quy mô.',
+		tags: [
+			'Eco-friendly',
+			'Marketing Kit',
+			'Linh vật văn hóa',
+			'Tùy biến Logo',
+		],
+		accentColor: 'from-amber-900/20 to-stone-800/40',
+	},
 ];
 
 const productCollections = [
 	{
-		id: "lacquer-craft",
-		title: "Charm - Lacquer (Sơn Mài)",
-		salePrice: "1,850,000₫",
-		category: "VIP CULTURAL GIFTS",
-		image: "/images/cham/cham_lacquer_box.jpg",
-		alt: "Hộp sơn mài thủ công khảm trai cao cấp",
-		badge: "Bespoke"
+		id: 'lacquer-craft',
+		title: 'Charm - Lacquer (Sơn Mài)',
+		salePrice: '1,850,000₫',
+		category: 'VIP CULTURAL GIFTS',
+		image: '/images/cham/cham_lacquer_box.jpg',
+		alt: 'Hộp sơn mài thủ công khảm trai cao cấp',
+		badge: 'Bespoke',
 	},
 	{
-		id: "bat-trang-tea",
-		title: "Bộ trà gốm mộc Bát Tràng",
-		salePrice: "890,000₫",
-		category: "WOODEN & CERAMIC DECOR",
-		image: "/images/cham/cham_bat_trang_ceramic.jpg",
-		alt: "Bộ ấm chén gốm men mộc Bát Tràng",
-		badge: "Handmade"
+		id: 'bat-trang-tea',
+		title: 'Bộ trà gốm mộc Bát Tràng',
+		salePrice: '890,000₫',
+		category: 'WOODEN & CERAMIC DECOR',
+		image: '/images/cham/cham_bat_trang_ceramic.jpg',
+		alt: 'Bộ ấm chén gốm men mộc Bát Tràng',
+		badge: 'Handmade',
 	},
 	{
-		id: "phu-vinh-basket",
-		title: "Giỏ mây tre đan Phú Vinh",
-		salePrice: "650,000₫",
-		category: "ARCHITECTURAL DECO",
-		image: "/images/cham/basket_hero_card1.jpg",
-		alt: "Giỏ mây tre đan thủ công mỹ nghệ",
-		badge: "Eco-friendly"
+		id: 'phu-vinh-basket',
+		title: 'Giỏ mây tre đan Phú Vinh',
+		salePrice: '650,000₫',
+		category: 'ARCHITECTURAL DECO',
+		image: '/images/cham/basket_hero_card1.jpg',
+		alt: 'Giỏ mây tre đan thủ công mỹ nghệ',
+		badge: 'Eco-friendly',
 	},
 	{
-		id: "decor-stool",
-		title: "Bàn xếp gỗ Duyên Thái TB01",
-		salePrice: "1,300,000₫",
-		category: "WOODEN DECOR",
-		image: "/images/cham/product_folding_stool.jpg",
-		alt: "Bàn ghế xếp thủ công gỗ tự nhiên",
-		badge: "New"
-	}
+		id: 'decor-stool',
+		title: 'Bàn xếp gỗ Duyên Thái TB01',
+		salePrice: '1,300,000₫',
+		category: 'WOODEN DECOR',
+		image: '/images/cham/product_folding_stool.jpg',
+		alt: 'Bàn ghế xếp thủ công gỗ tự nhiên',
+		badge: 'New',
+	},
 ];
 
 const testimonials = [
 	{
-		client: "Mầm Distillery",
-		quote: "Đối tác chiến lược hiện thực hóa các dòng sản phẩm đậm đà phong vị Việt như các bộ sưu tập 'Đất Nước Vàng Son', 'Việt Định Thần Tích' và 'Mạch Việt'."
+		client: 'Mầm Distillery',
+		quote:
+			"Đối tác chiến lược hiện thực hóa các dòng sản phẩm đậm đà phong vị Việt như các bộ sưu tập 'Đất Nước Vàng Son', 'Việt Định Thần Tích' và 'Mạch Việt'.",
 	},
 	{
-		client: "Vinacontrol & Upgrade",
-		quote: "Lựa chọn Chạm Atelier thực hiện bộ quà tặng độc bản 'Ngũ Sắc Thăng Hoa', tôn vinh vẻ đẹp đa chiều của di sản văn hóa Việt Nam trong các dịp tiếp đón ngoại giao."
+		client: 'Vinacontrol & Upgrade',
+		quote:
+			"Lựa chọn Chạm Atelier thực hiện bộ quà tặng độc bản 'Ngũ Sắc Thăng Hoa', tôn vinh vẻ đẹp đa chiều của di sản văn hóa Việt Nam trong các dịp tiếp đón ngoại giao.",
 	},
 	{
-		client: "Urban Home",
-		quote: "Hơn +1,000 sản phẩm Décor nội thất được chuyển giao tới tay hàng ngàn khách hàng với thiết kế ấn tượng và phản hồi vô cùng tích cực về độ hoàn thiện."
-	}
+		client: 'Urban Home',
+		quote:
+			'Hơn +1,000 sản phẩm Décor nội thất được chuyển giao tới tay hàng ngàn khách hàng với thiết kế ấn tượng và phản hồi vô cùng tích cực về độ hoàn thiện.',
+	},
 ];
 ---
 
 <!-- Comprehensive Ecosystem Services Section -->
-<section class="bg-white py-16 sm:py-20 lg:py-24 border-t border-stone-100 overflow-hidden" id="ecosystem-section">
+<section
+	class="bg-white py-16 sm:py-20 lg:py-24 border-t border-stone-100 overflow-hidden"
+	id="ecosystem-section"
+>
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-		
 		<!-- Section Header -->
-		<div class="text-center max-w-3xl mx-auto space-y-4 ecosystem-header will-change-transform">
-			<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+		<div
+			class="text-center max-w-3xl mx-auto space-y-4 ecosystem-header will-change-transform"
+		>
+			<span
+				class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+			>
 				HỆ SINH THÁI TOÀN DIỆN
 			</span>
 			<h2
@@ -101,7 +115,9 @@ const testimonials = [
 				Giao lộ giữa Sáng tạo Hiện đại & Xưởng Thủ công Tinh hoa
 			</h2>
 			<p class="text-stone-600 text-base sm:text-lg">
-				Vận hành tại điểm giao thoa giữa Creative Agency và Xưởng chế tác Thủ công cao cấp, Chạm Atelier mang đến giải pháp trọn gói A-Z cho doanh nghiệp.
+				Vận hành tại điểm giao thoa giữa Creative Agency và Xưởng chế tác Thủ
+				công cao cấp, Chạm Atelier mang đến giải pháp trọn gói A-Z cho doanh
+				nghiệp.
 			</p>
 		</div>
 
@@ -143,10 +159,17 @@ const testimonials = [
 		</div>
 
 		<!-- Product System Showcase -->
-		<div class="pt-12 border-t border-stone-200/80" id="featured-products-section">
-			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 products-header will-change-transform">
+		<div
+			class="pt-12 border-t border-stone-200/80"
+			id="featured-products-section"
+		>
+			<div
+				class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 products-header will-change-transform"
+			>
 				<div>
-					<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+					<span
+						class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+					>
 						HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC
 					</span>
 					<h3
@@ -161,13 +184,26 @@ const testimonials = [
 					class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base group"
 				>
 					<span>Xem tất cả danh mục</span>
-					<svg class="size-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+					<svg
+						class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+						/>
 					</svg>
 				</a>
 			</div>
 
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-cards-grid">
+			<div
+				class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+				id="product-cards-grid"
+			>
 				{productCollections.map((p) => (
 					<div class="product-item-card group flex flex-col space-y-3 bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200/80 transition-colors will-change-transform cursor-pointer">
 						<div class="relative w-full aspect-square bg-white rounded-xl overflow-hidden p-2 flex items-center justify-center border border-stone-100">
@@ -198,9 +234,16 @@ const testimonials = [
 		</div>
 
 		<!-- Customer Testimonials Section (+1000 Khách hàng & +10 Doanh nghiệp đối tác) -->
-		<div class="mt-20 pt-16 border-t border-stone-200/80 space-y-10" id="testimonials-section">
-			<div class="text-center max-w-2xl mx-auto space-y-2 testimonials-header will-change-transform">
-				<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+		<div
+			class="mt-20 pt-16 border-t border-stone-200/80 space-y-10"
+			id="testimonials-section"
+		>
+			<div
+				class="text-center max-w-2xl mx-auto space-y-2 testimonials-header will-change-transform"
+			>
+				<span
+					class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+				>
 					ĐỐI TÁC CHIẾN LƯỢC
 				</span>
 				<h3
@@ -211,7 +254,10 @@ const testimonials = [
 				</h3>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonial-cards-grid">
+			<div
+				class="grid grid-cols-1 md:grid-cols-3 gap-8"
+				id="testimonial-cards-grid"
+			>
 				{testimonials.map((t) => (
 					<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 flex flex-col justify-between space-y-4 shadow-xs will-change-transform cursor-pointer">
 						<blockquote class="text-stone-700 italic text-sm sm:text-base leading-relaxed">
@@ -229,151 +275,50 @@ const testimonials = [
 				))}
 			</div>
 		</div>
-
 	</div>
 </section>
 
 <!-- Values & Craft Trust Bar -->
-<section class="bg-[#f5efe6] border-y border-stone-200/80 py-12" id="trust-bar-section">
+<section
+	class="bg-[#f5efe6] border-y border-stone-200/80 py-12"
+	id="trust-bar-section"
+>
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+		<div
+			class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center"
+		>
 			<div class="trust-item p-4 space-y-2 will-change-transform">
-				<div class="font-serif font-bold text-stone-900 text-lg">VIP Cultural Gifts</div>
-				<p class="text-stone-600 text-xs leading-relaxed">Quà tặng ngoại giao & sự kiện bản sắc dân tộc</p>
+				<div class="font-serif font-bold text-stone-900 text-lg">
+					VIP Cultural Gifts
+				</div>
+				<p class="text-stone-600 text-xs leading-relaxed">
+					Quà tặng ngoại giao & sự kiện bản sắc dân tộc
+				</p>
 			</div>
 			<div class="trust-item p-4 space-y-2 will-change-transform">
-				<div class="font-serif font-bold text-stone-900 text-lg">Architectural Deco</div>
-				<p class="text-stone-600 text-xs leading-relaxed">Vật liệu tự nhiên cho không gian kiến trúc</p>
+				<div class="font-serif font-bold text-stone-900 text-lg">
+					Architectural Deco
+				</div>
+				<p class="text-stone-600 text-xs leading-relaxed">
+					Vật liệu tự nhiên cho không gian kiến trúc
+				</p>
 			</div>
 			<div class="trust-item p-4 space-y-2 will-change-transform">
-				<div class="font-serif font-bold text-stone-900 text-lg">Charm - Lacquer</div>
-				<p class="text-stone-600 text-xs leading-relaxed">Nghệ thuật sơn mài & khảm trai tinh xảo</p>
+				<div class="font-serif font-bold text-stone-900 text-lg">
+					Charm - Lacquer
+				</div>
+				<p class="text-stone-600 text-xs leading-relaxed">
+					Nghệ thuật sơn mài & khảm trai tinh xảo
+				</p>
 			</div>
 			<div class="trust-item p-4 space-y-2 will-change-transform">
-				<div class="font-serif font-bold text-stone-900 text-lg">Wooden Decor</div>
-				<p class="text-stone-600 text-xs leading-relaxed">Chế tác gỗ thủ công mộc mạc và bền vững</p>
+				<div class="font-serif font-bold text-stone-900 text-lg">
+					Wooden Decor
+				</div>
+				<p class="text-stone-600 text-xs leading-relaxed">
+					Chế tác gỗ thủ công mộc mạc và bền vững
+				</p>
 			</div>
 		</div>
 	</div>
 </section>
-
-<script>
-	import { animate, inView, stagger, hover, spring } from "motion";
-
-	function initServicesAnimations() {
-		// 1. Ecosystem Pillars Animation
-		const ecoSection = document.getElementById("ecosystem-section");
-		if (ecoSection) {
-			inView(ecoSection, () => {
-				const header = ecoSection.querySelector(".ecosystem-header");
-				const cards = ecoSection.querySelectorAll(".pillar-card");
-
-				if (header) {
-					animate(header, { opacity: [0, 1], y: [25, 0] }, { duration: 0.7, easing: "ease-out" });
-				}
-				if (cards.length) {
-					animate(cards, { opacity: [0, 1], y: [35, 0] }, {
-						delay: stagger(0.12, { startDelay: 0.2 }),
-						duration: 0.65,
-						easing: "ease-out"
-					});
-				}
-			}, { amount: 0.2 });
-		}
-
-		// Pillar cards hover interaction
-		const pillarCards = document.querySelectorAll(".pillar-card");
-		pillarCards.forEach((card) => {
-			hover(card, () => {
-				animate(card, { y: -6, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)" }, { duration: 0.25, easing: spring({ stiffness: 300, damping: 20 }) });
-				return () => {
-					animate(card, { y: 0, boxShadow: "none" }, { duration: 0.25 });
-				};
-			});
-		});
-
-		// 2. Featured Products Section
-		const productsSection = document.getElementById("featured-products-section");
-		if (productsSection) {
-			inView(productsSection, () => {
-				const header = productsSection.querySelector(".products-header");
-				const items = productsSection.querySelectorAll(".product-item-card");
-
-				if (header) {
-					animate(header, { opacity: [0, 1], y: [20, 0] }, { duration: 0.6, easing: "ease-out" });
-				}
-				if (items.length) {
-					animate(items, { opacity: [0, 1], y: [30, 0], scale: [0.95, 1] }, {
-						delay: stagger(0.1, { startDelay: 0.15 }),
-						duration: 0.6,
-						easing: spring({ stiffness: 200, damping: 18 })
-					});
-				}
-			}, { amount: 0.2 });
-		}
-
-		// Product items hover interaction
-		const productCards = document.querySelectorAll(".product-item-card");
-		productCards.forEach((card) => {
-			hover(card, () => {
-				animate(card, { y: -5, boxShadow: "0 15px 25px -5px rgba(0, 0, 0, 0.06)" }, { duration: 0.2, easing: spring({ stiffness: 350, damping: 20 }) });
-				return () => {
-					animate(card, { y: 0, boxShadow: "none" }, { duration: 0.2 });
-				};
-			});
-		});
-
-		// 3. Testimonials Section
-		const testimonialsSection = document.getElementById("testimonials-section");
-		if (testimonialsSection) {
-			inView(testimonialsSection, () => {
-				const header = testimonialsSection.querySelector(".testimonials-header");
-				const items = testimonialsSection.querySelectorAll(".testimonial-card");
-
-				if (header) {
-					animate(header, { opacity: [0, 1], y: [20, 0] }, { duration: 0.6, easing: "ease-out" });
-				}
-				if (items.length) {
-					animate(items, { opacity: [0, 1], y: [30, 0] }, {
-						delay: stagger(0.12, { startDelay: 0.2 }),
-						duration: 0.6,
-						easing: "ease-out"
-					});
-				}
-			}, { amount: 0.25 });
-		}
-
-		const testCards = document.querySelectorAll(".testimonial-card");
-		testCards.forEach((card) => {
-			hover(card, () => {
-				animate(card, { y: -4, borderColor: "#d6d3d1" }, { duration: 0.2, easing: spring({ stiffness: 350, damping: 20 }) });
-				return () => {
-					animate(card, { y: 0, borderColor: "#e7e5e4" }, { duration: 0.2 });
-				};
-			});
-		});
-
-		// 4. Trust bar animation
-		const trustBar = document.getElementById("trust-bar-section");
-		if (trustBar) {
-			inView(trustBar, () => {
-				const items = trustBar.querySelectorAll(".trust-item");
-				if (items.length) {
-					animate(items, { opacity: [0, 1], y: [15, 0] }, {
-						delay: stagger(0.1),
-						duration: 0.5,
-						easing: "ease-out"
-					});
-				}
-			}, { amount: 0.3 });
-		}
-	}
-
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initServicesAnimations);
-	} else {
-		initServicesAnimations();
-	}
-	document.addEventListener("astro:page-load", initServicesAnimations);
-</script>
-
