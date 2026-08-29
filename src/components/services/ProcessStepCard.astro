@@ -1,0 +1,48 @@
+---
+interface Props {
+	step: number;
+	title: string;
+	desc: string;
+	isLast?: boolean;
+}
+
+const { step, title, desc, isLast = false } = Astro.props;
+---
+
+<div
+	class="bg-primary w-full max-w-lg space-y-4 rounded-2xl border border-white/20 p-6 text-white shadow-md transition-all duration-300 hover:border-white/40"
+>
+	<div
+		class="flex size-9 items-center justify-center rounded-full border border-white/30 bg-white/20 font-extrabold text-white shadow-md"
+	>
+		{step}
+	</div>
+	<h4 class="text-xl font-bold text-white">
+		{title}
+	</h4>
+	<p class="text-lg font-bold leading-relaxed text-white">
+		{desc}
+	</p>
+</div>
+
+{!isLast && (
+	<div class="text-accent-blue">
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			width="32"
+			height="32"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="3"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-narrow-down"
+		>
+			<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+			<path d="M12 5l0 14" />
+			<path d="M16 15l-4 4" />
+			<path d="M8 15l4 4" />
+		</svg>
+	</div>
+)}

@@ -1,0 +1,1 @@
+export { tplStr } from "./format";

@@ -1,0 +1,28 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const locale = Astro.currentLocale ?? "vi";
+---
+
+<!-- Quick Contact CTA -->
+<section class="app-layout">
+	<div
+		class="from-accent/5 to-accent-blue/5 border-accent/15 flex flex-col justify-between gap-8 rounded-3xl border bg-linear-to-r p-8 md:flex-row md:items-center md:p-12"
+	>
+		<div class="max-w-xl space-y-3">
+			<h4 class="text-foreground text-2xl font-bold">
+				Bạn có nhu cầu xây dựng tiêu chuẩn khác?
+			</h4>
+			<p class="text-muted-foreground leading-relaxed">
+				Chúng tôi cung cấp giải pháp tư vấn cho nhiều tiêu chuẩn chuyên ngành:
+				FSC CoC, GRS, RCS, BSCI, SMETA... Liên hệ để chuyên gia tư vấn ngay.
+			</p>
+		</div>
+		<a
+			href={getRelativeLocaleUrl(locale, "contact")}
+			class="bg-accent-blue hover:bg-accent-blue/90 shadow-accent-blue/20 inline-flex cursor-pointer items-center justify-center rounded-xl px-6 py-3.5 font-bold whitespace-nowrap text-white shadow-lg transition-all"
+		>
+			Liên hệ gửi yêu cầu
+		</a>
+	</div>
+</section>

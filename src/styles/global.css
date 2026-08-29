@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+	* {
+		@apply border-border outline-accent/75;
+		scrollbar-width: auto;
+		scrollbar-color: var(--color-muted) transparent;
+	}
+	a,
+	button {
+		@apply outline-accent outline-offset-1 focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+	}
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-heading), sans-serif;
+	}
+}
+
+@utility max-w-app {
+	@apply max-w-7xl;
+}
+
+@utility app-layout {
+	@apply max-w-app mx-auto w-full px-6 sm:px-8;
+}
+
+@utility active-nav {
+	@apply text-accent-blue border-accent-blue border-b-2 pb-1 font-semibold;
+}
+
+:target {
+	scroll-margin-block: 4.5rem;
+}
+
+.header-scrolled {
+	border-bottom-color: var(--border);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+

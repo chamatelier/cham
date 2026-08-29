@@ -1,0 +1,308 @@
+---
+const projects = [
+	// Trách nhiệm xã hội (Social Responsibility)
+	{
+		title: "Tư vấn Tiêu chuẩn Trách nhiệm Xã hội WRAP",
+		client: "HOANG PHAT GARMENT EXPORT COMPANY LIMITED",
+		service: "WRAP",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Tích hợp Tiêu chuẩn Trách nhiệm Xã hội & Chuỗi Hành trình",
+		client: "JASAN TEXTLITE & DYEING (VIET NAM) CO., LTD",
+		service: "WRAP / BETTERWORK / FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Đánh giá Tiêu chuẩn Trách nhiệm Xã hội BSCI",
+		client: "Công ty TNHH GU VINA",
+		service: "BSCI",
+		status: "Đã hoàn thành - Nghiệm xưởng đạt",
+	},
+	{
+		title: "Hỗ trợ Nghiệm xưởng Tiêu chuẩn BSCI & Đánh giá Thương hiệu Costco",
+		client: "CÔNG TY CỔ PHẦN MAY HƯNG PHÁT T&M",
+		service: "BSCI / COSTCO",
+		status: "Nghiệm xưởng thành công",
+	},
+	{
+		title: "Tư vấn Đánh giá Tiêu chuẩn Trách nhiệm Xã hội BSCI",
+		client: "CÔNG TY TNHH CÔNG NGHỆ TWINSEL (VIỆT NAM)",
+		service: "BSCI",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Hỗ trợ Đánh giá Tuân thủ Tiêu chuẩn BSCI",
+		client: "CÔNG TY CỔ PHẦN SPC MIKADO",
+		service: "BSCI",
+		status: "Đã hoàn thành - Đánh giá đạt",
+	},
+	{
+		title: "Tư vấn Đánh giá Tiêu chuẩn Trách nhiệm Xã hội BSCI",
+		client: "CÔNG TY TNHH QUẢNG PHONG VIỆT NAM",
+		service: "BSCI",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+
+	// ISO (Hệ thống quản lý)
+	{
+		title:
+			"Tư vấn Hệ thống Quản lý Chất lượng & Môi trường ISO 9001 & ISO 14001",
+		client: "CÔNG TY TNHH GĂNG TAY DONG WON VIỆT NAM",
+		service: "ISO 9001 / ISO 14001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title:
+			"Hệ thống Quản lý Tích hợp Chất lượng, Môi trường & An toàn Sức khỏe Nghề nghiệp",
+		client: "CÔNG TY TNHH TẬP ĐOÀN HUALI VIỆT NAM",
+		service: "ISO 9001 / 14001 / 45001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tích hợp Hệ thống Quản lý Chất lượng, Môi trường & HSE",
+		client: "CÔNG TY TNHH VẬT LIỆU MỚI BẢO VỆ MÔI TRƯỜNG SENTAI VIỆT NAM",
+		service: "ISO 9001 / 14001 / 45001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn & Chuẩn hóa Hệ thống Quản lý Chất lượng ISO 9001",
+		client: "CÔNG TY TNHH CÔNG NGHỆ CIBON VIỆT NAM",
+		service: "ISO 9001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Hệ thống Quản lý Tích hợp ISO 9001, ISO 14001 & ISO 45001",
+		client: "CÔNG TY TNHH FABINNO VINA",
+		service: "ISO 9001 / 14001 / 45001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Hệ thống Quản lý Chất lượng ISO 9001:2015",
+		client: "CÔNG TY CỔ PHẦN TẬP ĐOÀN LONG PHƯƠNG",
+		service: "ISO 9001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Chuẩn hóa Hệ thống Quản lý Chất lượng ISO 9001",
+		client: "CÔNG TY TNHH DAISO (VIỆT NAM)",
+		service: "ISO 9001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Hệ thống Quản lý Tích hợp ISO 9001 & ISO 14001",
+		client: "CÔNG TY TNHH DỆT MAY WANNA",
+		service: "ISO 9001 / ISO 14001",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+
+	// FSC COC
+	{
+		title: "Tư vấn Chứng nhận Chuỗi Hành trình Sản phẩm FSC COC",
+		client: "CÔNG TY TNHH GIẤY VÀ BAO BÌ LÂM VIỆT AN",
+		service: "FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Chứng nhận Chuỗi Hành trình Sản phẩm FSC COC",
+		client: "CÔNG TY TNHH CÔNG NGHỆ VẬT LIỆU CAPROCK BẮC GIANG",
+		service: "FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Chứng nhận Chuỗi Hành trình Sản phẩm FSC COC",
+		client: "CÔNG TY CỔ PHẦN QUỐC TẾ FOMEX",
+		service: "FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Chứng nhận Chuỗi Hành trình Sản phẩm FSC COC",
+		client: "CÔNG TY TNHH FINE SCANDINAVIA",
+		service: "FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Chứng nhận Chuỗi Hành trình Sản phẩm FSC COC",
+		client: "CÔNG TY TNHH ZRP PRINTING VIỆT NAM",
+		service: "FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Chứng nhận Chuỗi Hành trình Sản phẩm FSC COC",
+		client: "CÔNG TY TNHH CCL DESIGN VIỆT NAM",
+		service: "FSC COC",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+
+	// Tái chế (Recycling)
+	{
+		title: "Tư vấn Tiêu chuẩn Tái chế Toàn cầu GRS",
+		client: "CÔNG TY CỔ PHẦN DK PAK",
+		service: "GRS",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Tiêu chuẩn Tuyên bố Tái chế RCS",
+		client: "CÔNG TY TNHH XUẤT NHẬP KHẨU TOP VIỆT NAM",
+		service: "RCS",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Tiêu chuẩn Tái chế Toàn cầu GRS",
+		client: "CÔNG TY TNHH DỆT MAY WANNA",
+		service: "GRS",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Tiêu chuẩn Tuyên bố Tái chế RCS",
+		client: "CÔNG TY TNHH THƯƠNG MẠI VÀ SẢN XUẤT ĐỨC DŨNG VN",
+		service: "RCS",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+	{
+		title: "Tư vấn Tiêu chuẩn Tái chế Toàn cầu GRS",
+		client: "CÔNG TY TNHH CÔNG NGHỆ TEXCO (VIỆT NAM)",
+		service: "GRS",
+		status: "Đã hoàn thành & Đạt chứng nhận",
+	},
+];
+---
+
+<!-- Horizontal Slider for Projects -->
+<section class="app-layout space-y-6">
+	<!-- Section Header -->
+	<div class="border-b border-border pb-4">
+		<h3 class="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+			<span class="inline-block w-2.5 h-6 bg-accent rounded-full"></span>
+			Danh sách Nhà máy & Dự án Tiêu biểu
+		</h3>
+		<p class="sm:text-muted-foreground mt-1">
+			Bấm nút mũi tên hai bên hoặc vuốt ngang để xem thông tin các nhà máy/dự án
+		</p>
+	</div>
+
+	<!-- Relative Wrapper for Slider and Side Controls -->
+	<div class="relative group/slider">
+		<!-- Left Navigation Button -->
+		<button
+			id="proj-scroll-prev"
+			class="absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 flex size-12 sm:size-14 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:border-accent hover:scale-110 active:scale-95 cursor-pointer"
+			aria-label="Dự án trước"
+		>
+			<svg class="size-6 sm:size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+			</svg>
+		</button>
+
+		<!-- Right Navigation Button -->
+		<button
+			id="proj-scroll-next"
+			class="absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-20 flex size-12 sm:size-14 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:border-accent hover:scale-110 active:scale-95 cursor-pointer"
+			aria-label="Dự án tiếp theo"
+		>
+			<svg class="size-6 sm:size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+			</svg>
+		</button>
+
+		<!-- Horizontal Cards Container with Snap Scroll -->
+		<div
+			id="projects-slider"
+			class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 no-scrollbar -mx-4 px-6 sm:mx-0 sm:px-2"
+		>
+			{
+				projects.map((project, index) => (
+					<div class="project-card flex-none w-[85vw] sm:w-[380px] lg:w-[420px] snap-start bg-card border-2 border-border/80 hover:border-accent group flex flex-col justify-between rounded-3xl p-6 sm:p-7 shadow-md hover:shadow-2xl transition-all duration-300 relative overflow-hidden">
+						<!-- Highlighted Top Accent Line -->
+						<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent via-accent-blue to-accent group-hover:h-2 transition-all"></div>
+
+						<div class="space-y-4 pt-2">
+							<!-- Service Tag & Item Number -->
+							<div class="flex items-center justify-between gap-2">
+								<span class="bg-accent/15 text-accent border border-accent/30 rounded-xl px-3 py-1 font-extrabold tracking-wider uppercase shadow-xs">
+									{project.service}
+								</span>
+								<span class="font-mono font-bold text-muted-foreground/60 bg-muted/60 px-2.5 py-1 rounded-lg">
+									#{String(index + 1).padStart(2, '0')}
+								</span>
+							</div>
+
+							<!-- Project Title -->
+							<h4 class="text-foreground group-hover:text-accent text-lg sm:text-lg font-bold leading-snug transition-colors line-clamp-2">
+								{project.title}
+							</h4>
+
+							<!-- Highlighted Factory / Client Block -->
+							<div class="rounded-2xl bg-accent/5 border border-accent/20 p-4 transition-colors group-hover:bg-accent/10 group-hover:border-accent/40">
+								<div class="text-[11px] font-bold uppercase tracking-wider text-accent mb-1 flex items-center gap-1.5">
+									<svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V12a2 2 0 012-2h2a2 2 0 012 2v9" />
+									</svg>
+									Nhà máy / Khách hàng
+								</div>
+								<p class="text-foreground font-extrabold sm:text-lg leading-snug tracking-wide">
+									{project.client}
+								</p>
+							</div>
+						</div>
+
+						<!-- Status Footer -->
+						<div class="border-t border-border/80 mt-6 flex items-center justify-between pt-4">
+							<div class="flex items-center gap-2">
+								<span class="relative flex size-2.5">
+									<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+									<span class="relative inline-flex rounded-full size-2.5 bg-emerald-500"></span>
+								</span>
+								<span class="text-emerald-700 dark:text-emerald-400 sm:font-bold">
+									{project.status}
+								</span>
+							</div>
+
+							{/* <span class="text-muted-foreground group-hover:text-accent font-medium transition-colors flex items-center gap-1">
+								Chi tiết
+								<svg class="size-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+								</svg>
+							</span> */}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Hide scrollbar for Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	/* Hide scrollbar for IE, Edge and Firefox */
+	.no-scrollbar {
+		-ms-overflow-style: none;  /* IE and Edge */
+		scrollbar-width: none;  /* Firefox */
+	}
+</style>
+
+<script>
+	const slider = document.getElementById('projects-slider');
+	const prevBtn = document.getElementById('proj-scroll-prev') as HTMLButtonElement | null;
+	const nextBtn = document.getElementById('proj-scroll-next') as HTMLButtonElement | null;
+
+	if (slider && prevBtn && nextBtn) {
+		const getCardWidth = () => {
+			const card = slider.querySelector('.project-card') as HTMLElement;
+			if (!card) return 380;
+			const gap = 24; // gap-6 = 1.5rem = 24px
+			return card.offsetWidth + gap;
+		};
+
+		prevBtn.addEventListener('click', () => {
+			slider.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+		});
+
+		nextBtn.addEventListener('click', () => {
+			slider.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+		});
+	}
+</script>

@@ -1,0 +1,144 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import NavMenu from "./NavMenu.astro";
+import config from "@/config";
+import { stripBase, stripLocale } from "@/utils/withBase";
+
+const { features } = config;
+
+const locale = Astro.currentLocale ?? config.site.lang;
+
+// Strip the base prefix so isActive comparisons work regardless of deploy subdirectory.
+// e.g. with base "/blog": "/blog/posts/slug" → "/posts/slug"
+const relativePath = stripBase(Astro.url.pathname);
+const pathWithoutTrailingSlash =
+	relativePath.endsWith("/") && relativePath !== "/"
+		? relativePath.slice(0, -1)
+		: relativePath;
+
+const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
+
+const isActive = (path: string) => {
+	const currentPathArray = currentPath.split("/").filter(p => p.trim());
+	const pathArray = path.split("/").filter(p => p.trim());
+	return currentPath === path || currentPathArray[0] === pathArray[0];
+};
+---
+
+<a
+	id="skip-to-content"
+	href="#main-content"
+	class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4"
+>
+	Chuyển đến nội dung chính
+</a>
+
+<header
+	id="main-header"
+	class="bg-background border-border/40 w-full border-b transition-all duration-300"
+>
+	<div
+		class="app-layout flex flex-col items-center justify-between gap-3 py-3 sm:py-4"
+	>
+		<!-- Row 1: Logo, Web Name, Slogan & Mobile Menu Button -->
+		<div class="flex w-full items-center justify-between gap-4">
+			<!-- Logo & Web Name -->
+			<div class="flex shrink-0 items-center gap-3">
+				<a href={getRelativeLocaleUrl(locale, "")} class="shrink-0">
+					<img
+						src="/logo-64.png"
+						alt="ISD Vietnam"
+						class="h-14 w-14 transition-transform duration-200 hover:scale-105 sm:h-16 sm:w-16"
+						width="64"
+						height="64"
+					/>
+				</a>
+				<a
+					href={getRelativeLocaleUrl(locale, "")}
+					class="flex flex-col whitespace-nowrap"
+				>
+					<span
+						class="text-primary text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl"
+					>
+						ISD VIETNAM
+					</span>
+					<span
+						class="text-primary text-[10px] font-bold tracking-wider uppercase md:hidden"
+					>
+						CẢI TIẾN CHẤT LƯỢNG, VỮNG BƯỚC TƯƠNG LAI
+					</span>
+				</a>
+			</div>
+
+			<!-- Center Slogan (Desktop) -->
+			<div
+				class="hidden flex-1 items-center justify-center gap-2 px-2 text-center md:flex lg:gap-3 lg:px-4"
+			>
+				<span class="text-primary shrink-0">◆</span>
+				<span
+					class="text-primary text-lg font-extrabold tracking-wider uppercase md:text-lg lg:text-xl xl:text-2xl 2xl:text-[28px]"
+				>
+					CẢI TIẾN CHẤT LƯỢNG, VỮNG BƯỚC TƯƠNG LAI
+				</span>
+				<span class="text-primary shrink-0">◆</span>
+			</div>
+
+			<!-- Mobile Menu Button -->
+			<button
+				id="menu-btn"
+				class="focus-outline p-2 sm:hidden"
+				aria-label="Mở danh mục"
+				aria-expanded="false"
+				aria-controls="menu-items"
+				data-label-open="Mở danh mục"
+				data-label-close="Đóng danh mục"
+			>
+				<IconX id="close-icon" class="hidden" />
+				<IconMenuDeep id="menu-icon" />
+			</button>
+		</div>
+
+		<!-- Row 2: Navigation menu -->
+		<NavMenu locale={locale} currentPath={currentPath} />
+	</div>
+</header>
+
+<script>
+	function setupHeader() {
+		// Toggle Navigation Menu
+		const menuBtn = document.querySelector<HTMLButtonElement>("#menu-btn");
+		const menuItems = document.querySelector("#menu-items");
+		const menuIcon = document.querySelector("#menu-icon");
+		const closeIcon = document.querySelector("#close-icon");
+
+		if (menuBtn && menuItems && menuIcon && closeIcon) {
+			const openLabel = menuBtn.dataset.labelOpen ?? "Open menu";
+			const closeLabel = menuBtn.dataset.labelClose ?? "Close menu";
+
+			// Remove existing event listeners to avoid duplicates
+			const newMenuBtn = menuBtn.cloneNode(true) as HTMLButtonElement;
+			menuBtn.parentNode?.replaceChild(newMenuBtn, menuBtn);
+
+			newMenuBtn.addEventListener("click", () => {
+				const openMenu = newMenuBtn.getAttribute("aria-expanded") === "true";
+
+				newMenuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
+				newMenuBtn.setAttribute(
+					"aria-label",
+					openMenu ? openLabel : closeLabel
+				);
+
+				menuItems.classList.toggle("hidden");
+				menuItems.classList.toggle("grid");
+				menuIcon.classList.toggle("hidden");
+				closeIcon.classList.toggle("hidden");
+			});
+		}
+	}
+
+	setupHeader();
+
+	document.addEventListener("astro:after-swap", setupHeader);
+</script>

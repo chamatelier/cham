@@ -1,0 +1,24 @@
+media:
+  input: public
+  output: /
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/content/posts
+    view:
+      fields: [ title, draft, pubDatetime ]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: author, label: Author, type: string, default: "ISD" }
+      - { name: pubDatetime, label: Published Date, type: date, required: true }
+      - { name: modDatetime, label: Modified Date, type: date }
+      - { name: description, label: Description, type: string, required: true }
+      - { name: featured, label: Featured, type: boolean, default: false }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: tags, label: Tags, type: string, list: true, default: ["others"] }
+      - { name: ogImage, label: OG Image, type: image }
+      - { name: canonicalURL, label: Canonical URL, type: string }
+      - { name: hideEditPost, label: Hide Edit Post, type: boolean }
+      - { name: timezone, label: Timezone, type: string }
+      - { name: body, label: Body, type: rich-text }

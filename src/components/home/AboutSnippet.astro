@@ -1,0 +1,168 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const locale = Astro.currentLocale ?? "vi";
+---
+
+<!-- About Us Snippet Section -->
+<section class="bg-background py-24">
+	<div
+		class="app-layout grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center"
+	>
+		<!-- Visual Column -->
+		<div class="lg:col-span-5 pb-8 lg:pb-0">
+			<div class="relative mx-auto max-w-md lg:mx-0">
+				<!-- Background decoration rotated card -->
+				<div
+					class="from-accent to-accent-blue absolute inset-0 rotate-3 rounded-3xl bg-gradient-to-tr opacity-10"
+				>
+				</div>
+				<!-- Main Profile Card -->
+				<div
+					class="bg-muted border-border relative space-y-6 rounded-3xl border p-8 shadow-xs"
+				>
+					<div class="flex items-center gap-4">
+						<div
+							class="bg-accent/15 text-accent flex size-12 items-center justify-center rounded-2xl text-xl font-bold"
+						>
+							ISD
+						</div>
+						<div>
+							<h4 class="text-foreground font-bold">Hồ Sơ Năng Lực</h4>
+							<p class="text-muted-foreground">
+								Tư vấn Cải tiến Chất lượng Việt Nam
+							</p>
+						</div>
+					</div>
+					<p class="text-muted-foreground leading-relaxed">
+						Hơn một thập kỷ đồng hành cùng doanh nghiệp Việt, giải quyết hàng
+						trăm hồ sơ nghiệm xưởng phức tạp từ các khách hàng quốc tế.
+					</p>
+					
+					<!-- Key benefits list to fill space and look professional -->
+					<ul class="space-y-2.5 font-semibold text-foreground/80">
+						<li class="flex items-center gap-2">
+							<svg class="size-4 text-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+							</svg>
+							May đo giải pháp riêng biệt, tối ưu chi phí
+						</li>
+						<li class="flex items-center gap-2">
+							<svg class="size-4 text-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+							</svg>
+							Hỗ trợ kỹ thuật trực tiếp tại nhà máy
+						</li>
+						<li class="flex items-center gap-2">
+							<svg class="size-4 text-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+							</svg>
+							Cam kết đồng hành tới khi đạt chứng nhận
+						</li>
+					</ul>
+
+					<div
+						class="border-border flex items-center justify-between border-t pt-4"
+					>
+						<span class="text-muted-foreground font-medium"
+							>Bản cập nhật 2026</span
+						>
+						<a
+							href={getRelativeLocaleUrl(locale, "about")}
+							class="text-accent flex items-center gap-1 font-bold hover:underline"
+						>
+							Đọc thêm
+							<svg
+								class="size-4"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								stroke-width="2"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M9 5l7 7-7 7"></path>
+							</svg>
+						</a>
+					</div>
+				</div>
+
+				<!-- Overlapping badge / secondary card to fill space and look dynamic -->
+				<div
+					class="absolute -bottom-6 -right-4 md:-right-6 bg-gradient-to-br from-accent-blue to-accent p-0.5 rounded-2xl shadow-xl max-w-[220px]"
+				>
+					<div class="bg-background rounded-[14px] p-4 flex items-center gap-3">
+						<div class="bg-accent-blue/10 text-accent-blue rounded-xl p-2.5 flex-shrink-0">
+							<svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+							</svg>
+						</div>
+						<div>
+							<p class="text-foreground text-lg font-extrabold leading-none">100%</p>
+							<p class="text-muted-foreground text-[10px] font-bold uppercase tracking-wider mt-1.5">Đạt nghiệm xưởng</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Text Column -->
+		<div class="space-y-6 lg:col-span-7">
+			<h2 class="text-accent font-bold tracking-widest uppercase">
+				Về chúng tôi
+			</h2>
+			<h3
+				class="text-foreground text-3xl leading-tight font-extrabold sm:text-4xl"
+			>
+				Đối tác chiến lược nâng cao năng lực quản lý & nghiệm xưởng
+			</h3>
+			<p class="text-muted-foreground text-lg leading-relaxed">
+				<strong>CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM (ISD)</strong> là
+				đơn vị chuyên nghiệp với hơn 10 năm kinh nghiệm hoạt động trong lĩnh vực <strong>đào tạo, tư vấn và xây dựng hệ thống quản lý</strong> theo các tiêu chuẩn quốc tế cũng như các tiêu chuẩn khắt khe về trách nhiệm xã hội và phát triển bền vững.
+			</p>
+			<p class="text-muted-foreground text-lg leading-relaxed">
+				Đồng thời, chúng tôi tự hào là đối tác chiến lược hàng đầu hỗ trợ các
+				doanh nghiệp nâng cao năng lực, chuẩn bị kỹ lưỡng cho các kỳ <strong>nghiệm xưởng</strong> của Khách hàng và Bên thứ ba.
+			</p>
+
+			<!-- Standard tags list -->
+			<div class="space-y-3 pt-2">
+				<h4 class="text-foreground font-bold tracking-wider uppercase opacity-80">Các tiêu chuẩn cốt lõi</h4>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 text-accent rounded-lg px-2.5 py-1.5 font-semibold border border-accent/20">ISO 9001</span>
+					<span class="bg-accent/10 text-accent rounded-lg px-2.5 py-1.5 font-semibold border border-accent/20">ISO 14001</span>
+					<span class="bg-accent/10 text-accent rounded-lg px-2.5 py-1.5 font-semibold border border-accent/20">ISO 45001</span>
+					<span class="bg-accent/10 text-accent rounded-lg px-2.5 py-1.5 font-semibold border border-accent/20">ISO 22000</span>
+					<span class="bg-accent-blue/10 text-accent-blue rounded-lg px-2.5 py-1.5 font-semibold border border-accent-blue/20">BSCI</span>
+					<span class="bg-accent-blue/10 text-accent-blue rounded-lg px-2.5 py-1.5 font-semibold border border-accent-blue/20">SMETA</span>
+					<span class="bg-accent-blue/10 text-accent-blue rounded-lg px-2.5 py-1.5 font-semibold border border-accent-blue/20">RBA</span>
+					<span class="bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 rounded-lg px-2.5 py-1.5 font-semibold border border-indigo-600/20">GRS</span>
+					<span class="bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 rounded-lg px-2.5 py-1.5 font-semibold border border-indigo-600/20">RCS</span>
+					<span class="bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 rounded-lg px-2.5 py-1.5 font-semibold border border-indigo-600/20">FSC / PEFC</span>
+				</div>
+			</div>
+
+			<div class="pt-4">
+				<a
+					href={getRelativeLocaleUrl(locale, "about")}
+					class="text-accent hover:text-accent/80 inline-flex items-center font-bold transition-colors"
+				>
+					Xem chi tiết Sứ mệnh & Tầm nhìn
+					<svg
+						class="ms-2 size-5"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

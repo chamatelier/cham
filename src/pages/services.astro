@@ -1,0 +1,29 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Layout from "@/layouts/Layout.astro";
+
+// Services Page Sections
+import ServicesHeader from "@/components/services/ServicesHeader.astro";
+import ServicesGrid from "@/components/services/ServicesGrid.astro";
+import DeploymentProcess from "@/components/services/DeploymentProcess.astro";
+import Iso9001Detail from "@/components/services/Iso9001Detail.astro";
+import QuickContactCTA from "@/components/services/QuickContactCTA.astro";
+---
+
+<Layout
+	title="Dịch vụ Tư vấn & Đào tạo | ISD VIETNAM"
+	description="Dịch vụ tư vấn, đào tạo ISO 9001, ISO 14001, ISO 45001, các tiêu chuẩn trách nhiệm xã hội BSCI, SMETA và hỗ trợ nghiệm xưởng chuẩn bị đánh giá khách hàng."
+>
+	<Header />
+
+	<main id="main-content" class="w-full space-y-24 py-16">
+		<ServicesHeader />
+		<ServicesGrid />
+		<DeploymentProcess />
+		<Iso9001Detail />
+		<QuickContactCTA />
+	</main>
+
+	<Footer />
+</Layout>

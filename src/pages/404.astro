@@ -1,0 +1,39 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+---
+
+<Layout
+	title={`404 Không Tìm Thấy | ${config.site.title}`}
+	description="404 - Trang không tồn tại"
+	robots="noindex, nofollow"
+>
+	<Header />
+
+	<main
+		id="main-content"
+		class="app-layout flex flex-1 items-center justify-center"
+	>
+		<div class="mb-14 flex flex-col items-center justify-center">
+			<h1 class="text-accent text-6xl font-bold p-16">404 - Trang không tồn tại</h1>
+			<span aria-hidden="true"> Version: 1.0.1 </span>
+			<p class="mt-4 text-2xl sm:text-3xl">
+				Rất tiếc, chúng tôi không tìm thấy trang bạn yêu cầu.
+			</p>
+			<LinkButton
+				href={getRelativeLocaleUrl(locale, "")}
+				class="my-6 text-lg underline decoration-dashed underline-offset-8"
+			>
+				Quay lại trang chủ
+			</LinkButton>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

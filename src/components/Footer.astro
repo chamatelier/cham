@@ -1,0 +1,186 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { HTMLAttributes } from "astro/types";
+import Socials from "./Socials.astro";
+
+type Props = {
+	noMarginTop?: boolean;
+} & HTMLAttributes<"footer">;
+
+const { noMarginTop = false, class: className, ...attrs } = Astro.props;
+const currentYear = new Date().getFullYear();
+const locale = Astro.currentLocale ?? "vi";
+---
+
+<footer
+	class:list={[
+		"bg-primary relative mt-24 overflow-hidden pt-16 pb-16 text-lg font-bold text-white",
+		{ "mt-auto": !noMarginTop },
+		className,
+	]}
+	{...attrs}
+>
+	<!-- Top Accent Line -->
+	<div class="absolute inset-x-0 top-0 h-1 bg-white/30"></div>
+
+	<div class="app-layout relative z-10">
+		<!-- Main Footer Grid -->
+		<div class="grid grid-cols-1 gap-10 pb-12 lg:grid-cols-12">
+			<!-- Col 1: About the Company -->
+			<div class="space-y-4 lg:col-span-6">
+				<div
+					class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 font-extrabold tracking-wider text-white uppercase backdrop-blur-md"
+				>
+					<span class="size-2.5 animate-pulse rounded-full bg-white"></span>
+					ISD Vietnam
+				</div>
+				<h3
+					class="text-2xl font-black tracking-tight text-white sm:text-3xl lg:text-4xl"
+				>
+					CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM
+				</h3>
+				<p class="font-mono font-extrabold tracking-wider text-white">
+					VIETNAM QUALITY IMPROVEMENT CONSULTING COMPANY LIMITED
+				</p>
+				<p class="text-lg font-bold text-white italic">
+					"Cải tiến chất lượng, Vững bước tương lai"
+				</p>
+
+				<div class="pt-2">
+					<div
+						class="inline-block rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-lg backdrop-blur-sm"
+					>
+						<span class="font-bold text-white">Mã số thuế / Số ĐKKD:</span>
+						<span class="ml-2 font-mono font-black text-white">0110824507</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Col 2: Contact Info -->
+			<div class="space-y-4 lg:col-span-6">
+				<h4 class="flex items-center gap-2 text-xl font-black text-white">
+					<span class="h-5 w-1.5 rounded-full bg-white"></span>
+					Thông Tin Liên Hệ
+				</h4>
+
+				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+					<!-- Phone Card -->
+					<a
+						href="tel:0948951333"
+						class="group flex items-center gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4 transition-all duration-300 hover:border-white hover:bg-white/20 hover:shadow-lg"
+					>
+						<div
+							class="group-hover:text-primary flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/20 text-white transition-colors group-hover:bg-white"
+						>
+							<svg
+								class="size-6"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								stroke-width="2.5"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+								></path>
+							</svg>
+						</div>
+						<div>
+							<div class="font-bold text-white/90">Hotline tư vấn</div>
+							<div class="text-lg font-black text-white">0948.951.333</div>
+						</div>
+					</a>
+
+					<!-- Email Card -->
+					<a
+						href="mailto:isd.vn.ltd@gmail.com"
+						class="group flex items-center gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4 transition-all duration-300 hover:border-white hover:bg-white/20 hover:shadow-lg"
+					>
+						<div
+							class="group-hover:text-primary flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/20 text-white transition-colors group-hover:bg-white"
+						>
+							<svg
+								class="size-6"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								stroke-width="2.5"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+								></path>
+							</svg>
+						</div>
+						<div class="min-w-0">
+							<div class="font-bold text-white/90">Email hỗ trợ</div>
+							<div class="truncate text-lg font-black text-white">
+								isd.vn.ltd@gmail.com
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<!-- Address Box -->
+				<div
+					class="flex items-start gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4"
+				>
+					<div
+						class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/20 text-white"
+					>
+						<svg
+							class="size-6"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="2.5"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+							></path>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+						</svg>
+					</div>
+					<div class="leading-relaxed font-bold text-white">
+						<span class="mb-0.5 block text-lg font-black text-white"
+							>Trụ sở chính</span
+						>
+						Số 152 Phố Định Công Thượng, Phường Định Công, Thành phố Hà Nội, Việt
+						Nam.
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bottom Copyright Area -->
+		<div
+			class="flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 font-bold text-white sm:flex-row"
+		>
+			<p>
+				© {currentYear} CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM. Bảo lưu
+				mọi quyền.
+			</p>
+
+			<div class="flex items-center gap-5">
+				<a
+					href={getRelativeLocaleUrl(locale, "about")}
+					class="transition-colors hover:underline">Giới thiệu</a
+				>
+				<span class="text-white/40">•</span>
+				<a
+					href={getRelativeLocaleUrl(locale, "contact")}
+					class="transition-colors hover:underline">Liên hệ</a
+				>
+				<span class="text-white/40">•</span>
+				<Socials />
+			</div>
+		</div>
+	</div>
+</footer>

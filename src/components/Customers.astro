@@ -1,0 +1,231 @@
+---
+type Category = {
+	id: string;
+	name: string;
+	icon: string;
+	description: string;
+	customers: {
+		name: string;
+		standard: string;
+		logo?: string;
+	}[];
+}
+
+const customerCategories: Category[] = [
+	{
+		id: "social",
+		name: "Trách nhiệm xã hội",
+		icon: "⚖️",
+		description: "Các dự án tư vấn trách nhiệm xã hội, đạo đức kinh doanh & lao động (WRAP, BSCI, COSTCO...)",
+		customers: [
+			{ name: "HOANG PHAT GARMENT EXPORT COMPANY LIMITED", standard: "WRAP", logo: "/customers/hoang-phat-logo.webp" },
+			{ name: "JASAN TEXTLITE & DYEING (VIET NAM) CO., LTD", standard: "WRAP, BETTERWORK, FSC COC", logo: "/customers/jasan-hung-yen.webp" },
+			{ name: "Công ty TNHH GU VINA", standard: "BSCI", logo: "/customers/gu-vina.webp" },
+			{ name: "CÔNG TY CỔ PHẦN MAY HƯNG PHÁT T&M", standard: "BSCI, COSTCO", logo: "/customers/hung-phat-tm.webp" },
+			{ name: "CÔNG TY TNHH CÔNG NGHỆ TWINSEL (VIỆT NAM)", standard: "BSCI", logo: "/customers/twinsel.webp" },
+			{ name: "CÔNG TY CỔ PHẦN SPC MIKADO", standard: "BSCI", logo: "/customers/mikado.webp" },
+			{ name: "CÔNG TY TNHH QUẢNG PHONG VIỆT NAM", standard: "BSCI", logo: "/customers/quang-phong.webp" }
+		]
+	},
+	{
+		id: "iso",
+		name: "Hệ thống quản lý ISO",
+		icon: "🛡️",
+		description: "Các dự án tư vấn xây dựng & tích hợp hệ thống quản lý chuẩn quốc tế (ISO 9001, 14001, 45001...)",
+		customers: [
+			{ name: "CÔNG TY TNHH GĂNG TAY DONG WON VIỆT NAM", standard: "ISO 9001: 2015; ISO 14001:2015", logo: "/customers/dong-won.webp" },
+			{ name: "CÔNG TY TNHH TẬP ĐOÀN HUALI VIỆT NAM", standard: "ISO 9001: 2015; ISO 14001:2015; ISO 45001:2018", logo: "/customers/huali.webp" },
+			{ name: "CÔNG TY TNHH VẬT LIỆU MỚI BẢO VỆ MÔI TRƯỜNG SENTAI VIỆT NAM", standard: "ISO 9001: 2015; ISO 14001:2015; ISO 45001:2018", logo: "/customers/sentai.webp" },
+			{ name: "CÔNG TY TNHH CÔNG NGHIỆP CIBON VIỆT NAM", standard: "ISO 9001: 2015", logo: "/customers/cibon.webp" },
+			{ name: "CÔNG TY TNHH FABINNO VINA", standard: "ISO 9001: 2015; ISO 14001:2015; ISO 45001:2018" },
+			{ name: "CÔNG TY CỔ PHẦN TẬP ĐOÀN LONG PHƯƠNG", standard: "ISO 9001: 2015", logo: "/customers/long-phuong.webp" },
+			{ name: "CÔNG TY TNHH DAISO (VIỆT NAM)", standard: "ISO 9001: 2015", logo: "/customers/daiso.webp" },
+			{ name: "CÔNG TY TNHH DỆT MAY WANNA", standard: "ISO 9001: 2015; ISO 14001:2015", logo: "/customers/wanna.webp" }
+		]
+	},
+	{
+		id: "fsc",
+		name: "Lâm sản bền vững FSC CoC",
+		icon: "🌲",
+		description: "Các dự án tư vấn chứng nhận nguồn gốc xuất xứ gỗ và lâm sản bền vững (FSC CoC)",
+		customers: [
+			{ name: "JASAN TEXTLITE & DYEING (VIET NAM) CO., LTD", standard: "FSC COC", logo: "/customers/jasan-hung-yen.webp" },
+			{ name: "CÔNG TY TNHH GIẤY VÀ BAO BÌ LÂM VIỆT AN", standard: "FSC COC", logo: "/customers/lam-viet-an.webp" },
+			{ name: "CÔNG TY TNHH CÔNG NGHỆ VẬT LIỆU CAPROCK BẮC GIANG", standard: "FSC COC" },
+			{ name: "CÔNG TY CỔ PHẦN QUỐC TẾ FOMEX", standard: "FSC COC", logo: "/customers/fomex.webp" },
+			{ name: "CÔNG TY TNHH FINE SCANDINAVIA", standard: "FSC COC", logo: "/customers/fine-scandinavia.webp" },
+			{ name: "CÔNG TY TNHH ZRP PRINTING VIỆT NAM", standard: "FSC COC", logo: "/customers/zrp.webp" },
+			{ name: "CÔNG TY TNHH CCL DESIGN VIỆT NAM", standard: "FSC COC", logo: "/customers/ccl.webp" }
+		]
+	},
+	{
+		id: "recycling",
+		name: "Tiêu chuẩn Tái chế",
+		icon: "♻️",
+		description: "Các dự án tư vấn chứng nhận tái chế toàn cầu và tuyên bố thành phần tái chế (GRS, RCS)",
+		customers: [
+			{ name: "CÔNG TY CỔ PHẦN DK PAK", standard: "GRS", logo: "/customers/dk-pak.webp" },
+			{ name: "CÔNG TY TNHH XUẤT NHẬP KHẨU TOP VIỆT NAM", standard: "RCS" },
+			{ name: "CÔNG TY TNHH DỆT MAY WANNA", standard: "GRS", logo: "/customers/wanna.webp" },
+			{ name: "CÔNG TY TNHH THƯƠNG MẠI VÀ SẢN XUẤT ĐỨC DŨNG VN", standard: "RCS" },
+			{ name: "CÔNG TY TNHH CÔNG NGHỆ TEXCO (VIỆT NAM)", standard: "GRS", logo: "/customers/texco.webp" }
+		]
+	}
+];
+---
+
+<section class="bg-muted/30 border-border border-y py-24" id="customers">
+	<div class="app-layout space-y-20">
+		<!-- Section Header -->
+		<div class="mx-auto max-w-3xl space-y-4 text-center">
+			<h2 class="text-accent font-bold tracking-widest uppercase">
+				Khách hàng tiêu biểu
+			</h2>
+			<h3
+				class="text-foreground text-3xl leading-tight font-extrabold sm:text-4xl"
+			>
+				Đối tác & Nhà máy tiêu biểu đã được tư vấn
+			</h3>
+			<p class="text-muted-foreground text-lg">
+				ISD tự hào đã tư vấn và đào tạo thành công cho hàng trăm nhà máy lớn nhỏ trên khắp cả nước, giúp nâng cao năng lực cạnh tranh và đáp ứng các tiêu chuẩn khắt khe toàn cầu.
+			</p>
+		</div>
+
+		<!-- List of categories -->
+		<div class="space-y-20">
+			{customerCategories.map((cat) => (
+				<div class="space-y-6">
+					<!-- Category Title & Description -->
+					<div class="border-b border-border/60 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+						<div>
+							<div class="flex items-center gap-3">
+								<span class="text-2xl">{cat.icon}</span>
+								<h3 class="text-foreground text-xl sm:text-2xl font-bold">{cat.name}</h3>
+							</div>
+							<p class="text-muted-foreground mt-1 italic">{cat.description}</p>
+						</div>
+					</div>
+
+					<!-- Relative Slider Wrapper with Side Navigation Buttons -->
+					<div class="relative group/slider">
+						<!-- Left Button -->
+						<button
+							class="cust-scroll-prev absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 flex size-12 sm:size-14 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:border-accent hover:scale-110 active:scale-95 cursor-pointer"
+							aria-label="Khách hàng trước"
+							type="button"
+						>
+							<svg class="size-6 sm:size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+							</svg>
+						</button>
+
+						<!-- Right Button -->
+						<button
+							class="cust-scroll-next absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-20 flex size-12 sm:size-14 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:border-accent hover:scale-110 active:scale-95 cursor-pointer"
+							aria-label="Khách hàng tiếp theo"
+							type="button"
+						>
+							<svg class="size-6 sm:size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+							</svg>
+						</button>
+
+						<!-- Horizontal Cards Container with Snap Scroll -->
+						<div
+							class="cust-slider flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 no-scrollbar -mx-4 px-6 sm:mx-0 sm:px-2"
+						>
+							{cat.customers.map((cust) => (
+								<div class="cust-card flex-none w-[80vw] sm:w-[320px] lg:w-[350px] snap-start bg-card border-2 border-border/80 hover:border-accent group flex flex-col justify-between rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 relative overflow-hidden">
+									<!-- Top Accent Line -->
+									<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent via-accent-blue to-accent group-hover:h-2 transition-all"></div>
+
+									<div class="space-y-4 pt-2">
+										<!-- Logo CSS Container -->
+										<div class="flex items-center justify-center h-28 w-full bg-white dark:bg-slate-900 rounded-2xl p-4 border border-border/50 shadow-xs group-hover:border-accent/30 transition-colors">
+											{cust.logo ? (
+												<img 
+													src={cust.logo} 
+													alt={cust.name} 
+													loading="lazy"
+													decoding="async"
+													class="h-full max-h-[64px] max-w-[150px] object-contain filter grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 dark:brightness-125 dark:contrast-125 transition-all duration-300" 
+												/>
+											) : (
+												<div class="flex items-center justify-center h-full w-full rounded-xl bg-linear-to-br from-accent/10 to-accent-blue/10 border border-accent/20 p-3">
+													<span class="text-center font-extrabold uppercase tracking-wider text-accent leading-snug line-clamp-3 select-none">
+														{cust.name}
+													</span>
+												</div>
+											)}
+										</div>
+
+										<!-- Factory / Client Highlight Block -->
+										<div class="rounded-2xl bg-accent/5 border border-accent/20 p-3.5 group-hover:bg-accent/10 group-hover:border-accent/40 transition-colors">
+											<div class="text-[10px] font-extrabold uppercase tracking-wider text-accent mb-1 flex items-center gap-1">
+												<svg class="size-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+													<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V12a2 2 0 012-2h2a2 2 0 012 2v9" />
+												</svg>
+												Nhà máy đối tác
+											</div>
+											<p class="text-foreground font-extrabold leading-snug line-clamp-2" title={cust.name}>
+												{cust.name}
+											</p>
+										</div>
+									</div>
+
+									<!-- Standards Badges Footer -->
+									<div class="border-t border-border/80 mt-4 pt-4 flex flex-wrap gap-1.5 justify-start">
+										{cust.standard.split(/[;]|\s+,\s+/).map((std) => (
+											<span class="bg-accent/15 text-accent border border-accent/30 rounded-lg px-2.5 py-1 text-[11px] font-extrabold tracking-wider uppercase shadow-2xs">
+												{std.trim()}
+											</span>
+										))}
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Hide scrollbar for Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	/* Hide scrollbar for IE, Edge and Firefox */
+	.no-scrollbar {
+		-ms-overflow-style: none;  /* IE and Edge */
+		scrollbar-width: none;  /* Firefox */
+	}
+</style>
+
+<script>
+	const sliders = document.querySelectorAll('.cust-slider');
+
+	sliders.forEach((slider) => {
+		const wrapper = slider.closest('.group\\/slider');
+		if (!wrapper) return;
+
+		const prevBtn = wrapper.querySelector('.cust-scroll-prev');
+		const nextBtn = wrapper.querySelector('.cust-scroll-next');
+
+		const getCardWidth = () => {
+			const card = slider.querySelector('.cust-card') as HTMLElement;
+			if (!card) return 320;
+			const gap = 24; // gap-6 = 24px
+			return card.offsetWidth + gap;
+		};
+
+		prevBtn?.addEventListener('click', () => {
+			slider.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+		});
+
+		nextBtn?.addEventListener('click', () => {
+			slider.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+		});
+	});
+</script>

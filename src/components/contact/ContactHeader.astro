@@ -1,0 +1,30 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const locale = Astro.currentLocale ?? "vi";
+---
+
+<section class="app-layout">
+	<nav
+		class="text-muted-foreground mb-4 flex gap-2 text-xl"
+		aria-label="Breadcrumb"
+	>
+		<a
+			href={getRelativeLocaleUrl(locale, "")}
+			class="hover:text-accent transition-colors">Trang chủ</a
+		>
+		<span>/</span>
+		<span class="text-foreground font-medium">Liên hệ</span>
+	</nav>
+	<div class="space-y-4">
+		<h1
+			class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
+		>
+			Liên hệ đăng ký tư vấn
+		</h1>
+		<p class="text-muted-foreground max-w-3xl text-xl leading-relaxed">
+			Gửi yêu cầu của bạn, các chuyên gia của chúng tôi sẽ phản hồi trong vòng
+			24 giờ làm việc để tư vấn giải pháp tối ưu nhất.
+		</p>
+	</div>
+</section>

@@ -1,0 +1,25 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Layout from "@/layouts/Layout.astro";
+
+// Projects Page Sections
+import ProjectsHeader from "@/components/projects/ProjectsHeader.astro";
+import ProjectsGrid from "@/components/projects/ProjectsGrid.astro";
+import ProjectsGallery from "@/components/projects/ProjectsGallery.astro";
+---
+
+<Layout
+	title="Khách hàng & Dự án tiêu biểu | ISD VIETNAM"
+	description="Danh sách các dự án tiêu biểu hỗ trợ nghiệm xưởng, tư vấn và đào tạo hệ thống tiêu chuẩn ISO, trách nhiệm xã hội BSCI cho các doanh nghiệp."
+>
+	<Header />
+
+	<main id="main-content" class="w-full space-y-20 py-16">
+		<ProjectsHeader />
+		<ProjectsGrid />
+		<ProjectsGallery />
+	</main>
+
+	<Footer />
+</Layout>

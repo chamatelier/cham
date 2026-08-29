@@ -1,0 +1,33 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const locale = Astro.currentLocale ?? "vi";
+---
+
+<div class="flex flex-wrap gap-4 pt-4">
+	<a
+		href={getRelativeLocaleUrl(locale, "contact")}
+		class="bg-accent-blue hover:bg-accent-blue/90 shadow-accent-blue/20 hover:shadow-accent-blue/30 inline-flex cursor-pointer items-center justify-center rounded-xl px-6 py-3.5 font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+	>
+		Đăng ký tư vấn ngay
+		<svg
+			class="ms-2 size-4.5"
+			fill="none"
+			viewBox="0 0 24 24"
+			stroke="currentColor"
+			stroke-width="2.5"
+		>
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+		</svg>
+	</a>
+	<a
+		href={getRelativeLocaleUrl(locale, "services")}
+		class="border-border text-foreground hover:bg-muted/50 inline-flex cursor-pointer items-center justify-center rounded-xl border bg-transparent px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5"
+	>
+		Xem dịch vụ
+	</a>
+</div>
+

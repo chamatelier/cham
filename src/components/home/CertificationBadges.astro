@@ -1,0 +1,308 @@
+---
+// CertificationBadges.astro
+---
+
+<div class="space-y-8 pt-4">
+	<div class="text-center">
+		<p class="text-xl font-bold tracking-widest text-black uppercase">
+			Hệ thống tiêu chuẩn quốc tế tiêu biểu & Chứng nhận nhà máy
+		</p>
+		<p class="mt-2 text-xl text-black/80">
+			Hỗ trợ tư vấn, đào tạo và chuẩn bị nghiệm xưởng toàn diện
+		</p>
+	</div>
+
+	<div
+		class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-6"
+	>
+		<!-- ISO 9001 -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/iso/9001.webp"
+				alt="ISO 9001 Certified"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full object-contain"
+			/>
+		</div>
+
+		<!-- ISO 14001 -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/iso/14001.webp"
+				alt="ISO 14001 Certified"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- ISO 45001 -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/iso/45001.webp"
+				alt="ISO 45001 Certified"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full object-contain"
+			/>
+		</div>
+
+		<!-- ISO 22000 -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/iso/22000.webp"
+				alt="ISO 22000 Certified"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- ISO 13485 -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/iso/113485.webp"
+				alt="ISO 13485 Certified"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- ISO 14064 (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<svg
+				class="h-20 w-20 text-emerald-600 dark:text-emerald-400"
+				viewBox="0 0 100 100"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<defs>
+					<path id="topTextPath" d="M 18,50 A 32,32 0 0,1 82,50" fill="none"
+					></path>
+					<path id="bottomTextPath" d="M 82,50 A 32,32 0 0,1 18,50" fill="none"
+					></path>
+				</defs>
+				<!-- Outer Circle -->
+				<circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="3"
+				></circle>
+				<!-- Inner Circle -->
+				<circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="1"
+				></circle>
+				<!-- Text along paths -->
+				<text
+					font-family="sans-serif"
+					font-size="12"
+					font-weight="900"
+					fill="currentColor"
+					letter-spacing="1"
+				>
+					<textPath href="#topTextPath" startOffset="50%" text-anchor="middle"
+						>CERTIFIED</textPath
+					>
+				</text>
+				<text
+					font-family="sans-serif"
+					font-size="12"
+					font-weight="900"
+					fill="currentColor"
+					letter-spacing="1"
+				>
+					<textPath
+						href="#bottomTextPath"
+						startOffset="50%"
+						text-anchor="middle">COMPANY</textPath
+					>
+				</text>
+				<!-- Center Text -->
+				<text
+					x="50"
+					y="45"
+					font-family="sans-serif"
+					font-size="16"
+					font-weight="900"
+					text-anchor="middle"
+					fill="currentColor">ISO</text
+				>
+				<text
+					x="50"
+					y="62"
+					font-family="sans-serif"
+					font-size="12"
+					font-weight="900"
+					text-anchor="middle"
+					fill="currentColor">14064</text
+				>
+			</svg>
+		</div>
+
+		<!-- FSC FSC CoC (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/fsc.svg"
+				alt="FSC"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- BSCI -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/bsci.webp"
+				alt="BSCI"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- SMETA (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/smeta.svg"
+				alt="SMETA"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- WCA (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/wca.svg"
+				alt="WCA"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- C-TPAT (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/C-TPAT.webp"
+				alt="C-TPAT"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- GSV (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/gsv.webp"
+				alt="GSV"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- DISNEY (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/disney.webp"
+				alt="DISNEY"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- WRAP (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/wrap.webp"
+				alt="WRAP"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- BETTER WORK (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/better-work.webp"
+				alt="BETTER WORK"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- HIGG FEM (New) -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/higg.webp"
+				alt="HIGG FEM"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- Walmart FCCA -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/fcca.webp"
+				alt="Walmart FCCA Certified"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full rounded-md object-contain"
+			/>
+		</div>
+
+		<!-- GMP Costco -->
+		<div
+			class="border-border/80 bg-card hover:border-primary/50 dark:border-border/60 flex h-28 items-center justify-center rounded-xl border p-4 shadow-sm transition-all duration-300 hover:shadow-md"
+		>
+			<img
+				src="/icons/gmp.webp"
+				alt="GMP Costco"
+				loading="lazy"
+				decoding="async"
+				class="max-h-full max-w-full object-contain"
+			/>
+		</div>
+	</div>
+</div>
