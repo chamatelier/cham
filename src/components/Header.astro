@@ -42,29 +42,6 @@ const isActive = (path: string) => {
 	<div class="app-layout flex items-center justify-between py-4">
 		<!-- Left: Hamburger Menu Icon & Brand Logo -->
 		<div class="flex items-center gap-4">
-			<button
-				type="button"
-				id="menu-btn"
-				class="focus-outline text-stone-800 p-1 hover:opacity-75 transition-opacity cursor-pointer"
-				aria-label="Mở danh mục"
-				aria-expanded="false"
-				aria-controls="menu-items"
-			>
-				<svg
-					class="size-6"
-					fill="none"
-					viewBox="0 0 24 24"
-					stroke="currentColor"
-					stroke-width="2"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-					/>
-				</svg>
-			</button>
-
 			<a
 				href={getRelativeLocaleUrl(locale, "")}
 				class="flex items-center gap-2.5 group"
@@ -76,7 +53,7 @@ const isActive = (path: string) => {
 					class="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
 					width="36"
 					height="36"
-				/>
+				>
 				<div class="flex items-baseline gap-1.5">
 					<span
 						class="text-2xl sm:text-3xl font-serif font-black tracking-wide text-stone-900 group-hover:text-amber-900 transition-colors"
@@ -84,7 +61,9 @@ const isActive = (path: string) => {
 					>
 						Chạm
 					</span>
-					<span class="hidden sm:inline text-xs font-serif italic text-stone-500 tracking-wider">
+					<span
+						class="hidden sm:inline text-xs font-serif italic text-stone-500 tracking-wider"
+					>
 						Atelier
 					</span>
 				</div>
@@ -157,7 +136,6 @@ const isActive = (path: string) => {
 				Liên hệ
 			</a>
 		</nav>
-
 	</div>
 
 	<!-- Mobile Dropdown Nav Menu -->
