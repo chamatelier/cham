@@ -10,7 +10,7 @@ content:
       fields: [ title, draft, pubDatetime ]
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: author, label: Author, type: string, default: "ISD" }
+      - { name: author, label: Author, type: string, default: "chammer" }
       - { name: pubDatetime, label: Published Date, type: date, required: true }
       - { name: modDatetime, label: Modified Date, type: date }
       - { name: description, label: Description, type: string, required: true }

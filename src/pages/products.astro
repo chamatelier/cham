@@ -1,0 +1,54 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Layout from '@/layouts/Layout.astro';
+import ProductsHeader from '@/components/products/ProductsHeader.astro';
+import ProductsGrid from '@/components/products/ProductsGrid.astro';
+---
+
+<Layout
+	title="Sản phẩm & Tinh hoa Chế tác | Chạm Atelier"
+	description="Khám phá bộ sưu tập quà tặng văn hóa VIP, đồ gốm mộc Bát Tràng, sơn mài Hạ Thái và mây tre đan thủ công tại Chạm Atelier."
+>
+	<Header />
+
+	<main
+		id="main-content"
+		data-backUrl={Astro.url.pathname}
+		class="w-full space-y-16 py-12 sm:py-16 bg-[#fdfbf7]"
+	>
+		<ProductsHeader />
+
+		<section class="app-layout mb-24">
+			<ProductsGrid />
+		</section>
+
+		<!-- Custom Order / Bespoke Banner -->
+		<section class="app-layout">
+			<div class="bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+				<div class="space-y-3 max-w-2xl">
+					<span class="text-xs font-semibold tracking-widest text-[#d97706] uppercase">
+						DỊCH VỤ THIẾT KẾ MAY ĐO DOANH NGHIỆP
+					</span>
+					<h3
+						class="text-2xl sm:text-3xl font-serif font-bold leading-tight"
+						style="font-family: var(--font-serif-heading), Georgia, serif;"
+					>
+						Bạn cần bộ quà tặng VIP hoặc đặt hàng số lượng lớn?
+					</h3>
+					<p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+						Chạm Atelier tư vấn concept độc quyền, in khắc nhận diện thương hiệu và đóng gói chuẩn lễ tân ngoại giao theo tiêu chuẩn khắt khe nhất.
+					</p>
+				</div>
+				<a
+					href="/contact"
+					class="px-8 py-4 bg-[#b45309] hover:bg-[#d97706] text-white font-bold rounded-2xl text-center transition-all duration-300 shadow-lg whitespace-nowrap"
+				>
+					Liên hệ Tư vấn & Báo giá
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

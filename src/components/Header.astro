@@ -87,25 +87,45 @@ const isActive = (path: string) => {
 		>
 			<a
 				href={getRelativeLocaleUrl(locale, "")}
-				class="relative py-1 font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900"
+				class:list={[
+					"py-1 transition-colors relative",
+					isActive("") || isActive("/")
+						? "font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900"
+						: "text-stone-600 hover:text-stone-950"
+				]}
 			>
 				Trang chủ
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "about")}
-				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
+				class:list={[
+					"py-1 transition-colors relative",
+					isActive("/about")
+						? "font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900"
+						: "text-stone-600 hover:text-stone-950"
+				]}
 			>
 				Giới thiệu
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "products")}
-				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
+				class:list={[
+					"py-1 transition-colors relative",
+					isActive("/products")
+						? "font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900"
+						: "text-stone-600 hover:text-stone-950"
+				]}
 			>
 				Sản phẩm
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "news")}
-				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
+				class:list={[
+					"py-1 transition-colors relative",
+					isActive("/news")
+						? "font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900"
+						: "text-stone-600 hover:text-stone-950"
+				]}
 			>
 				Bài viết
 			</a>

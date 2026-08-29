@@ -4,6 +4,7 @@ import { glob } from 'astro/loaders';
 import config from '@/config';
 
 export const BLOG_PATH = 'src/content/posts';
+export const PRODUCTS_PATH = 'src/content/products';
 
 const posts = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: `./${BLOG_PATH}` }),
@@ -24,4 +25,30 @@ const posts = defineCollection({
 		}),
 });
 
-export const collections = { posts };
+const products = defineCollection({
+	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: `./${PRODUCTS_PATH}` }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			pubDatetime: z.date().default(() => new Date()),
+			modDatetime: z.date().optional().nullable(),
+			price: z.string().optional(),
+			originalPrice: z.string().optional(),
+			category: z.string().default('Tất cả'),
+			badge: z.string().optional(),
+			featured: z.boolean().optional().default(false),
+			draft: z.boolean().optional().default(false),
+			tags: z.array(z.string()).default([]),
+			image: z.string().optional(),
+			gallery: z.array(z.string()).optional().default([]),
+			material: z.string().optional(),
+			origin: z.string().optional(),
+			dimensions: z.string().optional(),
+			sku: z.string().optional(),
+			ogImage: image().or(z.string()).optional(),
+		}),
+});
+
+export const collections = { posts, products };
+

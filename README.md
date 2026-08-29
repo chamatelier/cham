@@ -1,10 +1,10 @@
-# ISD - AstroPaper
+# "Chạm" - AstroPaper
 
 AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro blog theme.
 
 Read [the blog posts](https://astro-paper.pages.dev/posts/) or check [the README Documentation Section](#-documentation) for more info.
 
-## 🔥 Features
+## Features
 
 - [x] type-safe markdown
 - [x] super fast performance
@@ -85,7 +85,7 @@ bun i
 bun dev
 ```
 
-## 🧞 Commands
+## Commands
 
 All commands are run from the root of the project, from a terminal:
 

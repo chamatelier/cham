@@ -1,0 +1,254 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { getProductSlug } from '@/utils/getProductPaths';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import config from '@/config';
+
+export async function getStaticPaths() {
+	const products = await getCollection('products');
+
+	return products.map((product) => ({
+		params: { slug: getProductSlug(product.id, product.filePath).replace(/^\//, '') },
+		props: { product },
+	}));
+}
+
+type Props = {
+	product: CollectionEntry<'products'>;
+};
+
+const { product } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+
+const {
+	title,
+	description,
+	price,
+	originalPrice,
+	category,
+	badge,
+	material,
+	origin,
+	dimensions,
+	sku,
+	image,
+	tags,
+	pubDatetime
+} = product.data;
+
+const { Content } = await render(product);
+
+// Other related products
+const allProducts = await getCollection('products', ({ data }) => !data.draft);
+const relatedProducts = allProducts
+	.filter((p) => p.id !== product.id)
+	.slice(0, 3);
+---
+
+<Layout
+	title={`${title} | Chạm Atelier`}
+	description={description}
+	ogImage={image}
+>
+	<Header />
+
+	<main id="main-content" class="w-full bg-[#fdfbf7] py-12 sm:py-16">
+		<div class="app-layout space-y-12">
+			<!-- Breadcrumb -->
+			<nav class="text-muted-foreground flex gap-2 text-sm font-serif" aria-label="Breadcrumb">
+				<a href={getRelativeLocaleUrl(locale, "")} class="hover:text-[#b45309] transition-colors">
+					Trang chủ
+				</a>
+				<span>/</span>
+				<a href={getRelativeLocaleUrl(locale, "products")} class="hover:text-[#b45309] transition-colors">
+					Sản phẩm
+				</a>
+				<span>/</span>
+				<span class="text-stone-900 font-medium truncate max-w-xs sm:max-w-md">{title}</span>
+			</nav>
+
+			<!-- Product Overview Hero (2 columns) -->
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+				<!-- Image Gallery Preview -->
+				<div class="lg:col-span-6 space-y-4">
+					<div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-sm">
+						{badge && (
+							<span class="absolute top-4 left-4 z-10 bg-[#b45309] text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-md">
+								{badge}
+							</span>
+						)}
+						{image ? (
+							<img
+								src={image}
+								alt={title}
+								class="w-full h-full object-cover"
+							/>
+						) : (
+							<div class="w-full h-full flex items-center justify-center text-stone-400 font-serif">
+								Chạm Atelier
+							</div>
+						)}
+					</div>
+				</div>
+
+				<!-- Product Key Info & Order Action -->
+				<div class="lg:col-span-6 space-y-6">
+					<div class="space-y-2">
+						<span class="text-xs font-semibold tracking-widest text-[#b45309] uppercase">
+							{category}
+						</span>
+						<h1
+							class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-tight"
+							style="font-family: var(--font-serif-heading), Georgia, serif;"
+						>
+							{title}
+						</h1>
+					</div>
+
+					<!-- Pricing -->
+					<div class="flex items-baseline gap-3 pb-4 border-b border-stone-200">
+						<span class="text-3xl font-bold font-serif text-stone-950">
+							{price || "Liên hệ đặt hàng"}
+						</span>
+						{originalPrice && (
+							<span class="text-base text-stone-400 line-through">
+								{originalPrice}
+							</span>
+						)}
+					</div>
+
+					<!-- Short description -->
+					<p class="text-stone-600 text-base leading-relaxed">
+						{description}
+					</p>
+
+					<!-- Spec details box -->
+					<div class="bg-white p-5 rounded-2xl border border-stone-200/80 space-y-3 text-sm">
+						{origin && (
+							<div class="flex justify-between py-1 border-b border-stone-100">
+								<span class="text-stone-500 font-medium">Xuất xứ / Làng nghề:</span>
+								<span class="text-stone-900 font-serif font-semibold">{origin}</span>
+							</div>
+						)}
+						{material && (
+							<div class="flex justify-between py-1 border-b border-stone-100">
+								<span class="text-stone-500 font-medium">Chất liệu:</span>
+								<span class="text-stone-900 font-medium text-right">{material}</span>
+							</div>
+						)}
+						{dimensions && (
+							<div class="flex justify-between py-1 border-b border-stone-100">
+								<span class="text-stone-500 font-medium">Kích thước:</span>
+								<span class="text-stone-900 font-medium">{dimensions}</span>
+							</div>
+						)}
+						{sku && (
+							<div class="flex justify-between py-1">
+								<span class="text-stone-500 font-medium">Mã sản phẩm:</span>
+								<span class="font-mono text-stone-700">{sku}</span>
+							</div>
+						)}
+					</div>
+
+					<!-- CTAs -->
+					<div class="flex flex-col sm:flex-row gap-4 pt-2">
+						<a
+							href={`/contact?product=${encodeURIComponent(title)}`}
+							class="flex-1 text-center px-6 py-3.5 bg-stone-950 hover:bg-stone-800 text-white font-bold rounded-2xl transition-colors shadow-md"
+						>
+							Tư vấn & Đặt hàng ngay
+						</a>
+						<a
+							href="https://zalo.me/0981999999"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="px-6 py-3.5 bg-[#b45309] hover:bg-[#92400e] text-white font-bold rounded-2xl text-center transition-colors shadow-md"
+						>
+							Chat Zalo tư vấn
+						</a>
+					</div>
+
+					<!-- Tags -->
+					{tags.length > 0 && (
+						<div class="pt-4 flex flex-wrap items-center gap-2">
+							<span class="text-xs text-stone-400 font-medium">Tags:</span>
+							{tags.map((tag) => (
+								<span class="text-xs px-2.5 py-1 bg-stone-100 text-stone-600 rounded-lg">
+									#{tag}
+								</span>
+							))}
+						</div>
+					)}
+				</div>
+			</div>
+
+			<!-- Product Story & Details (Markdown Content) -->
+			<div class="mt-16 pt-12 border-t border-stone-200">
+				<div class="max-w-4xl mx-auto space-y-6">
+					<div class="border-b border-stone-200 pb-4">
+						<h2
+							class="text-2xl sm:text-3xl font-serif font-bold text-stone-900"
+							style="font-family: var(--font-serif-heading), Georgia, serif;"
+						>
+							Câu chuyện Chế tác & Chi tiết sản phẩm
+						</h2>
+					</div>
+					<article class="app-prose max-w-none w-full">
+						<Content />
+					</article>
+				</div>
+			</div>
+
+			<!-- Related Products Carousel/Grid -->
+			{relatedProducts.length > 0 && (
+				<div class="mt-20 pt-16 border-t border-stone-200 space-y-8">
+					<div class="flex items-center justify-between">
+						<h3
+							class="text-2xl font-serif font-bold text-stone-900"
+							style="font-family: var(--font-serif-heading), Georgia, serif;"
+						>
+							Sản phẩm cùng bộ sưu tập
+						</h3>
+						<a
+							href={getRelativeLocaleUrl(locale, "products")}
+							class="text-sm font-bold text-[#b45309] hover:underline"
+						>
+							Xem tất cả →
+						</a>
+					</div>
+
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+						{relatedProducts.map((rel) => {
+							const relSlug = getProductSlug(rel.id, rel.filePath);
+							const relUrl = getRelativeLocaleUrl(locale, `products${relSlug}`);
+							return (
+								<a
+									href={relUrl}
+									class="group bg-white p-4 rounded-2xl border border-stone-200 hover:shadow-lg transition-all"
+								>
+									<div class="aspect-square bg-stone-50 rounded-xl overflow-hidden mb-3">
+										<img
+											src={rel.data.image || '/images/cham/cham_lacquer_box.jpg'}
+											alt={rel.data.title}
+											class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+										/>
+									</div>
+									<div class="text-[11px] font-bold text-[#b45309] uppercase">{rel.data.category}</div>
+									<div class="font-serif font-bold text-stone-900 group-hover:text-[#b45309] transition-colors line-clamp-1">
+										{rel.data.title}
+									</div>
+									<div class="text-sm font-bold text-stone-900 mt-1">{rel.data.price || 'Liên hệ'}</div>
+								</a>
+							);
+						})}
+					</div>
+				</div>
+			)}
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
