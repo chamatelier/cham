@@ -67,17 +67,27 @@ const isActive = (path: string) => {
 
 			<a
 				href={getRelativeLocaleUrl(locale, "")}
-				class="flex items-baseline gap-2.5"
+				class="flex items-center gap-2.5 group"
+				aria-label="Chạm Atelier - Trang chủ"
 			>
-				<span
-					class="text-2xl sm:text-3xl font-serif font-black tracking-wide text-stone-900"
-					style="font-family: var(--font-serif-heading), Georgia, serif;"
-				>
-					Chạm
-				</span>
-				<span class="hidden sm:inline text-xs font-serif italic text-stone-500 tracking-wider">
-					Atelier
-				</span>
+				<img
+					src="/logo/SVG/6.svg"
+					alt="Logo Chạm Atelier"
+					class="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
+					width="36"
+					height="36"
+				/>
+				<div class="flex items-baseline gap-1.5">
+					<span
+						class="text-2xl sm:text-3xl font-serif font-black tracking-wide text-stone-900 group-hover:text-amber-900 transition-colors"
+						style="font-family: var(--font-serif-heading), Georgia, serif;"
+					>
+						Chạm
+					</span>
+					<span class="hidden sm:inline text-xs font-serif italic text-stone-500 tracking-wider">
+						Atelier
+					</span>
+				</div>
 			</a>
 		</div>
 
