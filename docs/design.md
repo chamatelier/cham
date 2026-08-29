@@ -32,3 +32,15 @@
    - Phông chữ tiêu đề Serif cao cấp `Playfair Display` kết hợp cùng phông chữ thân thiện `Inter`.
    - Bảng màu ấm áp: Nâu ấm (`#6d4c2b`), Be kem (`#fdfbf7`), Đỏ hồng điểm nhấn (`#e11d48`).
    - Đã kiểm tra và tối ưu hóa bản build tĩnh thành công 100%.
+
+## Viewed Hero.astro
+
+Đã hoàn thành thêm hiệu ứng ánh sắc khảm xà cừ (mother-of-pearl inlay) tinh tế và sang trọng vào Hero.astro:
+
+### Các chi tiết hiệu ứng đã được triển khai
+
+1. Chữ ánh xà cừ (`pearl-inlay-text`): Dải quang phổ xà cừ đa sắc óng ánh (hồng ngọc trai, xanh ngọc bích, vàng kim, xanh lam lấp lánh) chuyển màu mượt mà trên dòng tiêu đề "thủ công tinh hoa".
+2. Khung viền cẩn ốc xà cừ (`pearl-inlay-border`): Viền bo quanh các tác phẩm sơn mài, gốm sứ và mây tre với ánh kim gradient chuyển động tinh xảo.
+3. Vệt quang phổ lướt (`pearl-shimmer-sweep`): Hiệu ứng ánh sáng phản chiếu lướt nhẹ qua bề mặt tác phẩm theo góc nghiêng tự nhiên của chất liệu khảm trai/cẩn xà cừ truyền thống.
+4. Hạt bụi xà cừ lấp lánh (`pearl-sparkle`): Các hạt sáng ngọc trai lơ lửng, tỏa sáng theo chu kỳ nhịp nhàng.
+5. Nút CTA & Nét cọ xà cừ (`pearl-button` & `pearl-stroke-grad`): Nét gạch thư pháp và nút bấm phủ lớp ánh xà cừ tương tác mượt mà khi di chuột.

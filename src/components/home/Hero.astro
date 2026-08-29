@@ -13,7 +13,12 @@ const locale = Astro.currentLocale ?? 'vi';
 		class="absolute inset-0 opacity-15 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"
 	></div>
 	<div
-		class="hero-ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none"
+		class="hero-ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none"
+	></div>
+
+	<!-- Mother-of-pearl iridescent ambient aurora -->
+	<div
+		class="pearl-ambient-shimmer absolute inset-0 pointer-events-none opacity-30 mix-blend-color-dodge"
 	></div>
 
 	<!-- Giant Background Watermark Seal SVG (Subtle Craft Heritage) -->
@@ -36,7 +41,7 @@ const locale = Astro.currentLocale ?? 'vi';
 		</svg>
 	</div>
 
-	<!-- Floating Gold Particles Canvas (Motion Powered) -->
+	<!-- Floating Inlay Luster Particles Canvas -->
 	<div
 		id="hero-sparks-container"
 		class="absolute inset-0 pointer-events-none overflow-hidden z-0"
@@ -44,21 +49,24 @@ const locale = Astro.currentLocale ?? 'vi';
 
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-			<!-- Left Column: Handcrafted Art Gallery Cards with Magnetic Parallax -->
+			<!-- Left Column: Handcrafted Art Gallery Cards with Mother-of-Pearl Inlay Borders & Sheen -->
 			<div
 				class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4"
 				data-hero-gallery-left
 			>
 				<!-- Main Top Card (Chạm Lacquer Box) -->
 				<div
-					class="hero-interactive-card hero-card-left-main relative w-64 sm:w-76 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/30 transform -rotate-1 cursor-pointer will-change-transform group"
+					class="hero-interactive-card hero-card-left-main pearl-inlay-frame relative w-64 sm:w-76 aspect-square rounded-2xl overflow-hidden shadow-2xl transform -rotate-1 cursor-pointer will-change-transform group"
 				>
+					<div class="pearl-inlay-border"></div>
 					<img
 						src="/images/cham/cham_lacquer_box.jpg"
 						alt="Hộp sơn mài thủ công cao cấp Chạm Atelier"
 						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 						loading="eager"
 					>
+					<!-- Mother-of-pearl iridescence sweep overlay -->
+					<div class="pearl-shimmer-sweep pointer-events-none"></div>
 					<div
 						class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"
 					></div>
@@ -80,27 +88,31 @@ const locale = Astro.currentLocale ?? 'vi';
 				<!-- Floating Bottom Cards -->
 				<div class="flex gap-3 sm:gap-4 -mt-4 lg:-mt-6 ml-4 sm:ml-8">
 					<div
-						class="hero-interactive-card hero-card-left-sub1 relative w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 cursor-pointer will-change-transform group"
+						class="hero-interactive-card hero-card-left-sub1 pearl-inlay-frame relative w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl transform rotate-2 cursor-pointer will-change-transform group"
 					>
+						<div class="pearl-inlay-border pearl-inlay-border-thin"></div>
 						<img
 							src="/images/cham/cham_bat_trang_ceramic.jpg"
 							alt="Gốm sứ Bát Tràng tinh hoa"
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 							loading="eager"
 						>
+						<div class="pearl-shimmer-sweep pointer-events-none"></div>
 						<div
 							class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"
 						></div>
 					</div>
 					<div
-						class="hero-interactive-card hero-card-left-sub2 relative w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 cursor-pointer will-change-transform group"
+						class="hero-interactive-card hero-card-left-sub2 pearl-inlay-frame relative w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl transform -rotate-2 cursor-pointer will-change-transform group"
 					>
+						<div class="pearl-inlay-border pearl-inlay-border-thin"></div>
 						<img
 							src="/images/cham/basket_hero_card1.jpg"
 							alt="Mây tre đan Phú Vinh thủ công"
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 							loading="eager"
 						>
+						<div class="pearl-shimmer-sweep pointer-events-none"></div>
 						<div
 							class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"
 						></div>
@@ -108,19 +120,19 @@ const locale = Astro.currentLocale ?? 'vi';
 				</div>
 			</div>
 
-			<!-- Center Column: Main Headline & Call To Action -->
+			<!-- Center Column: Main Headline & Call To Action with Mother-of-Pearl Inlay Typography -->
 			<div
 				class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0"
 				data-hero-center
 			>
-				<!-- Brand Tagline Badge with Touch pulse -->
+				<!-- Brand Tagline Badge with Mother-of-Pearl luster border -->
 				<div
-					class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-white/10 backdrop-blur-md text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider will-change-transform shadow-md"
+					class="hero-badge pearl-inlay-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-white/10 backdrop-blur-md text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider will-change-transform shadow-md"
 				>
 					<span
-						class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"
+						class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-ping"
 					></span>
-					<span>✦ A Touch to Remember ✦</span>
+					<span class="pearl-inlay-subtle-text">✦ A Touch to Remember ✦</span>
 				</div>
 
 				<h1
@@ -129,27 +141,36 @@ const locale = Astro.currentLocale ?? 'vi';
 				>
 					Nghệ thuật<br>
 					<span
-						class="relative inline-block text-amber-100 font-extrabold group"
+						class="relative inline-block pearl-inlay-text font-extrabold group"
 					>
 						thủ công tinh hoa
-						<!-- Handcrafted Calligraphy Brush Stroke Underline -->
+						<!-- Handcrafted Calligraphy Brush Stroke Underline with Pearl Sheen -->
 						<svg
 							id="hero-stroke-svg"
-							class="absolute -bottom-2.5 left-0 w-full h-3.5 text-amber-400 overflow-visible"
+							class="absolute -bottom-2.5 left-0 w-full h-3.5 text-amber-300 overflow-visible"
 							viewBox="0 0 260 14"
 							fill="none"
 							xmlns="http://www.w3.org/2000/svg"
 						>
+							<defs>
+								<linearGradient id="pearl-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+									<stop offset="0%" stop-color="#fed7aa" />
+									<stop offset="25%" stop-color="#a7f3d0" />
+									<stop offset="50%" stop-color="#fef08a" />
+									<stop offset="75%" stop-color="#bae6fd" />
+									<stop offset="100%" stop-color="#fbcfe8" />
+								</linearGradient>
+							</defs>
 							<path
 								id="hero-stroke-path"
 								d="M3 10C55 2.5 160 1 257 8.5C210 11.5 80 13 15 11"
-								stroke="currentColor"
+								stroke="url(#pearl-stroke-grad)"
 								stroke-width="3"
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-dasharray="300"
 								stroke-dashoffset="300"
-								class="opacity-90"
+								class="opacity-95"
 							/>
 						</svg>
 					</span>
@@ -167,11 +188,11 @@ const locale = Astro.currentLocale ?? 'vi';
 				>
 					<a
 						href={getRelativeLocaleUrl(locale, "products")}
-						class="hero-button inline-flex items-center gap-2.5 px-8 py-3 rounded-full bg-amber-100 text-stone-900 font-semibold text-sm sm:text-base hover:bg-white hover:shadow-[0_0_25px_rgba(251,191,36,0.5)] transition-all duration-300 shadow-xl group cursor-pointer"
+						class="hero-button pearl-button relative overflow-hidden inline-flex items-center gap-2.5 px-8 py-3 rounded-full bg-amber-100 text-stone-900 font-semibold text-sm sm:text-base transition-all duration-300 shadow-xl group cursor-pointer"
 					>
-						<span>Khám phá bộ sưu tập</span>
+						<span class="relative z-10">Khám phá bộ sưu tập</span>
 						<svg
-							class="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5"
+							class="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5 relative z-10"
 							fill="none"
 							viewBox="0 0 24 24"
 							stroke="currentColor"
@@ -193,14 +214,16 @@ const locale = Astro.currentLocale ?? 'vi';
 				data-hero-gallery-right
 			>
 				<div
-					class="hero-interactive-card hero-card-right relative w-56 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/30 transform rotate-1 cursor-pointer will-change-transform group"
+					class="hero-interactive-card hero-card-right pearl-inlay-frame relative w-56 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl transform rotate-1 cursor-pointer will-change-transform group"
 				>
+					<div class="pearl-inlay-border"></div>
 					<img
 						src="/images/cham/side_lifestyle_basket.jpg"
 						alt="Không gian sống đậm chất thủ công đương đại Chạm"
 						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 						loading="eager"
 					>
+					<div class="pearl-shimmer-sweep pointer-events-none"></div>
 					<div
 						class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"
 					></div>
@@ -220,3 +243,260 @@ const locale = Astro.currentLocale ?? 'vi';
 		</div>
 	</div>
 </section>
+
+<style>
+	/* Mother-of-pearl (Cẩn Xà Cừ / Khảm Trai) Iridescent Text Effect */
+	.pearl-inlay-text {
+		background: linear-gradient(
+			115deg,
+			#fff2df 0%,
+			#fed7aa 15%,
+			#bbf7d0 30%,
+			#fef08a 45%,
+			#bae6fd 60%,
+			#fed7e2 75%,
+			#fef3c7 90%,
+			#fff2df 100%
+		);
+		background-size: 250% auto;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		animation: pearlTextShimmer 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+		text-shadow: 0 0 30px rgba(254, 240, 138, 0.25);
+		filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+	}
+
+	@keyframes pearlTextShimmer {
+		0% {
+			background-position: 0% 50%;
+		}
+		50% {
+			background-position: 100% 50%;
+		}
+		100% {
+			background-position: 0% 50%;
+		}
+	}
+
+	/* Ambient pearl color shimmer in background */
+	.pearl-ambient-shimmer {
+		background: radial-gradient(
+				circle at 20% 30%,
+				rgba(167, 243, 208, 0.12) 0%,
+				transparent 40%
+			),
+			radial-gradient(
+				circle at 80% 40%,
+				rgba(254, 207, 232, 0.12) 0%,
+				transparent 45%
+			),
+			radial-gradient(
+				circle at 50% 80%,
+				rgba(186, 230, 253, 0.15) 0%,
+				transparent 50%
+			);
+		animation: pearlAmbientPulse 10s ease-in-out infinite alternate;
+	}
+
+	@keyframes pearlAmbientPulse {
+		0% {
+			transform: scale(1) rotate(0deg);
+			opacity: 0.25;
+		}
+		50% {
+			transform: scale(1.05) rotate(2deg);
+			opacity: 0.45;
+		}
+		100% {
+			transform: scale(0.98) rotate(-2deg);
+			opacity: 0.3;
+		}
+	}
+
+	/* Mother-of-pearl Inlay Borders on Handcraft Gallery Frames */
+	.pearl-inlay-frame {
+		position: relative;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+	}
+
+	.pearl-inlay-border {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		padding: 3.5px;
+		background: linear-gradient(
+			135deg,
+			rgba(254, 215, 170, 0.9),
+			rgba(167, 243, 208, 0.7),
+			rgba(254, 240, 138, 0.9),
+			rgba(186, 230, 253, 0.8),
+			rgba(251, 207, 232, 0.9),
+			rgba(254, 215, 170, 0.9)
+		);
+		background-size: 300% 300%;
+		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+		-webkit-mask-composite: xor;
+		mask-composite: exclude;
+		pointer-events: none;
+		z-index: 20;
+		animation: pearlBorderShine 8s ease infinite;
+		box-shadow: 0 0 15px rgba(254, 240, 138, 0.25);
+	}
+
+	.pearl-inlay-border-thin {
+		padding: 2.5px;
+	}
+
+	@keyframes pearlBorderShine {
+		0% {
+			background-position: 0% 50%;
+		}
+		50% {
+			background-position: 100% 50%;
+		}
+		100% {
+			background-position: 0% 50%;
+		}
+	}
+
+	/* Mother-of-pearl Iridescent Glaze Sweep Across Images */
+	.pearl-shimmer-sweep {
+		position: absolute;
+		inset: -100%;
+		background: linear-gradient(
+			105deg,
+			transparent 35%,
+			rgba(186, 230, 253, 0.08) 42%,
+			rgba(254, 240, 138, 0.22) 48%,
+			rgba(251, 207, 232, 0.18) 52%,
+			rgba(167, 243, 208, 0.1) 56%,
+			transparent 65%
+		);
+		transform: rotate(-25deg);
+		transition: opacity 0.5s ease;
+		animation: pearlSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+		z-index: 10;
+		mix-blend-mode: color-dodge;
+	}
+
+	@keyframes pearlSweep {
+		0% {
+			transform: translateX(-80%) translateY(-80%) rotate(-25deg);
+		}
+		40%, 100% {
+			transform: translateX(80%) translateY(80%) rotate(-25deg);
+		}
+	}
+
+	/* Pearl Button Luster & Interactive Glow */
+	.pearl-button {
+		background: linear-gradient(135deg, #fef9c3 0%, #ffedd5 50%, #fef3c7 100%);
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+		border: 1px solid rgba(255, 255, 255, 0.6);
+	}
+
+	.pearl-button::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			rgba(167, 243, 208, 0.4),
+			rgba(186, 230, 253, 0.5),
+			rgba(251, 207, 232, 0.4),
+			transparent
+		);
+		background-size: 200% 100%;
+		opacity: 0.6;
+		transition: opacity 0.3s ease;
+		animation: pearlBtnShimmer 4s infinite linear;
+	}
+
+	.pearl-button:hover::before {
+		opacity: 1;
+	}
+
+	.pearl-button:hover {
+		box-shadow: 0 0 25px rgba(254, 240, 138, 0.6), 0 0 45px rgba(186, 230, 253, 0.4);
+		transform: translateY(-2px);
+	}
+
+	@keyframes pearlBtnShimmer {
+		0% {
+			background-position: -200% 0;
+		}
+		100% {
+			background-position: 200% 0;
+		}
+	}
+
+	/* Sparkle / Inlay Flash Particles */
+	:global(.pearl-sparkle) {
+		position: absolute;
+		pointer-events: none;
+		border-radius: 50%;
+		background: radial-gradient(circle, #ffffff 0%, rgba(254, 240, 138, 0.9) 40%, rgba(186, 230, 253, 0.6) 70%, transparent 100%);
+		box-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 20px rgba(167, 243, 208, 0.5);
+		animation: sparkleFade 3s ease-in-out infinite;
+	}
+
+	@keyframes sparkleFade {
+		0%, 100% {
+			opacity: 0;
+			transform: scale(0.2) rotate(0deg);
+		}
+		50% {
+			opacity: 0.9;
+			transform: scale(1) rotate(180deg);
+		}
+	}
+</style>
+
+<script>
+	// Interactive Mother-of-pearl Sparkle Particles and Mouse Light Sheen Effect
+	function initPearlEffects() {
+		const container = document.getElementById('hero-sparks-container');
+		if (!container) return;
+
+		container.innerHTML = '';
+
+		// Create delicate floating mother-of-pearl flecks
+		const particleCount = 18;
+		for (let i = 0; i < particleCount; i++) {
+			const sparkle = document.createElement('div');
+			sparkle.className = 'pearl-sparkle';
+			
+			const size = Math.random() * 6 + 3; // 3px to 9px
+			sparkle.style.width = `${size}px`;
+			sparkle.style.height = `${size}px`;
+			sparkle.style.left = `${Math.random() * 100}%`;
+			sparkle.style.top = `${Math.random() * 100}%`;
+			sparkle.style.animationDelay = `${Math.random() * 5}s`;
+			sparkle.style.animationDuration = `${Math.random() * 3 + 2.5}s`;
+
+			container.appendChild(sparkle);
+		}
+
+		// Responsive Touch / Mouse move light reflection
+		const heroSection = document.getElementById('hero-touch-section');
+		const ambientGlow = heroSection?.querySelector('.hero-ambient-glow') as HTMLElement | null;
+
+		if (heroSection && ambientGlow) {
+			heroSection.addEventListener('mousemove', (e: MouseEvent) => {
+				const rect = heroSection.getBoundingClientRect();
+				const x = e.clientX - rect.left;
+				const y = e.clientY - rect.top;
+				
+				ambientGlow.style.left = `${x}px`;
+				ambientGlow.style.top = `${y}px`;
+				ambientGlow.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+			});
+		}
+	}
+
+	initPearlEffects();
+	document.addEventListener('astro:page-load', initPearlEffects);
+</script>
+
