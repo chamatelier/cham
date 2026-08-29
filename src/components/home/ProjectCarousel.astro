@@ -1,13 +1,20 @@
 ---
 // Project Carousel Component for Projects Page - "/projects"
-// Array of webp images in public/imgs/
-const images = Array.from({ length: 23 }, (_, i) => `/imgs/${22 - i}.webp`);
+// Curated images of Chạm Atelier craft works & lifestyle
+const images = [
+  { src: '/images/cham/cham_lacquer_box.jpg', title: 'Hộp sơn mài cẩn xà cừ Hạ Thái' },
+  { src: '/images/cham/cham_bat_trang_ceramic.jpg', title: 'Gốm men mộc thủ công Bát Tràng' },
+  { src: '/images/cham/basket_hero_card1.jpg', title: 'Mây tre đan tinh hoa Phú Vinh' },
+  { src: '/images/cham/side_lifestyle_basket.jpg', title: 'Không gian sống đương đại' },
+  { src: '/images/cham/story_bathroom_basket.jpg', title: 'Nghệ thuật bài trí thủ công' },
+  { src: '/images/cham/hero_basket_1.jpg', title: 'Họa tiết đan tay truyền thống' },
+];
 ---
 
 <section class="relative w-full overflow-hidden bg-black aspect-video max-h-[700px] min-h-[350px]">
   <!-- Carousel Track -->
   <div class="carousel-container relative h-full w-full">
-    {images.map((src, index) => (
+    {images.map((item, index) => (
       <div
         class={`carousel-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${
           index === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
@@ -15,14 +22,14 @@ const images = Array.from({ length: 23 }, (_, i) => `/imgs/${22 - i}.webp`);
         data-index={index}
       >
         <img
-          src={src}
-          alt={`Chạm Atelier Hoạt động thực tế ${index + 1}`}
+          src={item.src}
+          alt={item.title}
           class="w-full h-full object-cover opacity-80"
-          loading={index <= 2 ? "eager" : "lazy"}
-          decoding={index <= 2 ? "sync" : "async"}
+          loading={index <= 1 ? "eager" : "lazy"}
+          decoding={index <= 1 ? "sync" : "async"}
         />
         <!-- Dark Overlay Gradient -->
-        <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20"></div>
       </div>
     ))}
   </div>
