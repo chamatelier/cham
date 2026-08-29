@@ -4,245 +4,89 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 const locale = Astro.currentLocale ?? "vi";
 ---
 
-<section class="relative w-full bg-[#5c3e21] text-white overflow-hidden py-16 sm:py-20 lg:py-24 select-none" id="hero-touch-section">
-	<!-- Subtle background pattern overlay with ambient glow -->
+<section class="relative w-full bg-[#5c3e21] text-white overflow-hidden py-16 sm:py-20 lg:py-24">
+	<!-- Subtle background pattern overlay -->
 	<div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
-	<div class="hero-ambient-glow absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 			
-			<!-- Left Column: Handcrafted Art Gallery Cards Layout with Touch Interaction -->
-			<div class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4" data-hero-gallery-left>
+			<!-- Left Column: Handcrafted Art Gallery Cards Layout -->
+			<div class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4">
 				<!-- Main Top Card (Chạm Lacquer Box / Craft) -->
-				<div class="hero-interactive-card hero-card-left-main relative w-60 sm:w-72 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform -rotate-1 cursor-pointer will-change-transform group">
+				<div class="w-60 sm:w-72 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform -rotate-1 hover:rotate-0 transition-transform duration-300">
 					<img
 						src="/images/cham/cham_lacquer_box.jpg"
 						alt="Hộp sơn mài thủ công cao cấp Chạm Atelier"
-						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+						class="w-full h-full object-cover"
 						loading="eager"
 					/>
-					<!-- Touch ripple overlay container -->
-					<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
-					<!-- Touch Hint Badge -->
-					<div class="touch-hint absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[10px] tracking-wider text-amber-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-						✦ Chạm để cảm nhận
-					</div>
 				</div>
 
 				<!-- Floating Bottom Cards -->
 				<div class="flex gap-3 sm:gap-4 -mt-4 lg:-mt-6 ml-4 sm:ml-8">
-					<div class="hero-interactive-card hero-card-left-sub1 relative w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 cursor-pointer will-change-transform group">
+					<div class="w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 hover:rotate-0 transition-transform duration-300">
 						<img
 							src="/images/cham/cham_bat_trang_ceramic.jpg"
 							alt="Gốm sứ Bát Tràng tinh hoa"
-							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+							class="w-full h-full object-cover"
 							loading="eager"
 						/>
-						<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"></div>
 					</div>
-					<div class="hero-interactive-card hero-card-left-sub2 relative w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 cursor-pointer will-change-transform group">
+					<div class="w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 hover:rotate-0 transition-transform duration-300">
 						<img
 							src="/images/cham/basket_hero_card1.jpg"
 							alt="Mây tre đan Phú Vinh thủ công"
-							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+							class="w-full h-full object-cover"
 							loading="eager"
 						/>
-						<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-xl"></div>
 					</div>
 				</div>
 			</div>
 
 			<!-- Center Column: Main Headline & Call To Action -->
-			<div class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0" data-hero-center>
-				<!-- Brand Tagline Badge with Touch pulse -->
-				<div class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-white/10 backdrop-blur-sm text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider will-change-transform shadow-sm">
-					<span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-					<span>✦ A Touch to Remember ✦</span>
+			<div class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0">
+				<!-- Brand Tagline Badge -->
+				<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/30 bg-white/10 text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider">
+					✦ A Touch to Remember ✦
 				</div>
 
 				<h1
-					class="hero-title text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-white tracking-tight leading-[1.15] will-change-transform"
+					class="text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-white tracking-tight leading-[1.15]"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					Nghệ thuật<br /><span class="relative inline-block text-amber-100">thủ công tinh hoa
-						<svg class="absolute -bottom-2 left-0 w-full h-2 text-amber-400/60" viewBox="0 0 100 10" preserveAspectRatio="none">
-							<path d="M0,5 Q50,0 100,5" stroke="currentColor" stroke-width="2" fill="none" />
-						</svg>
-					</span>
+					Nghệ thuật<br />thủ công tinh hoa
 				</h1>
 
-				<p class="hero-desc text-white/90 text-sm sm:text-base font-light tracking-wide max-w-md mx-auto leading-relaxed will-change-transform">
+				<p class="text-white/90 text-sm sm:text-base font-light tracking-wide max-w-md mx-auto leading-relaxed">
 					Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.
 				</p>
 
-				<div class="hero-cta pt-2 will-change-transform flex flex-col sm:flex-row items-center justify-center gap-3">
+				<div class="pt-2">
 					<a
 						href={getRelativeLocaleUrl(locale, "products")}
-						class="hero-button inline-flex items-center gap-2 px-8 py-2.5 rounded-full border border-white/80 text-white font-medium text-sm sm:text-base hover:bg-white hover:text-stone-900 transition-colors duration-300 shadow-lg group cursor-pointer"
+						class="inline-flex items-center gap-2 px-8 py-2.5 rounded-full border border-white/80 text-white font-medium text-sm sm:text-base hover:bg-white hover:text-stone-900 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg group cursor-pointer"
 					>
 						<span>Khám phá bộ sưu tập</span>
-						<svg class="size-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+						<svg class="size-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 							<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
 						</svg>
 					</a>
 				</div>
 			</div>
 
-			<!-- Right Column: Accent Lifestyle Card with Touch Interaction -->
-			<div class="lg:col-span-3 relative flex flex-col items-center lg:items-end" data-hero-gallery-right>
-				<div class="hero-interactive-card hero-card-right relative w-56 sm:w-68 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-1 cursor-pointer will-change-transform group">
+			<!-- Right Column: Accent Lifestyle Card -->
+			<div class="lg:col-span-3 relative flex flex-col items-center lg:items-end">
+				<div class="w-56 sm:w-68 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-1 hover:rotate-0 transition-transform duration-300">
 					<img
 						src="/images/cham/side_lifestyle_basket.jpg"
 						alt="Không gian sống đậm chất thủ công đương đại Chạm"
-						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+						class="w-full h-full object-cover"
 						loading="eager"
 					/>
-					<div class="touch-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
-					<div class="touch-hint absolute bottom-3 left-3 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[10px] tracking-wider text-amber-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-						✦ Chạm để cảm nhận
-					</div>
 				</div>
 			</div>
 
 		</div>
 	</div>
 </section>
-
-<script>
-	import { animate, spring, hover } from "motion";
-
-	function initHeroAnimations() {
-		// Entrance animations
-		const badge = document.querySelector(".hero-badge");
-		const title = document.querySelector(".hero-title");
-		const desc = document.querySelector(".hero-desc");
-		const cta = document.querySelector(".hero-cta");
-
-		if (badge) {
-			animate(badge, { opacity: [0, 1], y: [-15, 0], scale: [0.95, 1] }, { duration: 0.6, easing: "ease-out" });
-		}
-		if (title) {
-			animate(title, { opacity: [0, 1], y: [25, 0] }, { duration: 0.7, delay: 0.1, easing: "ease-out" });
-		}
-		if (desc) {
-			animate(desc, { opacity: [0, 1], y: [20, 0] }, { duration: 0.6, delay: 0.2, easing: "ease-out" });
-		}
-		if (cta) {
-			animate(cta, { opacity: [0, 1], y: [15, 0], scale: [0.95, 1] }, { duration: 0.5, delay: 0.3, easing: spring({ stiffness: 200, damping: 15 }) });
-		}
-
-		// Floating ambient glow motion
-		const glow = document.querySelector(".hero-ambient-glow");
-		if (glow) {
-			animate(glow, { scale: [1, 1.25, 1], opacity: [0.3, 0.6, 0.3] }, { duration: 6, repeat: Infinity, easing: "ease-in-out" });
-		}
-
-		// Left & right cards smooth entrance
-		const leftMain = document.querySelector(".hero-card-left-main");
-		const leftSub1 = document.querySelector(".hero-card-left-sub1");
-		const leftSub2 = document.querySelector(".hero-card-left-sub2");
-		const rightCard = document.querySelector(".hero-card-right");
-
-		if (leftMain) {
-			animate(leftMain, { opacity: [0, 1], x: [-30, 0], y: [20, 0] }, { duration: 0.9, delay: 0.2, easing: "ease-out" });
-		}
-		if (leftSub1) {
-			animate(leftSub1, { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, delay: 0.35, easing: "ease-out" });
-		}
-		if (leftSub2) {
-			animate(leftSub2, { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, delay: 0.45, easing: "ease-out" });
-		}
-		if (rightCard) {
-			animate(rightCard, { opacity: [0, 1], x: [30, 0], y: [20, 0] }, { duration: 0.9, delay: 0.3, easing: "ease-out" });
-		}
-
-		// Creative "Touch" (Chạm) Interaction on Images
-		const interactiveCards = document.querySelectorAll(".hero-interactive-card");
-		interactiveCards.forEach((card) => {
-			// 1. Tactile 3D Tilt Spring Physics on Hover
-			hover(card, () => {
-				animate(card, { scale: 1.04, y: -6 }, { duration: 0.3, easing: spring({ stiffness: 350, damping: 18 }) });
-				return () => {
-					animate(card, { scale: 1, y: 0, rotate: 0 }, { duration: 0.3 });
-				};
-			});
-
-			// 2. Dynamic 3D Parallax angle tracking mouse position within card
-			const handleMouseMove = (e: Event) => {
-				const mouseEvent = e as MouseEvent;
-				const rect = (card as HTMLElement).getBoundingClientRect();
-				const x = mouseEvent.clientX - rect.left;
-				const y = mouseEvent.clientY - rect.top;
-				const xPct = (x / rect.width - 0.5) * 12; // max +-6 deg
-				const yPct = (y / rect.height - 0.5) * -12;
-				(card as HTMLElement).style.transform = `perspective(800px) rotateX(${yPct}deg) rotateY(${xPct}deg) translateY(-6px) scale(1.04)`;
-			};
-
-			const handleMouseLeave = () => {
-				(card as HTMLElement).style.transform = "";
-			};
-
-			card.addEventListener("mousemove", handleMouseMove);
-			card.addEventListener("mouseleave", handleMouseLeave);
-
-			// 3. Tactile Gold "Touch Ripple & Pulse" on Click/Tap
-			card.addEventListener("click", (e: Event) => {
-				const mouseEvent = e as MouseEvent;
-				const rect = (card as HTMLElement).getBoundingClientRect();
-				const rippleContainer = card.querySelector(".touch-ripple-container");
-				if (!rippleContainer) return;
-
-				const clickX = mouseEvent.clientX - rect.left;
-				const clickY = mouseEvent.clientY - rect.top;
-
-				// Create ripple element
-				const ripple = document.createElement("div");
-				ripple.className = "absolute rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 bg-radial from-amber-200/60 via-amber-400/30 to-transparent border border-amber-300/80 shadow-[0_0_20px_rgba(251,191,36,0.8)]";
-				ripple.style.left = `${clickX}px`;
-				ripple.style.top = `${clickY}px`;
-				ripple.style.width = "20px";
-				ripple.style.height = "20px";
-				rippleContainer.appendChild(ripple);
-
-				// Animate "Touch" wave spreading out
-				animate(ripple, {
-					scale: [1, 15],
-					opacity: [0.9, 0]
-				}, {
-					duration: 0.75,
-					easing: "ease-out"
-				}).then(() => {
-					ripple.remove();
-				});
-
-				// Card haptic elastic compression
-				animate(card, {
-					scale: [1.04, 0.97, 1.05, 1.04]
-				}, {
-					duration: 0.45,
-					easing: spring({ stiffness: 500, damping: 15 })
-				});
-			});
-		});
-
-		// Interactive CTA button motion gesture
-		const button = document.querySelector(".hero-button");
-		if (button) {
-			hover(button, () => {
-				animate(button, { scale: 1.05 }, { duration: 0.2, easing: spring({ stiffness: 400, damping: 20 }) });
-				return () => {
-					animate(button, { scale: 1 }, { duration: 0.2 });
-				};
-			});
-		}
-	}
-
-	// Run animation
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initHeroAnimations);
-	} else {
-		initHeroAnimations();
-	}
-	document.addEventListener("astro:page-load", initHeroAnimations);
-</script>
