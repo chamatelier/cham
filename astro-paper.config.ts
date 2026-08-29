@@ -2,16 +2,16 @@ import { defineAstroPaperConfig } from './src/types/config';
 
 export default defineAstroPaperConfig({
 	site: {
-		url: "https://chamatelier.vn/",
-		title: "Chạm | A Touch to Remember",
+		url: 'https://chamatelier.com/',
+		title: 'Chạm | A Touch to Remember',
 		description:
-			"Chạm Atelier - Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.",
-		author: "Chạm Atelier",
-		profile: "https://chamatelier.vn",
-		ogImage: "logo.png",
-		lang: "vi",
-		timezone: "Asia/Ho_Chi_Minh",
-		dir: "ltr",
+			'Chạm Atelier - Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
+		author: 'Chạm Atelier',
+		profile: 'https://chamatelier.com',
+		ogImage: 'logo.png',
+		lang: 'vi',
+		timezone: 'Asia/Ho_Chi_Minh',
+		dir: 'ltr',
 	},
 	posts: {
 		perPage: 6,
