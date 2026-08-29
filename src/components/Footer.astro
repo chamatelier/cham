@@ -95,8 +95,13 @@ const locale = Astro.currentLocale ?? 'vi';
 
 			<div class="flex items-center gap-5 text-stone-400 text-xs sm:text-sm">
 				<a
+					href={getRelativeLocaleUrl(locale, "policy")}
+					class="transition-colors hover:text-white">Chính sách đổi trả</a
+				>
+				<span>•</span>
+				<a
 					href={getRelativeLocaleUrl(locale, "about")}
-					class="transition-colors hover:text-white">Chính sách bảo mật</a
+					class="transition-colors hover:text-white">Câu chuyện di sản</a
 				>
 				<span>•</span>
 				<a

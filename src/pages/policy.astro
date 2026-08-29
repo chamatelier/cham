@@ -1,0 +1,173 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+---
+
+<Layout
+	title="Chính sách Đổi trả & Hoàn tiền | Chạm Atelier"
+	description="Chính sách đổi trả, bảo hành và hoàn tiền sản phẩm thủ công, quà tặng văn hóa tại Chạm Atelier. Cam kết bảo đảm quyền lợi tối đa cho khách hàng."
+>
+	<Header />
+
+	<main id="main-content" class="w-full py-12 sm:py-16 bg-[#fdfbf7]">
+		<div class="app-layout max-w-4xl mx-auto space-y-12">
+			<!-- Breadcrumb -->
+			<nav
+				class="text-muted-foreground flex gap-2 text-sm sm:text-base font-serif"
+				aria-label="Breadcrumb"
+			>
+				<a
+					href={getRelativeLocaleUrl(locale, "")}
+					class="hover:text-[#b45309] transition-colors"
+					>Trang chủ</a
+				>
+				<span>/</span>
+				<span class="text-stone-900 font-medium">Chính sách đổi trả</span>
+			</nav>
+
+			<!-- Header -->
+			<div class="space-y-4 border-b border-stone-200/80 pb-8">
+				<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+					DỊCH VỤ & HẬU MÃI
+				</span>
+				<h1
+					class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
+					style="font-family: var(--font-serif-heading), Georgia, serif;"
+				>
+					Chính sách Đổi trả & Bảo hành Sản phẩm
+				</h1>
+				<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+					Tại <strong>Chạm Atelier</strong>, mỗi sản phẩm thủ công truyền thống đều là một tác phẩm mang trọn tâm huyết của nghệ nhân. Chúng tôi cam kết mang lại trải nghiệm an tâm nhất với chính sách đổi trả minh bạch và chu đáo.
+				</p>
+			</div>
+
+			<!-- Policy Content -->
+			<div class="space-y-10 text-stone-700 leading-relaxed font-sans text-base sm:text-lg">
+				<!-- Section 1: Quy định chung -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">01</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Thời gian áp dụng đổi trả
+						</h2>
+					</div>
+					<div class="space-y-3 text-stone-600 pl-2 sm:pl-11">
+						<p>
+							Quý khách có thể yêu cầu đổi hoặc trả sản phẩm trong vòng <strong>07 ngày</strong> kể từ ngày nhận hàng thành công theo biên bản giao nhận từ đơn vị vận chuyển.
+						</p>
+						<p>
+							Đối với các đơn hàng quà tặng doanh nghiệp may đo theo yêu cầu (Bespoke), Chạm Atelier hỗ trợ kiểm tra và nghiệm thu sản phẩm ngay tại thời điểm bàn giao theo hợp đồng ký kết.
+						</p>
+					</div>
+				</section>
+
+				<!-- Section 2: Điều kiện đổi trả -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">02</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Điều kiện chấp nhận đổi trả
+						</h2>
+					</div>
+					<div class="space-y-4 text-stone-600 pl-2 sm:pl-11">
+						<p>Sản phẩm được chấp nhận đổi trả khi đáp ứng một trong các điều kiện sau:</p>
+						<ul class="space-y-2 list-disc list-inside text-stone-700">
+							<li>Sản phẩm bị nứt, vỡ, móp méo, trầy xước bề mặt sơn mài/gốm/gỗ do quá trình vận chuyển.</li>
+							<li>Giao sai mã sản phẩm, sai màu sắc, sai chủng loại hoặc không đúng với đơn đặt hàng đã xác nhận.</li>
+							<li>Lỗi kỹ thuật xuất phát từ khâu chế tác của làng nghề (bong tróc sơn mài, nứt cốt gốm, lỏng mộng gỗ không do va đập ngoại lực).</li>
+							<li>Sản phẩm đổi trả phải còn nguyên tem/mác thương hiệu Chạm Atelier, phụ kiện kèm theo, bao bì hộp quà cao cấp và hóa đơn (nếu có).</li>
+						</ul>
+					</div>
+				</section>
+
+				<!-- Section 3: Trường hợp không áp dụng -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">03</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Các trường hợp không áp dụng đổi trả
+						</h2>
+					</div>
+					<div class="space-y-3 text-stone-600 pl-2 sm:pl-11">
+						<ul class="space-y-2 list-disc list-inside text-stone-700">
+							<li>Quá thời hạn 07 ngày kể từ khi nhận hàng.</li>
+							<li>Sản phẩm bị hư hại, biến dạng do quá trình sử dụng không đúng hướng dẫn (ngâm nước đối với sản phẩm sơn mài, rơi vỡ, tiếp xúc nhiệt độ quá cao).</li>
+							<li>Các vết xước, đốm men tự nhiên mang tính chất đặc trưng của đồ thủ công chế tác hoàn toàn bằng tay đã được mô tả trước.</li>
+							<li>Sản phẩm quà tặng bespoke đã khắc tên riêng, in logo thương hiệu của đối tác (trừ trường hợp lỗi từ khâu sản xuất của Chạm).</li>
+						</ul>
+					</div>
+				</section>
+
+				<!-- Section 4: Quy trình đổi trả & hoàn tiền -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">04</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Quy trình 3 bước xử lý đổi trả
+						</h2>
+					</div>
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 pl-2 sm:pl-11">
+						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
+							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">Bước 1: Liên hệ</div>
+							<p class="text-xs text-stone-600">Gửi ảnh/video hiện trạng sản phẩm qua Hotline/Zalo <strong>0838.340.904</strong> hoặc email <strong>chamatelierforwork@gmail.com</strong>.</p>
+						</div>
+						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
+							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">Bước 2: Xác nhận</div>
+							<p class="text-xs text-stone-600">Đội ngũ Chạm Atelier tiếp nhận và phản hồi xác nhận phương án đổi mới hoặc gửi bù sản phẩm trong vòng <strong>24h</strong>.</p>
+						</div>
+						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
+							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">Bước 3: Đổi trả / Hoàn tiền</div>
+							<p class="text-xs text-stone-600">Shipper lấy hàng tận nơi miễn phí, gửi sản phẩm mới thay thế hoặc hoàn tiền vào tài khoản ngân hàng trong <strong>2 - 3 ngày</strong> làm việc.</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- Section 5: Chi phí vận chuyển đổi trả -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">05</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Chi phí vận chuyển
+						</h2>
+					</div>
+					<div class="space-y-3 text-stone-600 pl-2 sm:pl-11">
+						<p>
+							Đối với các lỗi do sản xuất hoặc vận chuyển hư hại: <strong>Chạm Atelier chịu 100% chi phí vận chuyển 2 chiều</strong> khi thực hiện đổi hàng.
+						</p>
+						<p>
+							Trường hợp khách hàng muốn đổi sang mẫu mã khác theo nhu cầu sở thích cá nhân: khách hàng vui lòng hỗ trợ chi phí vận chuyển phát sinh.
+						</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- Contact Help Box -->
+			<div class="bg-[#5c3e21] text-white p-8 rounded-3xl space-y-4 text-center">
+				<h3 class="text-2xl font-serif font-bold">Cần hỗ trợ trực tiếp về đơn hàng của bạn?</h3>
+				<p class="text-amber-100/90 text-sm sm:text-base max-w-xl mx-auto">
+					Đội ngũ tư vấn viên của Chạm Atelier luôn sẵn sàng hỗ trợ kiểm tra và xử lý mọi yêu cầu của bạn 24/7.
+				</p>
+				<div class="flex flex-wrap justify-center gap-4 pt-2">
+					<a
+						href="tel:+84838340904"
+						class="px-6 py-2.5 rounded-full bg-white text-stone-900 font-bold hover:bg-amber-100 transition-colors text-sm shadow-md"
+					>
+						Hotline: (+84) 838.340.904
+					</a>
+					<a
+						href="mailto:chamatelierforwork@gmail.com"
+						class="px-6 py-2.5 rounded-full border border-white/40 text-white font-medium hover:bg-white/10 transition-colors text-sm"
+					>
+						Gửi email hỗ trợ
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
