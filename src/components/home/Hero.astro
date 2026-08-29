@@ -1,75 +1,65 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-const locale = Astro.currentLocale ?? 'vi';
+const locale = Astro.currentLocale ?? "vi";
 ---
 
-<section
-	class="relative w-full bg-[#6d4c2b] text-white overflow-hidden py-16 sm:py-20 lg:py-24"
->
-	<!-- Background subtle craft texture watermark -->
-	<div
-		class="absolute inset-0 opacity-10 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"
-	></div>
+<section class="relative w-full bg-[#5c3e21] text-white overflow-hidden py-16 sm:py-20 lg:py-24">
+	<!-- Subtle background pattern overlay -->
+	<div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-			<!-- Left Column: Gallery Cards Layout -->
-			<div
-				class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4"
-			>
-				<!-- Main Top Card -->
-				<div
-					class="w-60 sm:w-72 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform -rotate-1 hover:rotate-0 transition-transform duration-300"
-				>
+			
+			<!-- Left Column: Handcrafted Art Gallery Cards Layout -->
+			<div class="lg:col-span-4 relative flex flex-col items-center lg:items-start gap-4">
+				<!-- Main Top Card (Chạm Lacquer Box / Craft) -->
+				<div class="w-60 sm:w-72 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform -rotate-1 hover:rotate-0 transition-transform duration-300">
 					<img
-						src="/images/cham/basket_hero_card1.jpg"
-						alt="Giỏ tre thủ công cao cấp"
+						src="/images/cham/cham_lacquer_box.jpg"
+						alt="Hộp sơn mài thủ công cao cấp Chạm Atelier"
 						class="w-full h-full object-cover"
 						loading="eager"
-					>
+					/>
 				</div>
 
 				<!-- Floating Bottom Cards -->
 				<div class="flex gap-3 sm:gap-4 -mt-4 lg:-mt-6 ml-4 sm:ml-8">
-					<div
-						class="w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 hover:rotate-0 transition-transform duration-300"
-					>
+					<div class="w-28 sm:w-36 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-2 hover:rotate-0 transition-transform duration-300">
 						<img
-							src="/images/cham/basket_hero_card2.jpg"
-							alt="Giỏ đan tre mộc mạc"
+							src="/images/cham/cham_bat_trang_ceramic.jpg"
+							alt="Gốm sứ Bát Tràng tinh hoa"
 							class="w-full h-full object-cover"
 							loading="eager"
-						>
+						/>
 					</div>
-					<div
-						class="w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 hover:rotate-0 transition-transform duration-300"
-					>
+					<div class="w-28 sm:w-32 aspect-square rounded-xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-2 hover:rotate-0 transition-transform duration-300">
 						<img
-							src="/images/cham/basket_hero_card3.jpg"
-							alt="Giỏ cói trang trí"
+							src="/images/cham/basket_hero_card1.jpg"
+							alt="Mây tre đan Phú Vinh thủ công"
 							class="w-full h-full object-cover"
 							loading="eager"
-						>
+						/>
 					</div>
 				</div>
 			</div>
 
-			<!-- Center Column: Headline & Call To Action -->
-			<div
-				class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0"
-			>
+			<!-- Center Column: Main Headline & Call To Action -->
+			<div class="lg:col-span-5 text-center space-y-6 px-2 sm:px-4 my-6 lg:my-0">
+				<!-- Brand Tagline Badge -->
+				<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/30 bg-white/10 text-xs sm:text-sm font-serif italic text-amber-200 tracking-wider">
+					✦ A Touch to Remember ✦
+				</div>
+
 				<h1
 					class="text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-white tracking-tight leading-[1.15]"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					Giỏ tre thủ<br>công cao cấp
+					Nghệ thuật<br />thủ công tinh hoa
 				</h1>
 
-				<p
-					class="text-white/90 text-base sm:text-lg font-light tracking-wide max-w-md mx-auto"
-				>
-					Thân thiện môi trường – Tinh tế & bền đẹp
+				<p class="text-white/90 text-sm sm:text-base font-light tracking-wide max-w-md mx-auto leading-relaxed">
+					Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.
 				</p>
 
 				<div class="pt-2">
@@ -77,39 +67,26 @@ const locale = Astro.currentLocale ?? 'vi';
 						href={getRelativeLocaleUrl(locale, "products")}
 						class="inline-flex items-center gap-2 px-8 py-2.5 rounded-full border border-white/80 text-white font-medium text-sm sm:text-base hover:bg-white hover:text-stone-900 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg group cursor-pointer"
 					>
-						<span>Xem thêm</span>
-						<svg
-							class="size-4 transition-transform group-hover:translate-x-1"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="2"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-							/>
+						<span>Khám phá bộ sưu tập</span>
+						<svg class="size-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
 						</svg>
 					</a>
 				</div>
 			</div>
 
 			<!-- Right Column: Accent Lifestyle Card -->
-			<div
-				class="lg:col-span-3 relative flex flex-col items-center lg:items-end"
-			>
-				<div
-					class="w-56 sm:w-68 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-1 hover:rotate-0 transition-transform duration-300"
-				>
+			<div class="lg:col-span-3 relative flex flex-col items-center lg:items-end">
+				<div class="w-56 sm:w-68 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-1 hover:rotate-0 transition-transform duration-300">
 					<img
 						src="/images/cham/side_lifestyle_basket.jpg"
-						alt="Giỏ đựng đồ phong cách wabi-sabi"
+						alt="Không gian sống đậm chất thủ công đương đại Chạm"
 						class="w-full h-full object-cover"
 						loading="eager"
-					>
+					/>
 				</div>
 			</div>
+
 		</div>
 	</div>
 </section>

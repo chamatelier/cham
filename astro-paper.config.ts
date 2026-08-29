@@ -2,16 +2,16 @@ import { defineAstroPaperConfig } from './src/types/config';
 
 export default defineAstroPaperConfig({
 	site: {
-		url: 'https://bamboocraft.vn/',
-		title: 'BAMBOO CRAFT',
+		url: "https://chamatelier.vn/",
+		title: "Chạm | A Touch to Remember",
 		description:
-			'Giỏ tre thủ công cao cấp. Thân thiện môi trường – Tinh tế & bền đẹp.',
-		author: 'BAMBOO CRAFT',
-		profile: 'https://bamboocraft.vn',
-		ogImage: 'logo.png',
-		lang: 'vi',
-		timezone: 'Asia/Ho_Chi_Minh',
-		dir: 'ltr',
+			"Chạm Atelier - Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.",
+		author: "Chạm Atelier",
+		profile: "https://chamatelier.vn",
+		ogImage: "logo.png",
+		lang: "vi",
+		timezone: "Asia/Ho_Chi_Minh",
+		dir: "ltr",
 	},
 	posts: {
 		perPage: 6,
@@ -29,7 +29,7 @@ export default defineAstroPaperConfig({
 		},
 		search: false,
 	},
-	socials: [{ name: 'mail', url: 'mailto:isd.vn.ltd@gmail.com' }],
+	socials: [{ name: "mail", url: "mailto:chamatelierforwork@gmail.com" }],
 	shareLinks: [
 		{ name: 'facebook', url: 'https://www.facebook.com/sharer.php?u=' },
 		{ name: 'mail', url: 'mailto:?subject=Xem%20trang%20nay&body=' },

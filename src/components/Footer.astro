@@ -28,87 +28,50 @@ const locale = Astro.currentLocale ?? 'vi';
 		<div class="grid grid-cols-1 gap-10 pb-12 lg:grid-cols-12">
 			<!-- Col 1: About the Brand -->
 			<div class="space-y-4 lg:col-span-6">
-				<h3
-					class="text-2xl sm:text-3xl font-serif font-black tracking-wider text-white uppercase"
-					style="font-family: var(--font-serif-heading), Georgia, serif;"
-				>
-					BAMBOO CRAFT
-				</h3>
-				<p class="text-stone-300 max-w-md leading-relaxed">
-					Thương hiệu sản phẩm mây tre thủ công cao cấp. Tôn vinh nét đẹp làng
-					nghề truyền thống Việt Nam với phong cách sống tinh tế và bền vững.
+				<div class="flex items-baseline gap-2">
+					<h3
+						class="text-2xl sm:text-3xl font-serif font-black tracking-wide text-white"
+						style="font-family: var(--font-serif-heading), Georgia, serif;"
+					>
+						Chạm
+					</h3>
+					<span class="text-sm font-serif italic text-stone-400">Atelier</span>
+				</div>
+				<p class="text-stone-300 max-w-md leading-relaxed text-sm sm:text-base">
+					Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.
 				</p>
-				<p class="text-stone-400 italic font-serif">
-					"Được làm thủ công với sự kiên nhẫn và tình yêu dành cho nghề thủ công
-					truyền thống."
+				<p class="text-amber-200/80 italic font-serif text-sm">
+					"A Touch to Remember — Nơi mỗi cái Chạm là một dấu Ấn."
 				</p>
 			</div>
 
-			<!-- Col 2: Quick Links & Contact -->
+			<!-- Col 2: Quick Links -->
 			<div class="space-y-4 lg:col-span-3">
-				<h4 class="text-lg font-bold text-white tracking-wider uppercase">
-					Liên kết nhanh
+				<h4 class="text-sm font-bold text-white tracking-wider uppercase">
+					Hệ sinh thái dịch vụ
 				</h4>
-				<ul class="space-y-2 text-stone-400">
-					<li>
-						<a
-							href={getRelativeLocaleUrl(locale, "")}
-							class="hover:text-white transition-colors"
-							>Trang chủ</a
-						>
-					</li>
-					<li>
-						<a
-							href={getRelativeLocaleUrl(locale, "about")}
-							class="hover:text-white transition-colors"
-							>Giới thiệu</a
-						>
-					</li>
-					<li>
-						<a
-							href={getRelativeLocaleUrl(locale, "products")}
-							class="hover:text-white transition-colors"
-							>Sản phẩm thủ công</a
-						>
-					</li>
-					<li>
-						<a
-							href={getRelativeLocaleUrl(locale, "news")}
-							class="hover:text-white transition-colors"
-							>Bài viết & Câu chuyện</a
-						>
-					</li>
-					<li>
-						<a
-							href={getRelativeLocaleUrl(locale, "contact")}
-							class="hover:text-white transition-colors"
-							>Liên hệ</a
-						>
-					</li>
+				<ul class="space-y-2 text-stone-400 text-sm">
+					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">VIP Cultural Gifts</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">Architectural Deco</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">Tourism & Commercial Gifts</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">Charm - Lacquer</a></li>
+					<li><a href={getRelativeLocaleUrl(locale, "")} class="hover:text-white transition-colors">Wooden Decor</a></li>
 				</ul>
 			</div>
 
 			<!-- Col 3: Contact Info -->
 			<div class="space-y-4 lg:col-span-3">
-				<h4 class="text-lg font-bold text-white tracking-wider uppercase">
+				<h4 class="text-sm font-bold text-white tracking-wider uppercase">
 					Thông tin liên hệ
 				</h4>
-				<p class="text-stone-400">
-					Hotline:
-					<a href="tel:0948951333" class="text-white hover:underline"
-						>0948.951.333</a
-					>
+				<p class="text-stone-400 text-sm">
+					Hotline: <a href="tel:+84838340904" class="text-white hover:underline">(+84) 838.340.904</a>
 				</p>
-				<p class="text-stone-400">
-					Email:
-					<a
-						href="mailto:contact@bamboocraft.vn"
-						class="text-white hover:underline"
-						>contact@bamboocraft.vn</a
-					>
+				<p class="text-stone-400 text-sm">
+					Email: <a href="mailto:chamatelierforwork@gmail.com" class="text-white hover:underline">chamatelierforwork@gmail.com</a>
 				</p>
-				<p class="text-stone-400 leading-relaxed">
-					Làng nghề mây tre đan thủ công truyền thống, Việt Nam.
+				<p class="text-stone-400 text-sm leading-relaxed">
+					Địa chỉ: Số 186 Phố Kim Ngưu, Phường Bạch Mai, TP. Hà Nội, Việt Nam.
 				</p>
 			</div>
 		</div>
@@ -117,19 +80,19 @@ const locale = Astro.currentLocale ?? 'vi';
 		<div
 			class="flex flex-col items-center justify-between gap-4 border-t border-stone-800 pt-8 text-sm text-stone-500 sm:flex-row"
 		>
-			<p>© {currentYear} BAMBOO CRAFT. Bảo lưu mọi quyền.</p>
+			<p>
+				© {currentYear} CHẠM ATELIER. All rights reserved.
+			</p>
 
-			<div class="flex items-center gap-5 text-stone-400">
+			<div class="flex items-center gap-5 text-stone-400 text-xs sm:text-sm">
 				<a
 					href={getRelativeLocaleUrl(locale, "about")}
-					class="transition-colors hover:text-white"
-					>Chính sách bảo mật</a
+					class="transition-colors hover:text-white">Chính sách bảo mật</a
 				>
 				<span>•</span>
 				<a
 					href={getRelativeLocaleUrl(locale, "contact")}
-					class="transition-colors hover:text-white"
-					>Điều khoản sử dụng</a
+					class="transition-colors hover:text-white">Điều khoản hợp tác</a
 				>
 			</div>
 		</div>

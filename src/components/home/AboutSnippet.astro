@@ -1,58 +1,54 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-const locale = Astro.currentLocale ?? 'vi';
+const locale = Astro.currentLocale ?? "vi";
 ---
 
-<!-- Story & Stats Section -->
-<section class="bg-white py-16 sm:py-20 lg:py-24">
+<!-- Story & Craft Village Capacity Section -->
+<section class="bg-[#fdfbf7] py-16 sm:py-20 lg:py-24 border-b border-stone-200/70">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+			
 			<!-- Left Column: Story Photo -->
 			<div class="lg:col-span-6 relative">
-				<div class="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
+				<div class="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-stone-200/80">
 					<img
 						src="/images/cham/story_bathroom_basket.jpg"
-						alt="Không gian sống mộc mạc với sản phẩm thủ công"
+						alt="Không gian sống giao thoa di sản dân tộc và thiết kế đương đại"
 						class="w-full h-full object-cover"
 						loading="lazy"
-					>
+					/>
 				</div>
 			</div>
 
-			<!-- Right Column: Story Text & Experience Stats -->
+			<!-- Right Column: Story Text & Stats -->
 			<div class="lg:col-span-6 space-y-8">
 				<div class="space-y-4">
-					<span
-						class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
-					>
+					<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
 						CÂU CHUYỆN CỦA CHÚNG TÔI
 					</span>
 					<h2
 						class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
 						style="font-family: var(--font-serif-heading), Georgia, serif;"
 					>
-						Tinh chọn những giá trị bền vững cho cuộc sống
+						Gìn giữ hồn cốt di sản trong nhịp sống đương đại
 					</h2>
 					<p class="text-stone-600 text-base sm:text-lg leading-relaxed pt-2">
-						Chúng tôi mang đến những sản phẩm thủ công được làm từ chất liệu tự
-						nhiên, kết hợp giữa truyền thống và thiết kế hiện đại. Mỗi chi tiết
-						đều được chăm chút tỉ mỉ nhằm tạo nên sự tinh tế, bền vững và gần
-						gũi với thiên nhiên.
+						Xuất phát từ tình yêu nồng nàn với di sản văn hóa dân tộc và tư duy thiết kế hiện đại, <strong>Chạm Atelier</strong> là đơn vị tiên phong kiến tạo giải pháp toàn diện: thiết kế sáng tạo, in ấn cao cấp, quà tặng văn hóa và sản phẩm thủ công decor nghệ thuật.
 					</p>
 				</div>
 
-				<!-- Stats (40 Năm kinh nghiệm & 100% Sản phẩm thủ công) -->
+				<!-- Stats (1000+ Khách hàng & 10+ Đối tác chiến lược) -->
 				<div class="grid grid-cols-2 gap-8 border-t border-stone-200/80 pt-8">
 					<div class="space-y-1">
 						<div
 							class="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-950 font-serif"
 							style="font-family: var(--font-serif-heading), Georgia, serif;"
 						>
-							40
+							1,000+
 						</div>
 						<div class="text-sm sm:text-base font-medium text-stone-600">
-							Năm kinh nghiệm
+							Khách hàng tin chọn
 						</div>
 					</div>
 
@@ -64,7 +60,7 @@ const locale = Astro.currentLocale ?? 'vi';
 							100 %
 						</div>
 						<div class="text-sm sm:text-base font-medium text-stone-600">
-							Sản phẩm thủ công
+							Thủ công tinh hoa Việt
 						</div>
 					</div>
 				</div>
@@ -75,48 +71,78 @@ const locale = Astro.currentLocale ?? 'vi';
 						href={getRelativeLocaleUrl(locale, "about")}
 						class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full border border-stone-800 text-stone-900 font-medium text-sm hover:bg-stone-900 hover:text-white transition-all duration-300 group cursor-pointer shadow-xs"
 					>
-						<span>Xem thêm</span>
-						<svg
-							class="size-4 transition-transform group-hover:translate-x-1"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="2"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-							/>
+						<span>Về Chạm Atelier</span>
+						<svg class="size-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
 						</svg>
 					</a>
+				</div>
+
+			</div>
+		</div>
+
+		<!-- Production Capacity: Network of Craft Villages -->
+		<div class="mt-20 pt-12 border-t border-stone-200/80 space-y-8">
+			<div class="max-w-3xl space-y-3">
+				<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+					NĂNG LỰC SẢN XUẤT & NGHỆ NHÂN
+				</span>
+				<h3
+					class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900"
+					style="font-family: var(--font-serif-heading), Georgia, serif;"
+				>
+					Mạng lưới các làng nghề thủ công truyền thống trứ danh
+				</h3>
+				<p class="text-stone-600 text-base leading-relaxed">
+					Nơi hội tụ tinh hoa bàn tay vàng của các nghệ nhân: từ chiều sâu sắc thái của <em>sơn mài Hạ Thái</em>, nét mộc mạc thanh thoát của <em>gỗ Duyên Thái</em>, ánh xà cừ óng ánh từ <em>khảm trai Chuôn Ngọ</em>, đến hồn đất nung lửa từ <em>gốm Bát Tràng</em>, dải <em>lụa Vạn Phúc</em>, <em>mây tre đan Phú Vinh</em> và nét duyên <em>nón lá làng Chuông</em>.
+				</p>
+			</div>
+
+			<!-- Craft Village Pills Grid -->
+			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+				<div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors">
+					<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">Sơn Mài</div>
+					<div class="text-xs text-stone-500 mt-0.5">Hạ Thái</div>
+				</div>
+				<div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors">
+					<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">Khảm Trai</div>
+					<div class="text-xs text-stone-500 mt-0.5">Chuôn Ngọ</div>
+				</div>
+				<div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors">
+					<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">Gốm Sứ</div>
+					<div class="text-xs text-stone-500 mt-0.5">Bát Tràng</div>
+				</div>
+				<div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors">
+					<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">Mây Tre Đan</div>
+					<div class="text-xs text-stone-500 mt-0.5">Phú Vinh</div>
+				</div>
+				<div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors">
+					<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">Lụa Tơ Tằm</div>
+					<div class="text-xs text-stone-500 mt-0.5">Vạn Phúc</div>
+				</div>
+				<div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors">
+					<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">Gỗ Thủ Công</div>
+					<div class="text-xs text-stone-500 mt-0.5">Duyên Thái</div>
 				</div>
 			</div>
 		</div>
 
-		<!-- Founder Quote Section -->
-		<div
-			class="mt-24 pt-12 border-t border-stone-200/60 max-w-4xl mx-auto text-center space-y-6"
-		>
+		<!-- Brand Philosophy & Mission Quote Section -->
+		<div class="mt-20 pt-12 border-t border-stone-200/80 max-w-4xl mx-auto text-center space-y-6">
 			<blockquote
 				class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-snug px-4"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				"Được làm thủ công với sự kiên nhẫn và tình yêu dành cho nghề thủ công
-				truyền thống."
+				"Nơi mỗi cái 'Chạm' là một dấu 'Ấn', và mỗi món quà trở thành câu chuyện tự hào về nguồn cội."
 			</blockquote>
 
-			<!-- Signature & Founder Title -->
+			<!-- Signature & Title -->
 			<div class="space-y-1 pt-2">
-				<div
-					class="text-2xl sm:text-3xl font-serif italic text-stone-800 tracking-wide font-medium"
-				>
-					Leslie Alexander
+				<div class="text-2xl sm:text-3xl font-serif italic text-stone-800 tracking-wide font-medium">
+					Chạm Atelier
 				</div>
-				<div
-					class="text-[11px] font-bold tracking-widest text-stone-400 uppercase"
-				>
-					FOUNDER OF CRAFTY
+				<div class="text-[11px] font-bold tracking-widest text-[#b45309] uppercase">
+					A TOUCH TO REMEMBER
 				</div>
 			</div>
 		</div>
