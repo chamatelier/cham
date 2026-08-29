@@ -40,29 +40,64 @@ const isActive = (path: string) => {
 	class="bg-white/95 sticky top-0 z-50 w-full border-b border-stone-200/80 backdrop-blur-md transition-all duration-300"
 >
 	<div class="app-layout flex items-center justify-between py-4">
-		<!-- Left: Hamburger Menu Icon & Brand Logo -->
+		<!-- Left: Animated Brand Logo with Motion JS tactile interactions -->
 		<div class="flex items-center gap-4">
 			<a
 				href={getRelativeLocaleUrl(locale, "")}
-				class="flex items-center gap-2.5 group"
+				class="brand-logo-container flex items-center gap-3 group relative select-none py-1 px-1.5 -ml-1.5 rounded-xl hover:bg-stone-100/70 transition-colors"
 				aria-label="Chạm Atelier - Trang chủ"
+				id="header-brand-logo"
 			>
-				<img
-					src="/logo/SVG/6.svg"
-					alt="Logo Chạm Atelier"
-					class="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
-					width="36"
-					height="36"
-				>
+				<!-- Subtle Ambient Glow on Hover -->
+				<div class="logo-ambient-glow absolute inset-0 rounded-xl bg-gradient-to-r from-amber-500/0 via-amber-500/10 to-amber-500/0 opacity-0 group-hover:opacity-100 transition-opacity blur-sm pointer-events-none"></div>
+
+				<!-- Logo Mark SVG Box with Dynamic Seal Shapes -->
+				<div class="relative w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 flex items-center justify-center p-0.5 rounded-lg bg-stone-50 border border-stone-200/80 shadow-xs group-hover:border-amber-400/60 transition-colors">
+					<!-- Interactive Ripple Canvas -->
+					<div class="logo-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-lg"></div>
+
+					<svg
+						id="header-seal-svg"
+						class="w-full h-full text-[#203555] group-hover:text-amber-800 transition-colors"
+						viewBox="0 0 381.01 381.01"
+						fill="currentColor"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<!-- Seal Quad Quadrants with individual animation handles -->
+						<!-- Top Left Quarter -->
+						<path
+							class="seal-part seal-part-tl transition-transform duration-300 origin-center"
+							d="M39.53,180.44h140.92V99.93h-20.13v40.12c0,11.18-9.06,20.26-20.26,20.26H79.94 c-11.2,0-20.26-9.09-20.26-20.26V79.94c0-11.2,9.06-20.29,20.26-20.29h60.11c11.15,0,20.17,9,20.26,20.13h20.13V39.53H39.53V180.44 z"
+						/>
+						<!-- Top Right Quarter -->
+						<path
+							class="seal-part seal-part-tr transition-transform duration-300 origin-center"
+							d="M240.87,59.65h60.34c11.11,0,20.13,9.02,20.15,20.13h20.13V39.53H200.57v140.92h20.13v-40.28 c0-11.11,9.02-20.11,20.11-20.11h60.45c11.11,0,20.11,9,20.11,20.11v40.28h20.13V99.93H220.7V79.83 C220.7,68.69,229.74,59.65,240.87,59.65z"
+						/>
+						<!-- Bottom Left Quarter -->
+						<path
+							class="seal-part seal-part-bl transition-transform duration-300 origin-center"
+							d="M39.53,240.82h20.13c0.02-11.11,9.04-20.13,20.15-20.13h60.34c11.13,0,20.17,9.04,20.17,20.17v20.11H39.53 v80.51h140.92V200.57H39.53V240.82z M160.31,321.36H59.65v-20.15c0-11.11,9-20.11,20.11-20.11h60.45c11.09,0,20.11,9,20.11,20.11 V321.36z"
+						/>
+						<!-- Bottom Right Quarter -->
+						<path
+							class="seal-part seal-part-br transition-transform duration-300 origin-center"
+							d="M291.85,220.7l-6.5,6.5c-7.92,7.92-20.76,7.94-28.67,0.02l-6.52-6.52l-20.13-20.13h-29.46v140.92h20.13v-0.01 h100.66v0.01h20.13V200.57h-29.51L291.85,220.7z M321.36,220.7v100.65H220.7V220.7h1.01l49.32,49.32l49.32-49.32H321.36z"
+						/>
+					</svg>
+				</div>
+
 				<div class="flex items-baseline gap-1.5">
 					<span
-						class="text-2xl sm:text-3xl font-serif font-black tracking-wide text-stone-900 group-hover:text-amber-900 transition-colors"
+						id="brand-name-text"
+						class="text-2xl sm:text-3xl font-serif font-black tracking-wide text-stone-900 group-hover:text-amber-900 transition-colors inline-block"
 						style="font-family: var(--font-serif-heading), Georgia, serif;"
 					>
 						Chạm
 					</span>
 					<span
-						class="hidden sm:inline text-xs font-serif italic text-stone-500 tracking-wider"
+						id="brand-subtext"
+						class="hidden sm:inline text-xs font-serif italic text-stone-500 group-hover:text-amber-700/80 transition-colors tracking-wider inline-block"
 					>
 						Atelier
 					</span>
@@ -183,6 +218,97 @@ const isActive = (path: string) => {
 </header>
 
 <script>
+import { animate, spring } from 'motion';
+
+function setupHeaderAnimations() {
+	const brandLogo = document.querySelector('#header-brand-logo');
+	if (!brandLogo) return;
+
+	const sealParts = brandLogo.querySelectorAll('.seal-part');
+	const brandName = brandLogo.querySelector('#brand-name-text');
+	const brandSubtext = brandLogo.querySelector('#brand-subtext');
+	const rippleContainer = brandLogo.querySelector('.logo-ripple-container');
+
+	// Initial subtle seal entrance animation
+	if (sealParts.length === 4) {
+		animate(
+			sealParts[0],
+			{ transform: ['translate(-4px, -4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
+			{ duration: 0.6, easing: spring({ stiffness: 300, damping: 20 }) }
+		);
+		animate(
+			sealParts[1],
+			{ transform: ['translate(4px, -4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
+			{ duration: 0.6, delay: 0.05, easing: spring({ stiffness: 300, damping: 20 }) }
+		);
+		animate(
+			sealParts[2],
+			{ transform: ['translate(-4px, 4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
+			{ duration: 0.6, delay: 0.1, easing: spring({ stiffness: 300, damping: 20 }) }
+		);
+		animate(
+			sealParts[3],
+			{ transform: ['translate(4px, 4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
+			{ duration: 0.6, delay: 0.15, easing: spring({ stiffness: 300, damping: 20 }) }
+		);
+	}
+
+	// Dynamic interactive hover: The 4 seal quadrants spring outward playfully then lock back together
+	brandLogo.addEventListener('mouseenter', () => {
+		if (sealParts.length === 4) {
+			animate(sealParts[0], { transform: 'translate(-3px, -3px) rotate(-4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
+			animate(sealParts[1], { transform: 'translate(3px, -3px) rotate(4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
+			animate(sealParts[2], { transform: 'translate(-3px, 3px) rotate(4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
+			animate(sealParts[3], { transform: 'translate(3px, 3px) rotate(-4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
+		}
+		if (brandName) {
+			animate(brandName, { transform: ['scale(1)', 'scale(1.06)', 'scale(1.03)'], color: '#78350f' }, { duration: 0.35, easing: spring({ stiffness: 400, damping: 15 }) });
+		}
+		if (brandSubtext) {
+			animate(brandSubtext, { transform: 'translateX(2px)', opacity: [0.7, 1] }, { duration: 0.3 });
+		}
+	});
+
+	brandLogo.addEventListener('mouseleave', () => {
+		if (sealParts.length === 4) {
+			sealParts.forEach((part) => {
+				animate(part, { transform: 'translate(0px, 0px) rotate(0deg)' }, { duration: 0.35, easing: spring({ stiffness: 350, damping: 22 }) });
+			});
+		}
+		if (brandName) {
+			animate(brandName, { transform: 'scale(1)', color: '#1c1917' }, { duration: 0.3 });
+		}
+		if (brandSubtext) {
+			animate(brandSubtext, { transform: 'translateX(0px)' }, { duration: 0.3 });
+		}
+	});
+
+	// Tactile "Touch / Chạm" ripple and stamp compression effect on click
+	brandLogo.addEventListener('click', (e) => {
+		const mouseEvent = e as MouseEvent;
+		if (rippleContainer) {
+			const rect = rippleContainer.getBoundingClientRect();
+			const clickX = mouseEvent.clientX - rect.left;
+			const clickY = mouseEvent.clientY - rect.top;
+
+			const ripple = document.createElement('div');
+			ripple.className = 'absolute rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 bg-amber-400/40 border border-amber-300/80 shadow-[0_0_12px_rgba(245,158,11,0.6)]';
+			ripple.style.left = `${clickX}px`;
+			ripple.style.top = `${clickY}px`;
+			ripple.style.width = '8px';
+			ripple.style.height = '8px';
+			rippleContainer.appendChild(ripple);
+
+			animate(ripple, { scale: [1, 8], opacity: [1, 0] }, { duration: 0.55, easing: 'ease-out' }).then(() => {
+				ripple.remove();
+			});
+		}
+
+		// Elastic stamp press animation
+		animate(brandLogo, { scale: [1, 0.94, 1.03, 1] }, { duration: 0.4, easing: spring({ stiffness: 550, damping: 16 }) });
+	});
+}
+
 function setupMobileMenu() {
 	const menuBtn = document.querySelector('#menu-btn');
 	const mobileMenu = document.querySelector('#mobile-menu');
@@ -192,6 +318,13 @@ function setupMobileMenu() {
 		});
 	}
 }
-setupMobileMenu();
-document.addEventListener('astro:after-swap', setupMobileMenu);
+
+function init() {
+	setupMobileMenu();
+	setupHeaderAnimations();
+}
+
+init();
+document.addEventListener('astro:page-load', init);
+document.addEventListener('astro:after-swap', init);
 </script>
