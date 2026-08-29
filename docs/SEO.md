@@ -27,7 +27,7 @@ Below are the most common SEO issues flagged by `@capgo/seo-checker` in this pro
 
 * Issue: `<title>` is less than 20–30 characters, or `<meta name='description'>` is less than 50 characters.
 * Fix:
-  - Ensure all page titles are descriptive and unique (e.g., `Giới thiệu | ISD Vietnam`).
+  - Ensure all page titles are descriptive and unique (e.g., `Giới thiệu | Cham`).
   - Write engaging meta descriptions that are between 50 to 160 characters long.
   - Update `astro-paper.config.ts` or the frontmatter of content files (`src/content/pages/` or `src/content/posts/`) to extend descriptions.
 

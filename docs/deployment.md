@@ -7,9 +7,9 @@
 rm -rf dist && bun run build
 
 # deploy
-wrangler pages deploy ./dist --project-name=isd
+wrangler pages deploy ./dist --project-name=cham
 
-rm -rf dist && bun run build && wrangler pages deploy ./dist --project-name=isd
+rm -rf dist && bun run build && wrangler pages deploy ./dist --project-name=cham
 ```
 
 ## Notes
