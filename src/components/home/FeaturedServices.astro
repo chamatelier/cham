@@ -86,11 +86,11 @@ const testimonials = [
 ---
 
 <!-- Comprehensive Ecosystem Services Section -->
-<section class="bg-white py-16 sm:py-20 lg:py-24 border-t border-stone-100">
+<section class="bg-white py-16 sm:py-20 lg:py-24 border-t border-stone-100 overflow-hidden" id="ecosystem-section">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 		
 		<!-- Section Header -->
-		<div class="text-center max-w-3xl mx-auto space-y-4">
+		<div class="text-center max-w-3xl mx-auto space-y-4 ecosystem-header will-change-transform">
 			<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
 				HỆ SINH THÁI TOÀN DIỆN
 			</span>
@@ -106,9 +106,9 @@ const testimonials = [
 		</div>
 
 		<!-- 3 Main Pillars -->
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="ecosystem-pillars">
 			{ecosystemServices.map((service) => (
-				<div class="group relative bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200/80 hover:border-[#b45309]/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6">
+				<div class="pillar-card group relative bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200/80 hover:border-[#b45309]/50 transition-colors flex flex-col justify-between space-y-6 will-change-transform cursor-pointer">
 					<div class="space-y-4">
 						<div class="flex items-center justify-between">
 							<span class="text-3xl font-serif font-bold text-[#b45309]/70 group-hover:text-[#b45309] transition-colors">
@@ -143,8 +143,8 @@ const testimonials = [
 		</div>
 
 		<!-- Product System Showcase -->
-		<div class="pt-12 border-t border-stone-200/80">
-			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+		<div class="pt-12 border-t border-stone-200/80" id="featured-products-section">
+			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 products-header will-change-transform">
 				<div>
 					<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
 						HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC
@@ -158,20 +158,20 @@ const testimonials = [
 				</div>
 				<a
 					href={getRelativeLocaleUrl(locale, "products")}
-					class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base"
+					class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base group"
 				>
 					<span>Xem tất cả danh mục</span>
-					<svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+					<svg class="size-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
 					</svg>
 				</a>
 			</div>
 
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-cards-grid">
 				{productCollections.map((p) => (
-					<div class="group flex flex-col space-y-3 bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200/80 hover:shadow-lg transition-all duration-300">
+					<div class="product-item-card group flex flex-col space-y-3 bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200/80 transition-colors will-change-transform cursor-pointer">
 						<div class="relative w-full aspect-square bg-white rounded-xl overflow-hidden p-2 flex items-center justify-center border border-stone-100">
-							<span class="absolute top-2.5 left-2.5 bg-[#b45309] text-white text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider">
+							<span class="absolute top-2.5 left-2.5 bg-[#b45309] text-white text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider z-10">
 								{p.badge}
 							</span>
 							<img
@@ -198,8 +198,8 @@ const testimonials = [
 		</div>
 
 		<!-- Customer Testimonials Section (+1000 Khách hàng & +10 Doanh nghiệp đối tác) -->
-		<div class="mt-20 pt-16 border-t border-stone-200/80 space-y-10">
-			<div class="text-center max-w-2xl mx-auto space-y-2">
+		<div class="mt-20 pt-16 border-t border-stone-200/80 space-y-10" id="testimonials-section">
+			<div class="text-center max-w-2xl mx-auto space-y-2 testimonials-header will-change-transform">
 				<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
 					ĐỐI TÁC CHIẾN LƯỢC
 				</span>
@@ -211,9 +211,9 @@ const testimonials = [
 				</h3>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonial-cards-grid">
 				{testimonials.map((t) => (
-					<div class="bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 flex flex-col justify-between space-y-4 shadow-xs">
+					<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 flex flex-col justify-between space-y-4 shadow-xs will-change-transform cursor-pointer">
 						<blockquote class="text-stone-700 italic text-sm sm:text-base leading-relaxed">
 							"{t.quote}"
 						</blockquote>
@@ -234,26 +234,146 @@ const testimonials = [
 </section>
 
 <!-- Values & Craft Trust Bar -->
-<section class="bg-[#f5efe6] border-y border-stone-200/80 py-12">
+<section class="bg-[#f5efe6] border-y border-stone-200/80 py-12" id="trust-bar-section">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-			<div class="p-4 space-y-2">
+			<div class="trust-item p-4 space-y-2 will-change-transform">
 				<div class="font-serif font-bold text-stone-900 text-lg">VIP Cultural Gifts</div>
 				<p class="text-stone-600 text-xs leading-relaxed">Quà tặng ngoại giao & sự kiện bản sắc dân tộc</p>
 			</div>
-			<div class="p-4 space-y-2">
+			<div class="trust-item p-4 space-y-2 will-change-transform">
 				<div class="font-serif font-bold text-stone-900 text-lg">Architectural Deco</div>
 				<p class="text-stone-600 text-xs leading-relaxed">Vật liệu tự nhiên cho không gian kiến trúc</p>
 			</div>
-			<div class="p-4 space-y-2">
+			<div class="trust-item p-4 space-y-2 will-change-transform">
 				<div class="font-serif font-bold text-stone-900 text-lg">Charm - Lacquer</div>
 				<p class="text-stone-600 text-xs leading-relaxed">Nghệ thuật sơn mài & khảm trai tinh xảo</p>
 			</div>
-			<div class="p-4 space-y-2">
+			<div class="trust-item p-4 space-y-2 will-change-transform">
 				<div class="font-serif font-bold text-stone-900 text-lg">Wooden Decor</div>
 				<p class="text-stone-600 text-xs leading-relaxed">Chế tác gỗ thủ công mộc mạc và bền vững</p>
 			</div>
 		</div>
 	</div>
 </section>
+
+<script>
+	import { animate, inView, stagger, hover, spring } from "motion";
+
+	function initServicesAnimations() {
+		// 1. Ecosystem Pillars Animation
+		const ecoSection = document.getElementById("ecosystem-section");
+		if (ecoSection) {
+			inView(ecoSection, () => {
+				const header = ecoSection.querySelector(".ecosystem-header");
+				const cards = ecoSection.querySelectorAll(".pillar-card");
+
+				if (header) {
+					animate(header, { opacity: [0, 1], y: [25, 0] }, { duration: 0.7, easing: "ease-out" });
+				}
+				if (cards.length) {
+					animate(cards, { opacity: [0, 1], y: [35, 0] }, {
+						delay: stagger(0.12, { startDelay: 0.2 }),
+						duration: 0.65,
+						easing: "ease-out"
+					});
+				}
+			}, { amount: 0.2 });
+		}
+
+		// Pillar cards hover interaction
+		const pillarCards = document.querySelectorAll(".pillar-card");
+		pillarCards.forEach((card) => {
+			hover(card, () => {
+				animate(card, { y: -6, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)" }, { duration: 0.25, easing: spring({ stiffness: 300, damping: 20 }) });
+				return () => {
+					animate(card, { y: 0, boxShadow: "none" }, { duration: 0.25 });
+				};
+			});
+		});
+
+		// 2. Featured Products Section
+		const productsSection = document.getElementById("featured-products-section");
+		if (productsSection) {
+			inView(productsSection, () => {
+				const header = productsSection.querySelector(".products-header");
+				const items = productsSection.querySelectorAll(".product-item-card");
+
+				if (header) {
+					animate(header, { opacity: [0, 1], y: [20, 0] }, { duration: 0.6, easing: "ease-out" });
+				}
+				if (items.length) {
+					animate(items, { opacity: [0, 1], y: [30, 0], scale: [0.95, 1] }, {
+						delay: stagger(0.1, { startDelay: 0.15 }),
+						duration: 0.6,
+						easing: spring({ stiffness: 200, damping: 18 })
+					});
+				}
+			}, { amount: 0.2 });
+		}
+
+		// Product items hover interaction
+		const productCards = document.querySelectorAll(".product-item-card");
+		productCards.forEach((card) => {
+			hover(card, () => {
+				animate(card, { y: -5, boxShadow: "0 15px 25px -5px rgba(0, 0, 0, 0.06)" }, { duration: 0.2, easing: spring({ stiffness: 350, damping: 20 }) });
+				return () => {
+					animate(card, { y: 0, boxShadow: "none" }, { duration: 0.2 });
+				};
+			});
+		});
+
+		// 3. Testimonials Section
+		const testimonialsSection = document.getElementById("testimonials-section");
+		if (testimonialsSection) {
+			inView(testimonialsSection, () => {
+				const header = testimonialsSection.querySelector(".testimonials-header");
+				const items = testimonialsSection.querySelectorAll(".testimonial-card");
+
+				if (header) {
+					animate(header, { opacity: [0, 1], y: [20, 0] }, { duration: 0.6, easing: "ease-out" });
+				}
+				if (items.length) {
+					animate(items, { opacity: [0, 1], y: [30, 0] }, {
+						delay: stagger(0.12, { startDelay: 0.2 }),
+						duration: 0.6,
+						easing: "ease-out"
+					});
+				}
+			}, { amount: 0.25 });
+		}
+
+		const testCards = document.querySelectorAll(".testimonial-card");
+		testCards.forEach((card) => {
+			hover(card, () => {
+				animate(card, { y: -4, borderColor: "#d6d3d1" }, { duration: 0.2, easing: spring({ stiffness: 350, damping: 20 }) });
+				return () => {
+					animate(card, { y: 0, borderColor: "#e7e5e4" }, { duration: 0.2 });
+				};
+			});
+		});
+
+		// 4. Trust bar animation
+		const trustBar = document.getElementById("trust-bar-section");
+		if (trustBar) {
+			inView(trustBar, () => {
+				const items = trustBar.querySelectorAll(".trust-item");
+				if (items.length) {
+					animate(items, { opacity: [0, 1], y: [15, 0] }, {
+						delay: stagger(0.1),
+						duration: 0.5,
+						easing: "ease-out"
+					});
+				}
+			}, { amount: 0.3 });
+		}
+	}
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initServicesAnimations);
+	} else {
+		initServicesAnimations();
+	}
+	document.addEventListener("astro:page-load", initServicesAnimations);
+</script>
 
