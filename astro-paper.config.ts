@@ -29,7 +29,11 @@ export default defineAstroPaperConfig({
 		},
 		search: false,
 	},
-	socials: [{ name: "mail", url: "mailto:chamatelierforwork@gmail.com" }],
+	socials: [
+		{ name: 'mail', url: 'mailto:chamatelierforwork@gmail.com' },
+		{ name: 'facebook', url: 'https://www.facebook.com/chamatelier' },
+		{ name: 'instagram', url: 'https://www.instagram.com/cham.atelier123/' },
+	],
 	shareLinks: [
 		{ name: 'facebook', url: 'https://www.facebook.com/sharer.php?u=' },
 		{ name: 'mail', url: 'mailto:?subject=Xem%20trang%20nay&body=' },
