@@ -59,14 +59,15 @@ Grasping and leading the trend of personalization and sustainable development, T
 
 Mầm Distillery
 
->Hand-selected for the bespoke gift set "The Quintessence of Five Colors" (Ngũ Sắc Thăng Hoa), celebrating the multi-faceted beauty of heritage
+>Hand-selected for the bespoke gift set "The Quintessence of Five Colors" (Ngũ Sắc Thăng Hoa), celebrating the multi-faceted beauty of heritage.
 
 Vinacontrol & Upgrade
 
->With more than +1000 interior Decor products sold to thousands of customers with diverse designs and
-positive feedback on the products.
+>With more than +1000 interior Decor products sold to thousands of customers with diverse designs and positive feedback on the products.
 
 Urban Home
+
+## 7-STEP RESPONSIBLE PRODUCTION & QUALITY CONTROL PROCESS
 
 ## Footer
 
