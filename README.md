@@ -32,7 +32,7 @@ Inside of AstroPaper, you'll see the following folders and files:
 /
 ├── public/
 │   ├── pagefind/ # auto-generated on build
-│   └── logo.png
+│   └── logo.webp
 ├── src/
 │   ├── assets/
 │   │   ├── icons/

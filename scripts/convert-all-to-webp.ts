@@ -13,6 +13,7 @@
  *
  *   # delete original images after conversion
  *   bun scripts/convert-all-to-webp.ts ./assets/images -d
+ *   bun scripts/convert-all-to-webp.ts -d
  *
  *   # set quality to 80
  *   bun scripts/convert-all-to-webp.ts ./assets/images --quality=80

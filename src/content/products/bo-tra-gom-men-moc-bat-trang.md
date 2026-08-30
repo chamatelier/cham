@@ -13,7 +13,7 @@ tags:
   - Trà đạo
   - Thủ công
   - Men mộc
-image: "/images/cham/cham_bat_trang_ceramic.jpg"
+image: "/images/cham/cham_bat_trang_ceramic.webp"
 material: "Đất sét khoáng tự nhiên, men tro củi truyền thống"
 origin: "Làng gốm Bát Tràng, Gia Lâm, Hà Nội"
 dimensions: "Ấm 280ml, 6 chén 50ml, Khay gốm đồng bộ"

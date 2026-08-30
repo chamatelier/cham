@@ -13,7 +13,7 @@ tags:
   - Phú Vinh
   - Sống xanh
   - Decor nhà cửa
-image: "/images/cham/basket_hero_card1.jpg"
+image: "/images/cham/basket_hero_card1.webp"
 material: "Mây nước, Tre già xứ Đoài, Dầu lau thực vật gốc nước"
 origin: "Làng nghề mây tre đan Phú Vinh, Chương Mỹ, Hà Nội"
 dimensions: "32 x 22 x 14 cm"

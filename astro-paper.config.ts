@@ -8,7 +8,7 @@ export default defineAstroPaperConfig({
 			'Chạm Atelier - Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
 		author: 'Chạm Atelier',
 		profile: 'https://chamatelier.com',
-		ogImage: 'og.png',
+		ogImage: 'og.webp',
 		lang: 'vi',
 		timezone: 'Asia/Ho_Chi_Minh',
 		dir: 'ltr',

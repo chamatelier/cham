@@ -3,8 +3,8 @@
  *
  * NOTE: This endpoint runs exclusively at build time (SSG - Static Site Generation)
  * because the Astro site is statically generated. During `astro build`, Astro executes
- * this endpoint once to prerender and emit `/og.png` into the `dist/` directory.
- * In development (`astro dev`), it is executed on-demand when `/og.png` is requested.
+ * this endpoint once to prerender and emit `/og.webp` into the `dist/` directory.
+ * In development (`astro dev`), it is executed on-demand when `/og.webp` is requested.
  */
 import type { APIRoute } from 'astro';
 import satori from 'satori';

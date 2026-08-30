@@ -13,7 +13,7 @@ tags:
   - Duyên Thái
   - Nội thất xếp gọn
   - Wooden Decor
-image: "/images/cham/product_folding_stool.jpg"
+image: "/images/cham/product_folding_stool.webp"
 material: "Gỗ dẻ gai (Beech) hoặc Gỗ sồi tự nhiên, Bản lề đồng thau"
 origin: "Xưởng Mộc Duyên Thái, Thường Tín, Hà Nội"
 dimensions: "45 x 35 x 42 cm (Gấp gọn: 45 x 50 x 6 cm)"

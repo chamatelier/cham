@@ -4,7 +4,7 @@
 
 ### Configuration
 
-1. **`wrangler.jsonc`**:
+1. `wrangler.jsonc`:
    Configures project name and output directory:
    ```jsonc
    {
@@ -15,7 +15,7 @@
    }
    ```
 
-2. **`.env`** (ignored in git):
+2. `.env` (ignored in git):
    Contains your Cloudflare Account ID:
    ```env
    CLOUDFLARE_ACCOUNT_ID=77999a6adf8623a938a76b5217525680
@@ -33,7 +33,7 @@ rm -rf dist && bun run build && bunx wrangler pages deploy
 
 ## Notes
 
-- `/og.png (file not created, response body was empty)` during build:
+- `/og.webp (file not created, response body was empty)` during build:
   - This is expected when `dynamicOgImage: false` in `astro-paper.config.ts`.
   - Astro skips creating the file because the endpoint returns a 404/null response, and the site uses the static `ogImage` configured instead.
 - `Pagefind doesn't support stemming for the language vi`:

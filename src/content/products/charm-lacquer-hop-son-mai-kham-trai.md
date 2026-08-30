@@ -13,7 +13,7 @@ tags:
   - Khảm xà cừ
   - Quà tặng VIP
   - Ngoại giao
-image: "/images/cham/cham_lacquer_box.jpg"
+image: "/images/cham/cham_lacquer_box.webp"
 material: "Gỗ tự nhiên, Sơn ta nguyên chất, Vỏ trai/xà cừ biển"
 origin: "Làng nghề Hạ Thái & Chuôn Ngọ, Hà Nội"
 dimensions: "24 x 18 x 9 cm"

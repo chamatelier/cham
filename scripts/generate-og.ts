@@ -26,14 +26,17 @@ async function fetchGoogleFontTTF(
 }
 
 async function generateOgImage() {
-	console.log('Fetching Google Fonts for OG Image with full Vietnamese glyphs...');
+	console.log(
+		'Fetching Google Fonts for OG Image with full Vietnamese glyphs...',
+	);
 
-	const [interRegular, interMedium, interBold, playfairBold] = await Promise.all([
-		fetchGoogleFontTTF('Inter', 400),
-		fetchGoogleFontTTF('Inter', 500),
-		fetchGoogleFontTTF('Inter', 700),
-		fetchGoogleFontTTF('Playfair Display', 700),
-	]);
+	const [interRegular, interMedium, interBold, playfairBold] =
+		await Promise.all([
+			fetchGoogleFontTTF('Inter', 400),
+			fetchGoogleFontTTF('Inter', 500),
+			fetchGoogleFontTTF('Inter', 700),
+			fetchGoogleFontTTF('Playfair Display', 700),
+		]);
 
 	// Render crisp Gold Logo from vector SVG
 	const rawLogoSvg = fs.readFileSync(
@@ -351,9 +354,11 @@ async function generateOgImage() {
 	const pngData = resvg.render();
 	const pngBuffer = pngData.asPng();
 
-	const outputPath = path.join(process.cwd(), 'public', 'og.png');
+	const outputPath = path.join(process.cwd(), 'public', 'og.webp');
 	fs.writeFileSync(outputPath, pngBuffer);
-	console.log(`✨ Successfully generated OG image at: ${outputPath} (${pngBuffer.length} bytes)`);
+	console.log(
+		`✨ Successfully generated OG image at: ${outputPath} (${pngBuffer.length} bytes)`,
+	);
 }
 
 generateOgImage().catch((err) => {

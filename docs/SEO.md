@@ -40,7 +40,7 @@ Below are the most common SEO issues flagged by `@capgo/seo-checker` in this pro
 
 ### 4. Image File Size Too Large (`SEO00162`)
 
-* Issue: Image assets (like `/logo.png`) are larger than 150KB.
+* Issue: Image assets (like `/logo.webp`) are larger than 150KB.
 * Fix:
   - Compress images using tools like TinyPNG, or convert them to modern formats like WebP or AVIF.
   - Use Astro's built-in `<Image />` component from `astro:assets` to automatically optimize images during the build.
