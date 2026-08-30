@@ -69,6 +69,36 @@ Urban Home
 
 ## 7-STEP RESPONSIBLE PRODUCTION & QUALITY CONTROL PROCESS
 
+```text
+1. Consultation & Active Listening
+
+Receiving budgets, brand messages, and recipient personas to propose the most optimal solutions.
+
+2. Conceptual Design & 3D Rendering
+
+Visualizing ideas, coordinating color palettes, and fine-tuning until absolute consensus is reached with the partner
+
+3. Prototyping & Mockup Creation
+
+Allowing clients to physically experience and "touch" the actual materials before signing off on the production order.
+
+4. Mass Production
+
+Maintaining 100% control over timelines and raw materials directly at our atelier, eliminating third-party dependencies.
+
+5. Advanced Personalization / Logo Customization
+
+Applying precision silk-screen printing, sophisticated CNC laser engraving, modern UV printing, or heat-transfer decals tailored to each material surface.
+
+6. QA/QC Inspection
+
+Conducting 100% rigorous manual defect inspections and executing artistic, heritage-inspired packaging.
+
+7. QA/QC Inspection & Artisanal Packaging
+
+Guaranteeing on-time delivery with a decisive, immediate warranty, recall, and replacement policy should any manufacturing defects arise.
+```
+
 ## Footer
 
 - CHẠM ATELIER Address: 186 Kim Nguu Street, Bach Mai Ward, Hanoi City, Vietnam
