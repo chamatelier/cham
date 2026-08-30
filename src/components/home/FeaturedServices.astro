@@ -233,24 +233,24 @@ const testimonials = [
 			</div>
 		</div>
 
-		<!-- Customer Testimonials Section (+1000 Khách hàng & +10 Doanh nghiệp đối tác) -->
+		<!-- Customer Testimonials Section (+1000 Customers & +10 COMPANY Experienced - Satisfied) -->
 		<div
 			class="mt-20 pt-16 border-t border-stone-200/80 space-y-10"
 			id="testimonials-section"
 		>
 			<div
-				class="text-center max-w-2xl mx-auto space-y-2 testimonials-header will-change-transform"
+				class="text-center max-w-3xl mx-auto space-y-2 testimonials-header will-change-transform"
 			>
 				<span
 					class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 				>
-					ĐỐI TÁC CHIẾN LƯỢC
+					WHAT CUSTOMERS SAY ABOUT US
 				</span>
 				<h3
-					class="text-2xl sm:text-3xl font-serif font-bold text-stone-900"
+					class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					+1,000 Khách hàng & +10 Doanh nghiệp Tin chọn
+					+1000 Customers & +10 COMPANY Experienced - Satisfied
 				</h3>
 			</div>
 
@@ -259,16 +259,23 @@ const testimonials = [
 				id="testimonial-cards-grid"
 			>
 				{testimonials.map((t) => (
-					<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 flex flex-col justify-between space-y-4 shadow-xs will-change-transform cursor-pointer">
+					<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 hover:border-[#b45309]/50 transition-colors flex flex-col justify-between space-y-6 shadow-xs will-change-transform cursor-pointer">
 						<blockquote class="text-stone-700 italic text-sm sm:text-base leading-relaxed">
 							"{t.quote}"
 						</blockquote>
-						<div class="pt-4 border-t border-stone-200/80">
-							<div class="font-serif font-bold text-stone-950 text-base">
-								{t.client}
+						<div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
+							<div>
+								<div class="font-serif font-bold text-stone-950 text-base">
+									{t.client}
+								</div>
+								<div class="text-xs text-[#b45309] font-medium mt-0.5">
+									Strategic Partner
+								</div>
 							</div>
-							<div class="text-xs text-[#b45309] font-medium mt-0.5">
-								Đối tác tin cậy
+							<div class="w-8 h-8 rounded-full bg-[#b45309]/10 flex items-center justify-center text-[#b45309]">
+								<svg class="size-4" fill="currentColor" viewBox="0 0 24 24">
+									<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+								</svg>
 							</div>
 						</div>
 					</div>
