@@ -18,6 +18,7 @@ material: "Đất sét khoáng tự nhiên, men tro củi truyền thống"
 origin: "Làng gốm Bát Tràng, Gia Lâm, Hà Nội"
 dimensions: "Ấm 280ml, 6 chén 50ml, Khay gốm đồng bộ"
 sku: "CHAM-CERAMIC-02"
+buyUrl: "https://shopee.vn/cham-atelier-bo-tra-gom-men-moc-bat-trang-i.123456789.987654322"
 ---
 
 ## Nét mộc mạc từ Đất & Lửa Kinh Kỳ

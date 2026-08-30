@@ -18,6 +18,7 @@ material: "Gỗ tự nhiên, Sơn ta nguyên chất, Vỏ trai/xà cừ biển"
 origin: "Làng nghề Hạ Thái & Chuôn Ngọ, Hà Nội"
 dimensions: "24 x 18 x 9 cm"
 sku: "CHAM-LACQ-01"
+buyUrl: "https://shopee.vn/cham-atelier-hop-son-mai-kham-trai-cao-cap-i.123456789.987654323"
 ---
 
 ## Tinh hoa Sơn mài Bóng gương & Khảm Xà cừ Chuôn Ngọ

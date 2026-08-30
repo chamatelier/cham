@@ -18,6 +18,7 @@ material: "Gỗ dẻ gai (Beech) hoặc Gỗ sồi tự nhiên, Bản lề đồ
 origin: "Xưởng Mộc Duyên Thái, Thường Tín, Hà Nội"
 dimensions: "45 x 35 x 42 cm (Gấp gọn: 45 x 50 x 6 cm)"
 sku: "CHAM-WOOD-04"
+buyUrl: "https://shopee.vn/cham-atelier-ban-xep-go-duyen-thai-tb01-i.123456789.987654321"
 ---
 
 ## Tinh hoa Mộc Việt trong Thiết Kế Hiện Đại

@@ -18,6 +18,7 @@ material: "Mây nước, Tre già xứ Đoài, Dầu lau thực vật gốc nư�
 origin: "Làng nghề mây tre đan Phú Vinh, Chương Mỹ, Hà Nội"
 dimensions: "32 x 22 x 14 cm"
 sku: "CHAM-BASKET-03"
+buyUrl: "https://shopee.vn/cham-atelier-gio-may-tre-dan-phu-vinh-i.123456789.987654324"
 ---
 
 ## Nhịp Đan Thủ Công Gìn Giữ Hồn Xứ Đoài
