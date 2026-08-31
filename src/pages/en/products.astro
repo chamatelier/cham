@@ -1,0 +1,57 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Layout from '@/layouts/Layout.astro';
+import ProductsHeader from '@/components/products/ProductsHeader.astro';
+import ProductsGrid from '@/components/products/ProductsGrid.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = 'en';
+---
+
+<Layout
+	title="Products & Master Craftsmanship | Chạm Atelier"
+	description="Explore the VIP cultural gift collection, rustic Bat Trang ceramics, Ha Thai lacquerware, and Phu Vinh bamboo weave by Chạm Atelier."
+>
+	<Header />
+
+	<main
+		id="main-content"
+		data-backUrl={Astro.url.pathname}
+		class="w-full space-y-16 py-12 sm:py-16 bg-[#fdfbf7]"
+	>
+		<ProductsHeader />
+
+		<section class="app-layout mb-24">
+			<ProductsGrid />
+		</section>
+
+		<!-- Custom Order / Bespoke Banner -->
+		<section class="app-layout">
+			<div class="bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+				<div class="space-y-3 max-w-2xl">
+					<span class="text-xs font-semibold tracking-widest text-[#d97706] uppercase">
+						BESPOKE CORPORATE GIFTS
+					</span>
+					<h3
+						class="text-2xl sm:text-3xl font-serif font-bold leading-tight"
+						style="font-family: var(--font-serif-heading), Georgia, serif;"
+					>
+						Looking for VIP cultural gift sets or bulk orders?
+					</h3>
+					<p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+						Chạm Atelier provides bespoke concept consultancy, branded engraving, and luxury gift packaging meeting strict diplomatic standards.
+					</p>
+				</div>
+				<a
+					href={getRelativeLocaleUrl(locale, "contact")}
+					class="px-8 py-4 bg-[#b45309] hover:bg-[#d97706] text-white font-bold rounded-2xl text-center transition-all duration-300 shadow-lg whitespace-nowrap"
+				>
+					Request Consultation & Quote
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

@@ -1,0 +1,173 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = 'en';
+---
+
+<Layout
+	title="Return & Refund Policy | Chạm Atelier"
+	description="Return, warranty and refund policy for artisan craft and cultural gifts at Chạm Atelier."
+>
+	<Header />
+
+	<main id="main-content" class="w-full py-12 sm:py-16 bg-[#fdfbf7]">
+		<div class="app-layout max-w-4xl mx-auto space-y-12">
+			<!-- Breadcrumb -->
+			<nav
+				class="text-muted-foreground flex gap-2 text-sm sm:text-base font-serif"
+				aria-label="Breadcrumb"
+			>
+				<a
+					href={getRelativeLocaleUrl(locale, "")}
+					class="hover:text-[#b45309] transition-colors"
+					>Home</a
+				>
+				<span>/</span>
+				<span class="text-stone-900 font-medium">Return Policy</span>
+			</nav>
+
+			<!-- Header -->
+			<div class="space-y-4 border-b border-stone-200/80 pb-8">
+				<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+					CUSTOMER CARE & WARRANTY
+				</span>
+				<h1
+					class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
+					style="font-family: var(--font-serif-heading), Georgia, serif;"
+				>
+					Return, Refund & Warranty Policy
+				</h1>
+				<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+					At <strong>Chạm Atelier</strong>, each traditional handcrafted creation embodies our artisans' dedication. We are committed to providing the most reassuring experience with clear and attentive policies.
+				</p>
+			</div>
+
+			<!-- Policy Content -->
+			<div class="space-y-10 text-stone-700 leading-relaxed font-sans text-base sm:text-lg">
+				<!-- Section 1: Return Window -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">01</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Return Eligibility Window
+						</h2>
+					</div>
+					<div class="space-y-3 text-stone-600 pl-2 sm:pl-11">
+						<p>
+							Customers may request an exchange or return within <strong>7 days</strong> of verified delivery receipt from our courier partners.
+						</p>
+						<p>
+							For custom tailored bespoke corporate orders, quality inspection and acceptance take place upon handover according to the signed agreement.
+						</p>
+					</div>
+				</section>
+
+				<!-- Section 2: Eligibility Conditions -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">02</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Return Conditions
+						</h2>
+					</div>
+					<div class="space-y-4 text-stone-600 pl-2 sm:pl-11">
+						<p>Returns and exchanges are accepted when meeting any of the following criteria:</p>
+						<ul class="space-y-2 list-disc list-inside text-stone-700">
+							<li>Items cracked, chipped, or scratched in transit.</li>
+							<li>Incorrect product SKU, color, or specifications compared to confirmed order.</li>
+							<li>Manufacturing defect originating from craft production (lacquer peeling, core ceramic defect, joint defect not caused by external impact).</li>
+							<li>Products must retain authentic Chạm Atelier tags, original accessories, luxury packaging and receipt/invoice.</li>
+						</ul>
+					</div>
+				</section>
+
+				<!-- Section 3: Exclusions -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">03</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Non-Returnable Cases
+						</h2>
+					</div>
+					<div class="space-y-3 text-stone-600 pl-2 sm:pl-11">
+						<ul class="space-y-2 list-disc list-inside text-stone-700">
+							<li>Requests made after the 7-day period.</li>
+							<li>Damage caused by improper care or misuse (submerging lacquer in water, drops, extreme heat).</li>
+							<li>Natural glaze variations inherent to authentic handmade crafts previously described.</li>
+							<li>Bespoke personalized gift sets with custom client branding/engraving (unless defective from manufacturing).</li>
+						</ul>
+					</div>
+				</section>
+
+				<!-- Section 4: 3-step Process -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">04</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							3-Step Resolution Process
+						</h2>
+					</div>
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 pl-2 sm:pl-11">
+						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
+							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">Step 1: Contact</div>
+							<p class="text-xs text-stone-600">Send photos/videos via Hotline/Zalo <strong>(+84) 838.340.904</strong> or email <strong>chamatelierforwork@gmail.com</strong>.</p>
+						</div>
+						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
+							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">Step 2: Verification</div>
+							<p class="text-xs text-stone-600">Our support team reviews and confirms the replacement or refund solution within <strong>24 hours</strong>.</p>
+						</div>
+						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
+							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">Step 3: Exchange / Refund</div>
+							<p class="text-xs text-stone-600">Complimentary pickup, dispatch of replacement product or refund to bank account in <strong>2 - 3 business days</strong>.</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- Section 5: Shipping Fees -->
+				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+					<div class="flex items-center gap-3">
+						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">05</span>
+						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+							Shipping Costs
+						</h2>
+					</div>
+					<div class="space-y-3 text-stone-600 pl-2 sm:pl-11">
+						<p>
+							For manufacturer defects or transit damage: <strong>Chạm Atelier covers 100% of two-way shipping costs</strong>.
+						</p>
+						<p>
+							For elective model changes based on personal preference: customers kindly cover applicable shipping fees.
+						</p>
+					</div>
+				</section>
+			</div>
+
+			<!-- Contact Help Box -->
+			<div class="bg-[#5c3e21] text-white p-8 rounded-3xl space-y-4 text-center">
+				<h3 class="text-2xl font-serif font-bold">Need direct support with your order?</h3>
+				<p class="text-amber-100/90 text-sm sm:text-base max-w-xl mx-auto">
+					Our client advisory team is always available to assist with any questions.
+				</p>
+				<div class="flex flex-wrap justify-center gap-4 pt-2">
+					<a
+						href="tel:+84838340904"
+						class="px-6 py-2.5 rounded-full bg-white text-stone-900 font-bold hover:bg-amber-100 transition-colors text-sm shadow-md"
+					>
+						Hotline: (+84) 838.340.904
+					</a>
+					<a
+						href="mailto:chamatelierforwork@gmail.com"
+						class="px-6 py-2.5 rounded-full border border-white/40 text-white font-medium hover:bg-white/10 transition-colors text-sm"
+					>
+						Email Support
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
