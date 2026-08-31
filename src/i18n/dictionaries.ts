@@ -15,8 +15,6 @@ export const vi: UIStrings = {
 		contact: 'Liên hệ',
 	},
 	header: {
-		locationStatus: 'Hà Nội:',
-		readyToServe: 'Sẵn sàng phục vụ',
 		openMenu: 'Mở menu điều hướng',
 		closeMenu: 'Đóng menu',
 	},
@@ -46,12 +44,14 @@ export const vi: UIStrings = {
 		tagline: '✦ A Touch to Remember ✦',
 		heroTitle1: 'Nghệ thuật',
 		heroTitle2: 'thủ công tinh hoa',
-		heroDesc: 'Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
+		heroDesc:
+			'Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
 		exploreCollection: 'Khám phá bộ sưu tập',
 		contactConsult: 'Liên hệ tư vấn',
 	},
 	footer: {
-		brandTagline: 'Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
+		brandTagline:
+			'Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
 		brandMotto: '"A Touch to Remember — Nơi mỗi cái Chạm là một dấu Ấn."',
 		servicesTitle: 'Hệ sinh thái dịch vụ',
 		contactTitle: 'Thông tin liên hệ',
@@ -74,11 +74,13 @@ export const vi: UIStrings = {
 		searchTitle: 'Tìm kiếm',
 		searchDesc: 'Tìm kiếm bài viết và sản phẩm...',
 		productsTitle: 'Bộ sưu tập Sản phẩm',
-		productsDesc: 'Các sản phẩm thủ công tinh xảo mang đậm dấu ấn nghệ thuật Việt',
+		productsDesc:
+			'Các sản phẩm thủ công tinh xảo mang đậm dấu ấn nghệ thuật Việt',
 		contactTitle: 'Liên hệ với chúng tôi',
 		contactDesc: 'Kết nối để cùng tạo nên những tác phẩm độc bản',
 		aboutTitle: 'Về Chạm Atelier',
-		aboutDesc: 'Hành trình gìn giữ và nâng tầm giá trị di sản thủ công truyền thống Việt Nam',
+		aboutDesc:
+			'Hành trình gìn giữ và nâng tầm giá trị di sản thủ công truyền thống Việt Nam',
 	},
 	a11y: {
 		skipToContent: 'Chuyển đến nội dung chính',
@@ -113,8 +115,6 @@ export const en: UIStrings = {
 		contact: 'Contact',
 	},
 	header: {
-		locationStatus: 'Hanoi:',
-		readyToServe: 'Ready to Serve',
 		openMenu: 'Open navigation menu',
 		closeMenu: 'Close menu',
 	},
@@ -144,13 +144,16 @@ export const en: UIStrings = {
 		tagline: '✦ A Touch to Remember ✦',
 		heroTitle1: 'Artisan',
 		heroTitle2: 'Craftsmanship & Soul',
-		heroDesc: 'From creative design and luxury printing to an ecosystem of handcrafted masterpieces infused with contemporary Vietnamese spirit.',
+		heroDesc:
+			'From creative design and luxury printing to an ecosystem of handcrafted masterpieces infused with contemporary Vietnamese spirit.',
 		exploreCollection: 'Explore Collections',
 		contactConsult: 'Contact Us',
 	},
 	footer: {
-		brandTagline: 'From creative design and luxury printing to an ecosystem of handcrafted masterpieces infused with contemporary Vietnamese spirit.',
-		brandMotto: '"A Touch to Remember — Where every touch leaves a lasting impression."',
+		brandTagline:
+			'From creative design and luxury printing to an ecosystem of handcrafted masterpieces infused with contemporary Vietnamese spirit.',
+		brandMotto:
+			'"A Touch to Remember — Where every touch leaves a lasting impression."',
 		servicesTitle: 'Service Ecosystem',
 		contactTitle: 'Contact Information',
 		address: '186 Kim Nguu Street, Bach Mai Ward, Hanoi, Vietnam.',
@@ -172,11 +175,13 @@ export const en: UIStrings = {
 		searchTitle: 'Search',
 		searchDesc: 'Search articles and products...',
 		productsTitle: 'Product Collection',
-		productsDesc: 'Handcrafted masterpieces carrying Vietnamese artistic essence',
+		productsDesc:
+			'Handcrafted masterpieces carrying Vietnamese artistic essence',
 		contactTitle: 'Contact Us',
 		contactDesc: 'Connect with us to create bespoke craftsmanship',
 		aboutTitle: 'About Chạm Atelier',
-		aboutDesc: 'Preserving and elevating the values of traditional Vietnamese crafts',
+		aboutDesc:
+			'Preserving and elevating the values of traditional Vietnamese crafts',
 	},
 	a11y: {
 		skipToContent: 'Skip to main content',

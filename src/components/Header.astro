@@ -121,15 +121,6 @@ const isActive = (path: string) => {
 
 		<!-- Right: Status / Actions / Language Switcher -->
 		<div class="flex items-center gap-3 sm:gap-4">
-			<!-- Live Indicator Badge -->
-			<div
-				class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-50 border border-stone-200/80 text-xs font-serif font-medium text-stone-700"
-			>
-				<span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
-				<span class="text-stone-500">{t.header.locationStatus}</span>
-				<span class="font-bold text-stone-900">{t.header.readyToServe}</span>
-			</div>
-
 			<!-- Language Switcher Component -->
 			<LanguagePicker locale={locale} />
 
@@ -189,12 +180,6 @@ const isActive = (path: string) => {
 		<div
 			class="flex items-center justify-between pt-3 border-t border-stone-100"
 		>
-			<div
-				class="flex items-center gap-1.5 font-semibold text-emerald-600 text-xs"
-			>
-				<span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
-				<span>{t.header.readyToServe}</span>
-			</div>
 			<LanguagePicker locale={locale} />
 		</div>
 	</div>

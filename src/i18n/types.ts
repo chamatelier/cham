@@ -13,8 +13,6 @@ export interface UIStrings {
 		contact: string;
 	};
 	header: {
-		locationStatus: string;
-		readyToServe: string;
 		openMenu: string;
 		closeMenu: string;
 	};
