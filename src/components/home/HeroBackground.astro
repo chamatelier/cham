@@ -1,0 +1,49 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!-- Background Luxury Texture & Ambient Glow -->
+<div
+	class:list={[
+		"absolute inset-0 opacity-15 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]",
+		className
+	]}
+></div>
+<div
+	class="hero-ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none"
+></div>
+
+<!-- Mother-of-pearl iridescent ambient aurora -->
+<div
+	class="pearl-ambient-shimmer absolute inset-0 pointer-events-none opacity-30 mix-blend-color-dodge"
+></div>
+
+<!-- Giant Background Watermark Seal SVG (Subtle Craft Heritage) -->
+<div
+	class="absolute -right-16 -top-16 w-96 h-96 opacity-[0.04] pointer-events-none rotate-12 text-white"
+>
+	<svg viewBox="0 0 381.01 381.01" fill="currentColor">
+		<path
+			d="M39.53,180.44h140.92V99.93h-20.13v40.12c0,11.18-9.06,20.26-20.26,20.26H79.94 c-11.2,0-20.26-9.09-20.26-20.26V79.94c0-11.2,9.06-20.29,20.26-20.29h60.11c11.15,0,20.17,9,20.26,20.13h20.13V39.53H39.53V180.44 z"
+		/>
+		<path
+			d="M240.87,59.65h60.34c11.11,0,20.13,9.02,20.15,20.13h20.13V39.53H200.57v140.92h20.13v-40.28 c0-11.11,9.02-20.11,20.11-20.11h60.45c11.11,0,20.11,9,20.11,20.11v40.28h20.13V99.93H220.7V79.83 C220.7,68.69,229.74,59.65,240.87,59.65z"
+		/>
+		<path
+			d="M39.53,240.82h20.13c0.02-11.11,9.04-20.13,20.15-20.13h60.34c11.13,0,20.17,9.04,20.17,20.17v20.11H39.53 v80.51h140.92V200.57H39.53V240.82z M160.31,321.36H59.65v-20.15c0-11.11,9-20.11,20.11-20.11h60.45c11.09,0,20.11,9,20.11,20.11 V321.36z"
+		/>
+		<path
+			d="M291.85,220.7l-6.5,6.5c-7.92,7.92-20.76,7.94-28.67,0.02l-6.52-6.52l-20.13-20.13h-29.46v140.92h20.13v-0.01 h100.66v0.01h20.13V200.57h-29.51L291.85,220.7z M321.36,220.7v100.65H220.7V220.7h1.01l49.32,49.32l49.32-49.32H321.36z"
+		/>
+	</svg>
+</div>
+
+<!-- Floating Inlay Luster Particles Canvas -->
+<div
+	id="hero-sparks-container"
+	class="absolute inset-0 pointer-events-none overflow-hidden z-0"
+></div>

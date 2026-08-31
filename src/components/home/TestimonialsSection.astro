@@ -1,0 +1,68 @@
+---
+const testimonials = [
+	{
+		client: 'Mầm Distillery',
+		quote:
+			"Đối tác chiến lược hiện thực hóa các dòng sản phẩm đậm đà phong vị Việt như các bộ sưu tập 'Đất Nước Vàng Son', 'Việt Định Thần Tích' và 'Mạch Việt'.",
+	},
+	{
+		client: 'Vinacontrol & Upgrade',
+		quote:
+			"Lựa chọn Chạm Atelier thực hiện bộ quà tặng độc bản 'Ngũ Sắc Thăng Hoa', tôn vinh vẻ đẹp đa chiều của di sản văn hóa Việt Nam trong các dịp tiếp đón ngoại giao.",
+	},
+	{
+		client: 'Urban Home',
+		quote:
+			'Hơn +1,000 sản phẩm Décor nội thất được chuyển giao tới tay hàng ngàn khách hàng với thiết kế ấn tượng và phản hồi vô cùng tích cực về độ hoàn thiện.',
+	},
+];
+---
+
+<div
+	class="mt-20 pt-16 border-t border-stone-200/80 space-y-10"
+	id="testimonials-section"
+>
+	<div
+		class="text-center max-w-3xl mx-auto space-y-2 testimonials-header will-change-transform"
+	>
+		<span
+			class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+		>
+			WHAT CUSTOMERS SAY ABOUT US
+		</span>
+		<h3
+			class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900"
+			style="font-family: var(--font-serif-heading), Georgia, serif;"
+		>
+			+1000 Customers & +10 COMPANY Experienced - Satisfied
+		</h3>
+	</div>
+
+	<div
+		class="grid grid-cols-1 md:grid-cols-3 gap-8"
+		id="testimonial-cards-grid"
+	>
+		{testimonials.map((t) => (
+			<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 hover:border-[#b45309]/50 transition-colors flex flex-col justify-between space-y-6 shadow-xs will-change-transform cursor-pointer">
+				<blockquote class="text-stone-700 italic text-sm sm:text-base leading-relaxed">
+					"{t.quote}"
+				</blockquote>
+				<div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
+					<div>
+						<div class="font-serif font-bold text-stone-950 text-base">
+							{t.client}
+						</div>
+						<div class="text-xs text-[#b45309] font-medium mt-0.5">
+							Strategic Partner
+						</div>
+					</div>
+					<div class="w-8 h-8 rounded-full bg-[#b45309]/10 flex items-center justify-center text-[#b45309]">
+						<svg class="size-4" fill="currentColor" viewBox="0 0 24 24">
+							<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+						</svg>
+					</div>
+				</div>
+			</div>
+		))}
+	</div>
+</div>

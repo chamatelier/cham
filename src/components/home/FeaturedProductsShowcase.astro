@@ -1,0 +1,122 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+
+const productCollections = [
+	{
+		id: 'lacquer-craft',
+		title: 'Charm - Lacquer (Sơn Mài)',
+		salePrice: '1,850,000₫',
+		category: 'VIP CULTURAL GIFTS',
+		image: '/images/cham/cham_lacquer_box.webp',
+		alt: 'Hộp sơn mài thủ công khảm trai cao cấp',
+		badge: 'Bespoke',
+	},
+	{
+		id: 'bat-trang-tea',
+		title: 'Bộ trà gốm mộc Bát Tràng',
+		salePrice: '890,000₫',
+		category: 'WOODEN & CERAMIC DECOR',
+		image: '/images/cham/cham_bat_trang_ceramic.webp',
+		alt: 'Bộ ấm chén gốm men mộc Bát Tràng',
+		badge: 'Handmade',
+	},
+	{
+		id: 'phu-vinh-basket',
+		title: 'Giỏ mây tre đan Phú Vinh',
+		salePrice: '650,000₫',
+		category: 'ARCHITECTURAL DECO',
+		image: '/images/cham/basket_hero_card1.webp',
+		alt: 'Giỏ mây tre đan thủ công mỹ nghệ',
+		badge: 'Eco-friendly',
+	},
+	{
+		id: 'decor-stool',
+		title: 'Bàn xếp gỗ Duyên Thái TB01',
+		salePrice: '1,300,000₫',
+		category: 'WOODEN DECOR',
+		image: '/images/cham/product_folding_stool.webp',
+		alt: 'Bàn ghế xếp thủ công gỗ tự nhiên',
+		badge: 'New',
+	},
+];
+---
+
+<div
+	class="pt-12 border-t border-stone-200/80"
+	id="featured-products-section"
+>
+	<div
+		class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 products-header will-change-transform"
+	>
+		<div>
+			<span
+				class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+			>
+				HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC
+			</span>
+			<h3
+				class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 mt-1"
+				style="font-family: var(--font-serif-heading), Georgia, serif;"
+			>
+				Bộ sưu tập & Thiết kế đặc trưng
+			</h3>
+		</div>
+		<a
+			href={getRelativeLocaleUrl(locale, "products")}
+			class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base group"
+		>
+			<span>Xem tất cả danh mục</span>
+			<svg
+				class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+				stroke-width="2"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+				/>
+			</svg>
+		</a>
+	</div>
+
+	<div
+		class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+		id="product-cards-grid"
+	>
+		{productCollections.map((p) => (
+			<div class="product-item-card group flex flex-col space-y-3 bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200/80 transition-colors will-change-transform cursor-pointer">
+				<div class="relative w-full aspect-square bg-white rounded-xl overflow-hidden p-2 flex items-center justify-center border border-stone-100">
+					<span class="absolute top-2.5 left-2.5 bg-[#b45309] text-white text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider z-10">
+						{p.badge}
+					</span>
+					<img
+						src={p.image}
+						alt={p.alt}
+						class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500"
+						loading="lazy"
+					/>
+				</div>
+				<div class="space-y-1">
+					<div class="text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+						{p.category}
+					</div>
+					<h4 class="font-serif font-bold text-stone-900 group-hover:text-[#b45309] transition-colors text-base line-clamp-1">
+						{p.title}
+					</h4>
+					<div class="text-sm font-bold text-[#b45309]">
+						{p.salePrice}
+					</div>
+				</div>
+			</div>
+		))}
+	</div>
+</div>

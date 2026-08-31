@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import { getProductUrl } from '@/utils/getProductPaths';
+import CategoryTabs from './CategoryTabs.astro';
+import ProductCard from './ProductCard.astro';
 
 const products = await getCollection('products', ({ data }) => !data.draft);
 
@@ -19,125 +20,13 @@ const categories = ['Tất cả', ...Array.from(new Set(products.map((p) => p.da
 
 <div class="space-y-10" id="products-container">
 	<!-- Category Filter Tabs -->
-	<div class="flex flex-wrap items-center gap-2 border-b border-stone-200/80 pb-4">
-		{categories.map((cat, idx) => (
-			<button
-				type="button"
-				class:list={[
-					"category-tab px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer",
-					idx === 0
-						? "bg-stone-900 text-white shadow-xs active-tab"
-						: "bg-stone-100 text-stone-600 hover:bg-stone-200/80 hover:text-stone-900"
-				]}
-				data-category={cat}
-			>
-				{cat}
-			</button>
-		))}
-	</div>
+	<CategoryTabs {categories} />
 
 	<!-- Product Cards Grid -->
 	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
-		{sortedProducts.map((product) => {
-			const productUrl = getProductUrl(product.id, product.filePath);
-			const { title, description, price, originalPrice, category, badge, image, tags, material, origin } = product.data;
-
-			return (
-				<article
-					class="product-card group flex flex-col bg-white rounded-3xl border border-stone-200/80 overflow-hidden hover:border-[#b45309]/40 hover:shadow-xl transition-all duration-300"
-					data-category={category}
-				>
-					<!-- Product Image with Badge & Hover zoom -->
-					<a href={productUrl} class="relative w-full aspect-[4/3] overflow-hidden bg-stone-50 block">
-						{badge && (
-							<span class="absolute top-3.5 left-3.5 z-10 bg-[#b45309] text-white text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
-								{badge}
-							</span>
-						)}
-						{image ? (
-							<img
-								src={image}
-								alt={title}
-								class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-								loading="lazy"
-							/>
-						) : (
-							<div class="w-full h-full flex items-center justify-center text-stone-400 font-serif">
-								Chạm Atelier
-							</div>
-						)}
-					</a>
-
-					<!-- Product Content -->
-					<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-						<div class="space-y-2">
-							<div class="flex items-center justify-between text-xs font-semibold text-[#b45309] uppercase tracking-wider">
-								<span>{category}</span>
-								{origin && <span class="text-stone-400 font-normal normal-case">{origin}</span>}
-							</div>
-
-							<a href={productUrl} class="block group-hover:text-[#b45309] transition-colors">
-								<h2
-									class="text-xl font-serif font-bold text-stone-900 line-clamp-2 leading-snug"
-									style="font-family: var(--font-serif-heading), Georgia, serif;"
-								>
-									{title}
-								</h2>
-							</a>
-
-							<p class="text-stone-600 text-sm line-clamp-2 leading-relaxed">
-								{description}
-							</p>
-
-							{material && (
-								<p class="text-xs text-stone-500 italic pt-1">
-									<strong class="font-medium not-italic text-stone-700">Chất liệu:</strong> {material}
-								</p>
-							)}
-						</div>
-
-						<div class="pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
-							<div class="flex items-baseline gap-2">
-								<span class="text-lg font-bold text-stone-950 font-serif">
-									{price || "Liên hệ"}
-								</span>
-								{originalPrice && (
-									<span class="text-xs text-stone-400 line-through">
-										{originalPrice}
-									</span>
-								)}
-							</div>
-
-							<div class="flex items-center gap-3">
-								{product.data.buyUrl && (
-									<a
-										href={product.data.buyUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										title="Mua sản phẩm"
-										class="inline-flex items-center gap-1 text-xs font-bold text-[#ee4d2d] hover:text-[#d73211] bg-orange-50 hover:bg-orange-100 px-2.5 py-1.5 rounded-lg transition-colors"
-									>
-										<svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor">
-											<path d="M19.5 7.5h-2.25V6.75C17.25 3.85 14.9 1.5 12 1.5S6.75 3.85 6.75 6.75v.75H4.5C3.67 7.5 3 8.17 3 9v11c0 1.65 1.35 3 3 3h12c1.65 0 3-1.35 3-3V9c0-.83-.67-1.5-1.5-1.5zm-11.25-.75C8.25 4.68 9.93 3 12 3s3.75 1.68 3.75 3.75v.75h-7.5v-.75zM19.5 20c0 .83-.67 1.5-1.5 1.5H6c-.83 0-1.5-.67-1.5-1.5V9h2.25v2.25c0 .41.34.75.75.75s.75-.34.75-.75V9h7.5v2.25c0 .41.34.75.75.75s.75-.34.75-.75V9h2.25v11z"/>
-										</svg>
-										<span>Mua ngay</span>
-									</a>
-								)}
-								<a
-									href={productUrl}
-									class="inline-flex items-center gap-1 text-sm font-bold text-[#b45309] hover:underline"
-								>
-									<span>Chi tiết</span>
-									<svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-										<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-									</svg>
-								</a>
-							</div>
-						</div>
-					</div>
-				</article>
-			);
-		})}
+		{sortedProducts.map((product) => (
+			<ProductCard {product} />
+		))}
 	</div>
 
 	<!-- Empty state if no products match filter -->

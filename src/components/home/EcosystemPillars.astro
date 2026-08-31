@@ -1,0 +1,66 @@
+---
+const ecosystemServices = [
+	{
+		number: '01',
+		title: 'Quà tặng văn hóa VIP',
+		enTitle: 'VIP Cultural Gifts',
+		desc: 'Bộ quà tặng may đo kết hợp hộp gỗ thủ công mỹ nghệ, sơn mài tinh xảo và thức uống bản địa thượng hạng — hoàn hảo cho ngoại giao và các sự kiện tầm cỡ.',
+		tags: ['Sơn mài Hạ Thái', 'Hộp gỗ khắc', 'Khảm xà cừ', 'Quà ngoại giao'],
+	},
+	{
+		number: '02',
+		title: 'Nội thất & Décor kiến trúc',
+		enTitle: 'Architectural Deco',
+		desc: 'Đưa chất liệu bản địa (mây, tre, gỗ tự nhiên, gốm thủ công) vào không gian nội thất đương đại (F&B, khách sạn nghỉ dưỡng, văn phòng cao cấp) tạo điểm nhấn văn hóa sâu sắc.',
+		tags: ['F&B & Resort', 'Mây tre đan', 'Gốm Bát Tràng', 'Không gian xanh'],
+	},
+	{
+		number: '03',
+		title: 'Quà tặng du lịch & thương mại',
+		enTitle: 'Tourism & Commercial Gifts',
+		desc: 'Linh vật thủ công mang đậm bản sắc Việt, bộ quà tặng văn phòng thân thiện môi trường (sổ tay, bút gỗ, túi tote in logo) cho các chiến dịch quảng bá thương hiệu quy mô.',
+		tags: [
+			'Eco-friendly',
+			'Marketing Kit',
+			'Linh vật văn hóa',
+			'Tùy biến Logo',
+		],
+	},
+];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="ecosystem-pillars">
+	{ecosystemServices.map((service) => (
+		<div class="pillar-card group relative bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200/80 hover:border-[#b45309]/50 transition-colors flex flex-col justify-between space-y-6 will-change-transform cursor-pointer">
+			<div class="space-y-4">
+				<div class="flex items-center justify-between">
+					<span class="text-3xl font-serif font-bold text-[#b45309]/70 group-hover:text-[#b45309] transition-colors">
+						{service.number}
+					</span>
+					<span class="text-xs font-mono tracking-wider text-stone-400 uppercase">
+						{service.enTitle}
+					</span>
+				</div>
+
+				<h3
+					class="text-xl sm:text-2xl font-serif font-bold text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
+					style="font-family: var(--font-serif-heading), Georgia, serif;"
+				>
+					{service.title}
+				</h3>
+
+				<p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+					{service.desc}
+				</p>
+			</div>
+
+			<div class="pt-4 border-t border-stone-200/60 flex flex-wrap gap-1.5">
+				{service.tags.map((tag) => (
+					<span class="px-2.5 py-1 bg-white border border-stone-200 text-stone-600 text-xs rounded-lg font-medium">
+						{tag}
+					</span>
+				))}
+			</div>
+		</div>
+	))}
+</div>
