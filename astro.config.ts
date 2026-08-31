@@ -19,7 +19,7 @@ export default defineConfig({
 		}),
 	],
 	i18n: {
-		locales: ['vi'],
+		locales: ['vi', 'en'],
 		defaultLocale: 'vi',
 		routing: {
 			prefixDefaultLocale: false,

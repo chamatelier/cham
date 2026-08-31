@@ -1,5 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations } from '@/i18n';
 
 interface Props {
 	locale: string;
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { locale, currentPath } = Astro.props;
+const t = useTranslations(locale);
 
 const isActive = (path: string) => {
 	const currentPathArray = currentPath.split('/').filter((p) => p.trim());
@@ -16,37 +18,37 @@ const isActive = (path: string) => {
 
 const navItems = [
 	{
-		label: 'Trang chủ',
+		label: t.nav.home,
 		href: getRelativeLocaleUrl(locale, ''),
 		active: currentPath === '/' || currentPath === '',
 	},
 	{
-		label: 'Giới thiệu',
+		label: t.nav.about,
 		href: getRelativeLocaleUrl(locale, 'about'),
 		active: isActive('/about'),
 	},
 	{
-		label: 'Sản phẩm',
+		label: t.nav.products,
 		href: getRelativeLocaleUrl(locale, 'products'),
 		active: isActive('/products'),
 	},
 	{
-		label: 'Dự án',
+		label: t.nav.projects,
 		href: getRelativeLocaleUrl(locale, 'projects'),
 		active: isActive('/projects'),
 	},
 	{
-		label: 'Đối tác',
+		label: locale === 'vi' ? 'Đối tác' : 'Partners',
 		href: getRelativeLocaleUrl(locale, '') + '#customers',
 		active: false,
 	},
 	{
-		label: 'Tài liệu & Tin tức',
+		label: t.nav.posts,
 		href: getRelativeLocaleUrl(locale, 'news'),
 		active: isActive('/news'),
 	},
 	{
-		label: 'Liên hệ',
+		label: t.nav.contact,
 		href: getRelativeLocaleUrl(locale, 'contact'),
 		active: isActive('/contact'),
 	},

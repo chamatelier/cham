@@ -4,12 +4,15 @@ import IconMenuDeep from '@/assets/icons/IconMenuDeep.svg';
 import IconX from '@/assets/icons/IconX.svg';
 import BrandLogo from './BrandLogo.astro';
 import NavMenu from './NavMenu.astro';
+import LanguagePicker from './LanguagePicker.astro';
 import config from '@/config';
 import { stripBase, stripLocale } from '@/utils/withBase';
+import { useTranslations } from '@/i18n';
 
 const { features } = config;
 
 const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
 
 // Strip the base prefix so isActive comparisons work regardless of deploy subdirectory.
 const relativePath = stripBase(Astro.url.pathname);
@@ -32,7 +35,7 @@ const isActive = (path: string) => {
 	href="#main-content"
 	class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4"
 >
-	Chuyển đến nội dung chính
+	{t.a11y.skipToContent}
 </a>
 
 <header
@@ -56,7 +59,7 @@ const isActive = (path: string) => {
 						: "text-stone-600 hover:text-stone-950"
 				]}
 			>
-				Trang chủ
+				{t.nav.home}
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "about")}
@@ -67,7 +70,7 @@ const isActive = (path: string) => {
 						: "text-stone-600 hover:text-stone-950"
 				]}
 			>
-				Giới thiệu
+				{t.nav.about}
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "products")}
@@ -78,13 +81,13 @@ const isActive = (path: string) => {
 						: "text-stone-600 hover:text-stone-950"
 				]}
 			>
-				Sản phẩm
+				{t.nav.products}
 			</a>
 			<a
 				href={`${getRelativeLocaleUrl(locale, "")}#services-section`}
 				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
 			>
-				Dịch vụ
+				{t.nav.services}
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "news")}
@@ -95,7 +98,7 @@ const isActive = (path: string) => {
 						: "text-stone-600 hover:text-stone-950"
 				]}
 			>
-				Bài viết
+				{t.nav.posts}
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "policy")}
@@ -106,32 +109,36 @@ const isActive = (path: string) => {
 						: "text-stone-600 hover:text-stone-950"
 				]}
 			>
-				Chính sách
+				{t.nav.policy}
 			</a>
 			<a
 				href={getRelativeLocaleUrl(locale, "contact")}
 				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
 			>
-				Liên hệ
+				{t.nav.contact}
 			</a>
 		</nav>
 
-		<!-- Right: Status / Actions -->
+		<!-- Right: Status / Actions / Language Switcher -->
 		<div class="flex items-center gap-3 sm:gap-4">
 			<!-- Live Indicator Badge -->
 			<div
-				class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-50 border border-stone-200/80 text-xs font-serif font-medium text-stone-700"
+				class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-50 border border-stone-200/80 text-xs font-serif font-medium text-stone-700"
 			>
 				<span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
-				<span class="text-stone-500">Hà Nội:</span>
-				<span class="font-bold text-stone-900">Sẵn sàng phục vụ</span>
+				<span class="text-stone-500">{t.header.locationStatus}</span>
+				<span class="font-bold text-stone-900">{t.header.readyToServe}</span>
 			</div>
+
+			<!-- Language Switcher Component -->
+			<LanguagePicker locale={locale} />
 
 			<!-- Mobile Menu Button -->
 			<button
 				id="menu-btn"
+				type="button"
 				class="p-2 -mr-2 text-stone-700 hover:text-stone-950 md:hidden focus:outline-none cursor-pointer rounded-lg hover:bg-stone-100"
-				aria-label="Mở menu điều hướng"
+				aria-label={t.header.openMenu}
 				aria-expanded="false"
 			>
 				<IconMenuDeep class="size-6 block" id="menu-icon-open" />
@@ -147,43 +154,48 @@ const isActive = (path: string) => {
 		<a
 			href={getRelativeLocaleUrl(locale, "")}
 			class="block py-1 font-bold text-stone-900"
-			>Trang chủ</a
+			>{t.nav.home}</a
 		>
 		<a
 			href={getRelativeLocaleUrl(locale, "about")}
 			class="block py-1 text-stone-600"
-			>Giới thiệu</a
+			>{t.nav.about}</a
 		>
 		<a
 			href={getRelativeLocaleUrl(locale, "products")}
 			class="block py-1 text-stone-600"
-			>Sản phẩm</a
+			>{t.nav.products}</a
 		>
 		<a
 			href={`${getRelativeLocaleUrl(locale, "")}#services-section`}
 			class="block py-1 text-stone-600"
-			>Dịch vụ</a
+			>{t.nav.services}</a
 		>
 		<a
 			href={getRelativeLocaleUrl(locale, "news")}
 			class="block py-1 text-stone-600"
-			>Bài viết</a
+			>{t.nav.posts}</a
 		>
 		<a
 			href={getRelativeLocaleUrl(locale, "policy")}
 			class="block py-1 text-stone-600"
-			>Chính sách</a
+			>{t.nav.policy}</a
 		>
 		<a
 			href={getRelativeLocaleUrl(locale, "contact")}
 			class="block py-1 text-stone-600"
-			>Liên hệ</a
+			>{t.nav.contact}</a
 		>
 		<div
-			class="flex items-center gap-1.5 font-semibold text-red-600 pt-2 border-t border-stone-100"
+			class="flex items-center justify-between pt-3 border-t border-stone-100"
 		>
-			<span class="size-2 rounded-full bg-red-600"></span>
-			<span>Live</span>
+			<div
+				class="flex items-center gap-1.5 font-semibold text-emerald-600 text-xs"
+			>
+				<span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+				<span>{t.header.readyToServe}</span>
+			</div>
+			<LanguagePicker locale={locale} />
 		</div>
 	</div>
 </header>
@@ -204,53 +216,128 @@ function setupHeaderAnimations() {
 	if (sealParts.length === 4) {
 		animate(
 			sealParts[0],
-			{ transform: ['translate(-4px, -4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
-			{ duration: 0.6, easing: spring({ stiffness: 300, damping: 20 }) }
+			{
+				transform: [
+					'translate(-4px, -4px) scale(0.85)',
+					'translate(0px, 0px) scale(1)',
+				],
+				opacity: [0.3, 1],
+			},
+			{ duration: 0.6, easing: spring({ stiffness: 300, damping: 20 }) },
 		);
 		animate(
 			sealParts[1],
-			{ transform: ['translate(4px, -4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
-			{ duration: 0.6, delay: 0.05, easing: spring({ stiffness: 300, damping: 20 }) }
+			{
+				transform: [
+					'translate(4px, -4px) scale(0.85)',
+					'translate(0px, 0px) scale(1)',
+				],
+				opacity: [0.3, 1],
+			},
+			{
+				duration: 0.6,
+				delay: 0.05,
+				easing: spring({ stiffness: 300, damping: 20 }),
+			},
 		);
 		animate(
 			sealParts[2],
-			{ transform: ['translate(-4px, 4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
-			{ duration: 0.6, delay: 0.1, easing: spring({ stiffness: 300, damping: 20 }) }
+			{
+				transform: [
+					'translate(-4px, 4px) scale(0.85)',
+					'translate(0px, 0px) scale(1)',
+				],
+				opacity: [0.3, 1],
+			},
+			{
+				duration: 0.6,
+				delay: 0.1,
+				easing: spring({ stiffness: 300, damping: 20 }),
+			},
 		);
 		animate(
 			sealParts[3],
-			{ transform: ['translate(4px, 4px) scale(0.85)', 'translate(0px, 0px) scale(1)'], opacity: [0.3, 1] },
-			{ duration: 0.6, delay: 0.15, easing: spring({ stiffness: 300, damping: 20 }) }
+			{
+				transform: [
+					'translate(4px, 4px) scale(0.85)',
+					'translate(0px, 0px) scale(1)',
+				],
+				opacity: [0.3, 1],
+			},
+			{
+				duration: 0.6,
+				delay: 0.15,
+				easing: spring({ stiffness: 300, damping: 20 }),
+			},
 		);
 	}
 
 	// Dynamic interactive hover: The 4 seal quadrants spring outward playfully then lock back together
 	brandLogo.addEventListener('mouseenter', () => {
 		if (sealParts.length === 4) {
-			animate(sealParts[0], { transform: 'translate(-3px, -3px) rotate(-4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
-			animate(sealParts[1], { transform: 'translate(3px, -3px) rotate(4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
-			animate(sealParts[2], { transform: 'translate(-3px, 3px) rotate(4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
-			animate(sealParts[3], { transform: 'translate(3px, 3px) rotate(-4deg)' }, { duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) });
+			animate(
+				sealParts[0],
+				{ transform: 'translate(-3px, -3px) rotate(-4deg)' },
+				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+			);
+			animate(
+				sealParts[1],
+				{ transform: 'translate(3px, -3px) rotate(4deg)' },
+				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+			);
+			animate(
+				sealParts[2],
+				{ transform: 'translate(-3px, 3px) rotate(4deg)' },
+				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+			);
+			animate(
+				sealParts[3],
+				{ transform: 'translate(3px, 3px) rotate(-4deg)' },
+				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+			);
 		}
 		if (brandName) {
-			animate(brandName, { transform: ['scale(1)', 'scale(1.06)', 'scale(1.03)'], color: '#78350f' }, { duration: 0.35, easing: spring({ stiffness: 400, damping: 15 }) });
+			animate(
+				brandName,
+				{
+					transform: ['scale(1)', 'scale(1.06)', 'scale(1.03)'],
+					color: '#78350f',
+				},
+				{ duration: 0.35, easing: spring({ stiffness: 400, damping: 15 }) },
+			);
 		}
 		if (brandSubtext) {
-			animate(brandSubtext, { transform: 'translateX(2px)', opacity: [0.7, 1] }, { duration: 0.3 });
+			animate(
+				brandSubtext,
+				{ transform: 'translateX(2px)', opacity: [0.7, 1] },
+				{ duration: 0.3 },
+			);
 		}
 	});
 
 	brandLogo.addEventListener('mouseleave', () => {
 		if (sealParts.length === 4) {
 			sealParts.forEach((part) => {
-				animate(part, { transform: 'translate(0px, 0px) rotate(0deg)' }, { duration: 0.35, easing: spring({ stiffness: 350, damping: 22 }) });
+				animate(
+					part,
+					{ transform: 'translate(0px, 0px) rotate(0deg)' },
+					{ duration: 0.35, easing: spring({ stiffness: 350, damping: 22 }) },
+				);
 			});
 		}
 		if (brandName) {
-			animate(brandName, { transform: 'scale(1)', color: '#1c1917' }, { duration: 0.3 });
+			animate(
+				brandName,
+				{ transform: 'scale(1)', color: '#1c1917' },
+				{ duration: 0.3 },
+			);
 		}
 		if (brandSubtext) {
-			animate(brandSubtext, { transform: 'translateX(0px)' }, { duration: 0.3 });
+			animate(
+				brandSubtext,
+				{ transform: 'translateX(0px)' },
+				{ duration: 0.3 },
+			);
 		}
 	});
 
@@ -263,20 +350,29 @@ function setupHeaderAnimations() {
 			const clickY = mouseEvent.clientY - rect.top;
 
 			const ripple = document.createElement('div');
-			ripple.className = 'absolute rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 bg-amber-400/40 border border-amber-300/80 shadow-[0_0_12px_rgba(245,158,11,0.6)]';
+			ripple.className =
+				'absolute rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 bg-amber-400/40 border border-amber-300/80 shadow-[0_0_12px_rgba(245,158,11,0.6)]';
 			ripple.style.left = `${clickX}px`;
 			ripple.style.top = `${clickY}px`;
 			ripple.style.width = '8px';
 			ripple.style.height = '8px';
 			rippleContainer.appendChild(ripple);
 
-			animate(ripple, { scale: [1, 8], opacity: [1, 0] }, { duration: 0.55, easing: 'ease-out' }).then(() => {
+			animate(
+				ripple,
+				{ scale: [1, 8], opacity: [1, 0] },
+				{ duration: 0.55, easing: 'ease-out' },
+			).then(() => {
 				ripple.remove();
 			});
 		}
 
 		// Elastic stamp press animation
-		animate(brandLogo, { scale: [1, 0.94, 1.03, 1] }, { duration: 0.4, easing: spring({ stiffness: 550, damping: 16 }) });
+		animate(
+			brandLogo,
+			{ scale: [1, 0.94, 1.03, 1] },
+			{ duration: 0.4, easing: spring({ stiffness: 550, damping: 16 }) },
+		);
 	});
 }
 

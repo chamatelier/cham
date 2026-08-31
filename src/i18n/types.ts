@@ -6,6 +6,17 @@ export interface UIStrings {
 		about: string;
 		archives: string;
 		search: string;
+		products: string;
+		services: string;
+		projects: string;
+		policy: string;
+		contact: string;
+	};
+	header: {
+		locationStatus: string;
+		readyToServe: string;
+		openMenu: string;
+		closeMenu: string;
 	};
 	post: {
 		publishedAt: string;
@@ -30,10 +41,24 @@ export interface UIStrings {
 		featured: string;
 		recentPosts: string;
 		allPosts: string;
+		tagline: string;
+		heroTitle1: string;
+		heroTitle2: string;
+		heroDesc: string;
+		exploreCollection: string;
+		contactConsult: string;
 	};
 	footer: {
+		brandTagline: string;
+		brandMotto: string;
+		servicesTitle: string;
+		contactTitle: string;
+		address: string;
 		copyright: string;
 		allRightsReserved: string;
+		returnPolicy: string;
+		heritageStory: string;
+		partnerTerms: string;
 	};
 	pages: {
 		tagTitle: string;
@@ -50,6 +75,15 @@ export interface UIStrings {
 
 		searchTitle: string;
 		searchDesc: string;
+
+		productsTitle: string;
+		productsDesc: string;
+
+		contactTitle: string;
+		contactDesc: string;
+
+		aboutTitle: string;
+		aboutDesc: string;
 	};
 	a11y: {
 		skipToContent: string;
@@ -60,6 +94,7 @@ export interface UIStrings {
 		noResults: string;
 		goToPreviousPage: string;
 		goToNextPage: string;
+		languagePicker: string;
 	};
 	notFound: {
 		title: string;

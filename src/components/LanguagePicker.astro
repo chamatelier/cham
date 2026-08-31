@@ -1,0 +1,62 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { stripBase, stripLocale } from '@/utils/withBase';
+
+interface Props {
+	locale?: string;
+	class?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi', class: className } = Astro.props;
+
+// Calculate the corresponding URL in the other language for seamless switching
+const relativePath = stripBase(Astro.url.pathname);
+const pathWithoutTrailingSlash =
+	relativePath.endsWith('/') && relativePath !== '/'
+		? relativePath.slice(0, -1)
+		: relativePath;
+
+// Current logical subpath (e.g. "about", "products", "news/...")
+const currentSubpath = stripLocale(pathWithoutTrailingSlash, locale).replace(
+	/^\/+/,
+	'',
+);
+
+const viUrl = getRelativeLocaleUrl('vi', currentSubpath);
+const enUrl = getRelativeLocaleUrl('en', currentSubpath);
+---
+
+<div
+	class:list={[
+		"inline-flex items-center p-0.5 rounded-full bg-stone-100/90 border border-stone-200/90 text-xs font-serif shadow-xs",
+		className
+	]}
+	aria-label="Language selector"
+>
+	<a
+		href={viUrl}
+		class:list={[
+			"px-2.5 py-1 rounded-full font-medium transition-all duration-200",
+			locale === "vi"
+				? "bg-white text-stone-900 font-bold shadow-xs border border-stone-200/60"
+				: "text-stone-500 hover:text-stone-900"
+		]}
+		aria-current={locale === "vi" ? "page" : undefined}
+		title="Tiếng Việt"
+	>
+		VI
+	</a>
+	<a
+		href={enUrl}
+		class:list={[
+			"px-2.5 py-1 rounded-full font-medium transition-all duration-200",
+			locale === "en"
+				? "bg-white text-stone-900 font-bold shadow-xs border border-stone-200/60"
+				: "text-stone-500 hover:text-stone-900"
+		]}
+		aria-current={locale === "en" ? "page" : undefined}
+		title="English"
+	>
+		EN
+	</a>
+</div>
