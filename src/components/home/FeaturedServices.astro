@@ -4,7 +4,12 @@ import FeaturedProductsShowcase from './FeaturedProductsShowcase.astro';
 import TestimonialsSection from './TestimonialsSection.astro';
 import ServicesTrustBanner from './ServicesTrustBanner.astro';
 
-const locale = Astro.currentLocale ?? 'vi';
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const isEn = locale === 'en';
 ---
 
 <!-- Comprehensive Ecosystem Services Section -->
@@ -20,31 +25,32 @@ const locale = Astro.currentLocale ?? 'vi';
 			<span
 				class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 			>
-				HỆ SINH THÁI TOÀN DIỆN
+				{isEn ? "COMPREHENSIVE ECOSYSTEM" : "HỆ SINH THÁI TOÀN DIỆN"}
 			</span>
 			<h2
 				class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				Giao lộ giữa Sáng tạo Hiện đại & Xưởng Thủ công Tinh hoa
+				{isEn ? "The Intersection of Modern Creativity & Master Craft Ateliers" : "Giao lộ giữa Sáng tạo Hiện đại & Xưởng Thủ công Tinh hoa"}
 			</h2>
 			<p class="text-stone-600 text-base sm:text-lg">
-				Vận hành tại điểm giao thoa giữa Creative Agency và Xưởng chế tác Thủ
-				công cao cấp, Chạm Atelier mang đến giải pháp trọn gói A-Z cho doanh
-				nghiệp.
+				{isEn 
+					? "Operating at the intersection of a Creative Agency and Master Craft Workshops, Chạm Atelier delivers turnkey A-Z solutions for enterprises."
+					: "Vận hành tại điểm giao thoa giữa Creative Agency và Xưởng chế tác Thủ công cao cấp, Chạm Atelier mang đến giải pháp trọn gói A-Z cho doanh nghiệp."
+				}
 			</p>
 		</div>
 
 		<!-- 3 Main Pillars -->
-		<EcosystemPillars />
+		<EcosystemPillars locale={locale} />
 
 		<!-- Product System Showcase -->
 		<FeaturedProductsShowcase locale={locale} />
 
 		<!-- Customer Testimonials Section -->
-		<TestimonialsSection />
+		<TestimonialsSection locale={locale} />
 	</div>
 </section>
 
 <!-- Services Trust Banner -->
-<ServicesTrustBanner />
+<ServicesTrustBanner locale={locale} />

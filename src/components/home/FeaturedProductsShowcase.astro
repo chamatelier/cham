@@ -6,8 +6,9 @@ interface Props {
 }
 
 const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const isEn = locale === 'en';
 
-const productCollections = [
+const productCollectionsVi = [
 	{
 		id: 'lacquer-craft',
 		title: 'Charm - Lacquer (Sơn Mài)',
@@ -45,6 +46,47 @@ const productCollections = [
 		badge: 'New',
 	},
 ];
+
+const productCollectionsEn = [
+	{
+		id: 'lacquer-craft',
+		title: 'Charm - Lacquer Box',
+		salePrice: '1,850,000₫',
+		category: 'VIP CULTURAL GIFTS',
+		image: '/images/cham/cham_lacquer_box.webp',
+		alt: 'Luxury handcrafted mother-of-pearl lacquer box',
+		badge: 'Bespoke',
+	},
+	{
+		id: 'bat-trang-tea',
+		title: 'Bat Trang Rustic Ceramic Tea Set',
+		salePrice: '890,000₫',
+		category: 'WOODEN & CERAMIC DECOR',
+		image: '/images/cham/cham_bat_trang_ceramic.webp',
+		alt: 'Bat Trang glazed rustic tea set',
+		badge: 'Handmade',
+	},
+	{
+		id: 'phu-vinh-basket',
+		title: 'Phu Vinh Bamboo Weave Basket',
+		salePrice: '650,000₫',
+		category: 'ARCHITECTURAL DECO',
+		image: '/images/cham/basket_hero_card1.webp',
+		alt: 'Handwoven artisanal bamboo basket',
+		badge: 'Eco-friendly',
+	},
+	{
+		id: 'decor-stool',
+		title: 'Duyen Thai Wooden Folding Stool TB01',
+		salePrice: '1,300,000₫',
+		category: 'WOODEN DECOR',
+		image: '/images/cham/product_folding_stool.webp',
+		alt: 'Handcrafted natural wooden folding stool',
+		badge: 'New',
+	},
+];
+
+const productCollections = isEn ? productCollectionsEn : productCollectionsVi;
 ---
 
 <div
@@ -58,20 +100,20 @@ const productCollections = [
 			<span
 				class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 			>
-				HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC
+				{isEn ? "3D PRODUCTS & ARTISAN SYSTEMS" : "HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC"}
 			</span>
 			<h3
 				class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 mt-1"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				Bộ sưu tập & Thiết kế đặc trưng
+				{isEn ? "Featured Collections & Signatures" : "Bộ sưu tập & Thiết kế đặc trưng"}
 			</h3>
 		</div>
 		<a
 			href={getRelativeLocaleUrl(locale, "products")}
 			class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base group"
 		>
-			<span>Xem tất cả danh mục</span>
+			<span>{isEn ? "View all catalog" : "Xem tất cả danh mục"}</span>
 			<svg
 				class="size-4 transition-transform duration-300 group-hover:translate-x-1"
 				fill="none"

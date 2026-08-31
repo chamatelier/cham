@@ -6,7 +6,66 @@ interface Step {
 	badgeColor: string;
 }
 
-const steps: Step[] = [
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const isEn = locale === 'en';
+
+const stepsVi: Step[] = [
+	{
+		number: '01',
+		title: 'Lắng nghe & Khảo sát nhu cầu',
+		description:
+			'Tiếp nhận ngân sách, thông điệp thương hiệu và chân dung người nhận để đề xuất giải pháp tối ưu nhất.',
+		badgeColor: 'bg-[#6d5b7b] text-white border-[#5a4a67]',
+	},
+	{
+		number: '02',
+		title: 'Thiết kế ý tưởng & Dựng 3D',
+		description:
+			'Trực quan hóa ý tưởng, phối màu sắc và tinh chỉnh cho đến khi đạt sự đồng thuận tuyệt đối từ đối tác.',
+		badgeColor: 'bg-[#d99b53] text-white border-[#c2843b]',
+	},
+	{
+		number: '03',
+		title: 'Làm mẫu thực tế (Mockup)',
+		description:
+			'Cho phép khách hàng trực tiếp trải nghiệm và "chạm" vào chất liệu thực trước khi ký duyệt sản xuất hàng loạt.',
+		badgeColor: 'bg-[#7a9a7a] text-white border-[#658565]',
+	},
+	{
+		number: '04',
+		title: 'Sản xuất chế tác tại xưởng',
+		description:
+			'Kiểm soát 100% tiến độ và chất liệu trực tiếp tại xưởng Chạm Atelier, không qua trung gian.',
+		badgeColor: 'bg-[#507d7c] text-white border-[#3d6968]',
+	},
+	{
+		number: '05',
+		title: 'Cá nhân hóa / In khắc Logo',
+		description:
+			'Ứng dụng in lụa, khắc laser CNC tinh xảo, in UV hiện đại hoặc ép kim chuẩn xác theo từng bề mặt vật liệu.',
+		badgeColor: 'bg-[#8c6b7b] text-white border-[#755565]',
+	},
+	{
+		number: '06',
+		title: 'Kiểm định QA/QC & Đóng gói',
+		description:
+			'Kiểm tra thủ công 100% từng chi tiết lỗi và đóng gói hộp quà nghệ thuật mang đậm dấu ấn di sản.',
+		badgeColor: 'bg-[#4b6072] text-white border-[#384d5f]',
+	},
+	{
+		number: '07',
+		title: 'Bàn giao & Bảo hành trách nhiệm',
+		description:
+			'Cam kết giao hàng đúng hẹn với chính sách bảo hành, đổi trả và thay thế tức thì nếu có bất kỳ lỗi sản xuất nào.',
+		badgeColor: 'bg-[#64748b] text-white border-[#475569]',
+	},
+];
+
+const stepsEn: Step[] = [
 	{
 		number: '01',
 		title: 'Consultation & Active Listening',
@@ -44,19 +103,21 @@ const steps: Step[] = [
 	},
 	{
 		number: '06',
-		title: 'QA/QC Inspection',
+		title: 'QA/QC Inspection & Artisanal Packaging',
 		description:
 			'Conducting 100% rigorous manual defect inspections and executing artistic, heritage-inspired packaging.',
 		badgeColor: 'bg-[#4b6072] text-white border-[#384d5f]',
 	},
 	{
 		number: '07',
-		title: 'QA/QC Inspection & Artisanal Packaging',
+		title: 'Delivery & Responsible Warranty',
 		description:
 			'Guaranteeing on-time delivery with a decisive, immediate warranty, recall, and replacement policy should any manufacturing defects arise.',
 		badgeColor: 'bg-[#64748b] text-white border-[#475569]',
 	},
 ];
+
+const steps = isEn ? stepsEn : stepsVi;
 ---
 
 <section
@@ -82,7 +143,7 @@ const steps: Step[] = [
 					VIP Cultural Gifts
 				</div>
 				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					Quà tặng ngoại giao & sự kiện bản sắc dân tộc
+					{isEn ? "Diplomatic gifts & national identity merchandise" : "Quà tặng ngoại giao & sự kiện bản sắc dân tộc"}
 				</p>
 			</div>
 			<div
@@ -92,7 +153,7 @@ const steps: Step[] = [
 					Architectural Deco
 				</div>
 				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					Vật liệu tự nhiên cho không gian kiến trúc
+					{isEn ? "Natural indigenous materials for architectural spaces" : "Vật liệu tự nhiên cho không gian kiến trúc"}
 				</p>
 			</div>
 			<div
@@ -102,7 +163,7 @@ const steps: Step[] = [
 					Charm - Lacquer
 				</div>
 				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					Nghệ thuật sơn mài & khảm trai tinh xảo
+					{isEn ? "Intricate lacquer and mother-of-pearl art" : "Nghệ thuật sơn mài & khảm trai tinh xảo"}
 				</p>
 			</div>
 			<div
@@ -112,7 +173,7 @@ const steps: Step[] = [
 					Wooden Decor
 				</div>
 				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					Chế tác gỗ thủ công mộc mạc và bền vững
+					{isEn ? "Rustic and sustainable handcrafted woodwork" : "Chế tác gỗ thủ công mộc mạc và bền vững"}
 				</p>
 			</div>
 		</div>
@@ -124,18 +185,19 @@ const steps: Step[] = [
 				<span
 					class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 				>
-					QUY TRÌNH CHUẨN MỰC & TRÁCH NHIỆM
+					{isEn ? "STANDARDIZED & RESPONSIBLE PROCESS" : "QUY TRÌNH CHUẨN MỰC & TRÁCH NHIỆM"}
 				</span>
 				<h2
 					class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-tight"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					7-Step Responsible Production & Quality Control Process
+					{isEn ? "7-Step Responsible Production & Quality Control Process" : "Quy trình 7 Bước Sản xuất Trách nhiệm & Kiểm soát Chất lượng"}
 				</h2>
 				<p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-					Kiểm soát chất lượng nghiêm ngặt từ khâu tiếp nhận ý tưởng đến khi
-					thành phẩm trao tận tay đối tác với cam kết bảo hành và trách nhiệm
-					trọn vẹn.
+					{isEn 
+						? "Rigorous quality control from concept ideation to delivery into client hands, backed by our decisive warranty and full accountability."
+						: "Kiểm soát chất lượng nghiêm ngặt từ khâu tiếp nhận ý tưởng đến khi thành phẩm trao tận tay đối tác với cam kết bảo hành và trách nhiệm trọn vẹn."
+					}
 				</p>
 			</div>
 

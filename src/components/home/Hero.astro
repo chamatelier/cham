@@ -4,7 +4,11 @@ import HeroGalleryLeft from './HeroGalleryLeft.astro';
 import HeroCenterContent from './HeroCenterContent.astro';
 import HeroGalleryRight from './HeroGalleryRight.astro';
 
-const locale = Astro.currentLocale ?? 'vi';
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 ---
 
 <section

@@ -2,7 +2,12 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import CraftVillagesNetwork from './CraftVillagesNetwork.astro';
 
-const locale = Astro.currentLocale ?? 'vi';
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const isEn = locale === 'en';
 ---
 
 <!-- Story & Craft Village Capacity Section -->
@@ -19,7 +24,7 @@ const locale = Astro.currentLocale ?? 'vi';
 				>
 					<img
 						src="/images/cham/story_bathroom_basket.webp"
-						alt="Không gian sống giao thoa di sản dân tộc và thiết kế đương đại"
+						alt={isEn ? "Living space where national heritage meets contemporary design" : "Không gian sống giao thoa di sản dân tộc và thiết kế đương đại"}
 						class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
 						loading="lazy"
 					/>
@@ -32,19 +37,20 @@ const locale = Astro.currentLocale ?? 'vi';
 					<span
 						class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 					>
-						CÂU CHUYỆN CỦA CHÚNG TÔI
+						{isEn ? "OUR STORY" : "CÂU CHUYỆN CỦA CHÚNG TÔI"}
 					</span>
 					<h2
 						class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
 						style="font-family: var(--font-serif-heading), Georgia, serif;"
 					>
-						Gìn giữ hồn cốt di sản trong nhịp sống đương đại
+						{isEn ? "Preserving the Soul of Heritage in Contemporary Life" : "Gìn giữ hồn cốt di sản trong nhịp sống đương đại"}
 					</h2>
 					<p class="text-stone-600 text-base sm:text-lg leading-relaxed pt-2">
-						Xuất phát từ tình yêu nồng nàn với di sản văn hóa dân tộc và tư duy
-						thiết kế hiện đại, <strong>Chạm Atelier</strong> là đơn vị tiên
-						phong kiến tạo giải pháp toàn diện: thiết kế sáng tạo, in ấn cao
-						cấp, quà tặng văn hóa và sản phẩm thủ công decor nghệ thuật.
+						{isEn ? (
+							<>Born from an ardent passion for traditional cultural heritage and modern design thinking, <strong>Chạm Atelier</strong> is a pioneer in creating comprehensive solutions: creative design, luxury printing, cultural gifts, and artisanal decor products.</>
+						) : (
+							<>Xuất phát từ tình yêu nồng nàn với di sản văn hóa dân tộc và tư duy thiết kế hiện đại, <strong>Chạm Atelier</strong> là đơn vị tiên phong kiến tạo giải pháp toàn diện: thiết kế sáng tạo, in ấn cao cấp, quà tặng văn hóa và sản phẩm thủ công decor nghệ thuật.</>
+						)}
 					</p>
 				</div>
 
@@ -60,7 +66,7 @@ const locale = Astro.currentLocale ?? 'vi';
 							1,000+
 						</div>
 						<div class="text-sm sm:text-base font-medium text-stone-600">
-							Khách hàng tin chọn
+							{isEn ? "Trusted Clients" : "Khách hàng tin chọn"}
 						</div>
 					</div>
 
@@ -72,7 +78,7 @@ const locale = Astro.currentLocale ?? 'vi';
 							100 %
 						</div>
 						<div class="text-sm sm:text-base font-medium text-stone-600">
-							Thủ công tinh hoa Việt
+							{isEn ? "Vietnamese Master Craft" : "Thủ công tinh hoa Việt"}
 						</div>
 					</div>
 				</div>
@@ -83,7 +89,7 @@ const locale = Astro.currentLocale ?? 'vi';
 						href={getRelativeLocaleUrl(locale, "about")}
 						class="about-cta-btn inline-flex items-center gap-2 px-7 py-2.5 rounded-full border border-stone-800 text-stone-900 font-medium text-sm hover:bg-stone-900 hover:text-white transition-colors duration-300 group cursor-pointer shadow-xs"
 					>
-						<span>Về Chạm Atelier</span>
+						<span>{isEn ? "About Chạm Atelier" : "Về Chạm Atelier"}</span>
 						<svg
 							class="size-4 transition-transform duration-300 group-hover:translate-x-1"
 							fill="none"
@@ -103,7 +109,7 @@ const locale = Astro.currentLocale ?? 'vi';
 		</div>
 
 		<!-- Production Capacity: Network of Craft Villages -->
-		<CraftVillagesNetwork />
+		<CraftVillagesNetwork locale={locale} />
 
 		<!-- Brand Philosophy & Mission Quote Section -->
 		<div
@@ -114,8 +120,10 @@ const locale = Astro.currentLocale ?? 'vi';
 				class="quote-text text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-snug px-4 will-change-transform"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				"Nơi mỗi cái 'Chạm' là một dấu 'Ấn', và mỗi món quà trở thành câu chuyện
-				tự hào về nguồn cội."
+				{isEn 
+					? `"Where every 'Touch' is a lasting 'Impression', and every gift tells a proud story of our origins."`
+					: `"Nơi mỗi cái 'Chạm' là một dấu 'Ấn', và mỗi món quà trở thành câu chuyện tự hào về nguồn cội."`
+				}
 			</blockquote>
 
 			<!-- Signature & Title -->

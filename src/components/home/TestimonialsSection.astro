@@ -1,5 +1,12 @@
 ---
-const testimonials = [
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const isEn = locale === 'en';
+
+const testimonialsVi = [
 	{
 		client: 'Mầm Distillery',
 		quote:
@@ -16,6 +23,26 @@ const testimonials = [
 			'Hơn +1,000 sản phẩm Décor nội thất được chuyển giao tới tay hàng ngàn khách hàng với thiết kế ấn tượng và phản hồi vô cùng tích cực về độ hoàn thiện.',
 	},
 ];
+
+const testimonialsEn = [
+	{
+		client: 'Mầm Distillery',
+		quote:
+			"A trusted strategic partner bringing authentic Vietnamese heritage spirit to life with prestigious collections including 'Golden Land', 'Divine Chronicles', and 'Viet Heritage Veins'.",
+	},
+	{
+		client: 'Vinacontrol & Upgrade',
+		quote:
+			"Selected Chạm Atelier to craft the bespoke 'Five Sacred Hues' gift collection, celebrating the multidimensional beauty of Vietnamese culture during high-level diplomatic receptions.",
+	},
+	{
+		client: 'Urban Home',
+		quote:
+			"Over +1,000 architectural and interior decor pieces delivered to thousands of clients with striking aesthetics and overwhelmingly positive reception on finishing quality.",
+	},
+];
+
+const testimonials = isEn ? testimonialsEn : testimonialsVi;
 ---
 
 <div
@@ -28,7 +55,7 @@ const testimonials = [
 		<span
 			class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 		>
-			WHAT CUSTOMERS SAY ABOUT US
+			{isEn ? "WHAT CUSTOMERS SAY ABOUT US" : "ĐỐI TÁC NÓI VỀ CHÚNG TÔI"}
 		</span>
 		<h3
 			class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900"
@@ -53,7 +80,7 @@ const testimonials = [
 							{t.client}
 						</div>
 						<div class="text-xs text-[#b45309] font-medium mt-0.5">
-							Strategic Partner
+							{isEn ? "Strategic Partner" : "Đối tác Chiến lược"}
 						</div>
 					</div>
 					<div class="w-8 h-8 rounded-full bg-[#b45309]/10 flex items-center justify-center text-[#b45309]">

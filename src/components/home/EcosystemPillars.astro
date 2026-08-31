@@ -1,5 +1,12 @@
 ---
-const ecosystemServices = [
+interface Props {
+	locale?: string;
+}
+
+const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const isEn = locale === 'en';
+
+const ecosystemServicesVi = [
 	{
 		number: '01',
 		title: 'Quà tặng văn hóa VIP',
@@ -27,6 +34,37 @@ const ecosystemServices = [
 		],
 	},
 ];
+
+const ecosystemServicesEn = [
+	{
+		number: '01',
+		title: 'VIP Cultural Gifts',
+		enTitle: 'VIP Cultural Gifts',
+		desc: 'Bespoke gift sets combining fine handcrafted wooden boxes, intricate lacquerware, and premium indigenous delicacies — ideal for diplomacy and high-level corporate events.',
+		tags: ['Ha Thai Lacquer', 'Engraved Wooden Box', 'Mother of Pearl', 'Diplomatic Gifts'],
+	},
+	{
+		number: '02',
+		title: 'Architectural & Interior Deco',
+		enTitle: 'Architectural Deco',
+		desc: 'Integrating indigenous materials (bamboo, natural timber, artisanal ceramics) into contemporary spaces (hospitality, resorts, luxury offices) creating a deep cultural presence.',
+		tags: ['Hospitality & Resorts', 'Bamboo Weave', 'Bat Trang Pottery', 'Green Spaces'],
+	},
+	{
+		number: '03',
+		title: 'Tourism & Commercial Gifts',
+		enTitle: 'Tourism & Commercial Gifts',
+		desc: 'Handmade cultural mascots, eco-friendly executive merchandise (notebooks, wooden pens, custom-branded tote bags) tailored for large-scale corporate branding campaigns.',
+		tags: [
+			'Eco-friendly',
+			'Marketing Kits',
+			'Cultural Mascots',
+			'Custom Branding',
+		],
+	},
+];
+
+const ecosystemServices = isEn ? ecosystemServicesEn : ecosystemServicesVi;
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="ecosystem-pillars">
