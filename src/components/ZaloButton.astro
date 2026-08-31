@@ -1,9 +1,5 @@
 ---
-interface Props {
-	phoneNumber?: string;
-}
-
-const { phoneNumber = '0948951333' } = Astro.props;
+const phoneNumber = '0838340904';
 const zaloUrl = `https://zalo.me/${phoneNumber}`;
 const phoneUrl = `tel:${phoneNumber}`;
 ---
@@ -47,7 +43,7 @@ const phoneUrl = `tel:${phoneNumber}`;
 			></div>
 
 			<div
-				class="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-[#0068FF] to-[#00B2FE] text-white shadow-lg transition-all duration-300 ease-out group-hover:scale-110 group-hover:rotate-[360deg] group-hover:shadow-[0_0_25px_rgba(0,104,255,0.6)] sm:h-14 sm:w-14"
+				class="relative flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-tr from-[#0068FF] to-[#00B2FE] text-white shadow-lg transition-all duration-300 ease-out group-hover:scale-110 group-hover:rotate-[360deg] group-hover:shadow-[0_0_25px_rgba(0,104,255,0.6)] sm:h-14 sm:w-14"
 			>
 				<svg
 					viewBox="0 0 24 24"
