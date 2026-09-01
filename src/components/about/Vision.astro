@@ -1,4 +1,8 @@
 ---
+import { useTranslations } from '@/i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
 ---
 
 <!-- Vision (Tầm nhìn) -->
@@ -19,11 +23,11 @@
 				>
 				<span
 					class="mb-2 font-mono font-semibold tracking-wider text-amber-200 uppercase"
-					>TẦM NHÌN THƯƠNG HIỆU</span
+					>{t.about.visionCardLabel}</span
 				>
 				<span
 					class="text-2xl sm:text-3xl leading-tight font-serif font-bold text-white drop-shadow-sm"
-					>Thương hiệu Quà tặng Văn hóa số 1 Việt Nam</span
+					>{t.about.visionCardTitle}</span
 				>
 			</div>
 		</div>
@@ -35,7 +39,7 @@
 				class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wider text-amber-200 uppercase shadow-sm backdrop-blur-md"
 			>
 				<span class="size-2 rounded-full bg-amber-300"></span>
-				<span>Tầm nhìn chiến lược</span>
+				<span>{t.about.visionLabel}</span>
 			</div>
 
 			<!-- Main Heading -->
@@ -43,13 +47,15 @@
 				class="text-3xl sm:text-4xl lg:text-5xl leading-tight font-serif font-bold text-white"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				Cầu nối tinh hoa di sản với đời sống đương đại
+				{t.about.visionMainTitle}
 			</h2>
 			<p class="text-lg sm:text-xl leading-relaxed font-normal text-white/90">
-				Trở thành thương hiệu quà tặng văn hóa hàng đầu Việt Nam, đưa tinh hoa di sản dân tộc hòa cùng nhịp sống hiện đại và vươn tầm quốc tế.
+				{t.about.visionDescription}
 			</p>
 			<p class="text-base sm:text-lg leading-relaxed font-light text-white/80">
-				Chạm Atelier không ngừng kết nối với các nghệ nhân bậc thầy và các làng nghề cổ truyền, tái định hình các giá trị thủ công truyền thống qua ngôn ngữ sáng tạo mang tính ứng dụng cao.
+				{locale === 'vi'
+					? 'Chạm Atelier không ngừng kết nối với các nghệ nhân bậc thầy và các làng nghề cổ truyền, tái định hình các giá trị thủ công truyền thống qua ngôn ngữ sáng tạo mang tính ứng dụng cao.'
+					: 'Chạm Atelier continuously connects with master artisans and traditional craft villages, reimagining traditional craft values through a highly creative and applied artistic language.'}
 			</p>
 		</div>
 	</div>

@@ -1,22 +1,24 @@
 ---
+import { useTranslations } from '@/i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
 ---
 
-<!-- Production Capacity & Craft Villages (Năng lực sản xuất & Làng nghề truyền thống) -->
+<!-- Production Capacity & Craft Villages -->
 <section class="bg-[#f5efe6] border-stone-200/80 border-t py-16">
 	<div class="app-layout space-y-12">
 		<div class="max-w-3xl space-y-4">
 			<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
-				NĂNG LỰC SẢN XUẤT & CHẾ TÁC
+				{t.about.orgProfileBadge}
 			</span>
 			<h3 
 				class="text-3xl sm:text-4xl font-serif font-bold text-stone-900"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				Năng lực sản xuất & Mạng lưới Làng nghề
+				{t.about.orgProfileTitle}
 			</h3>
-			<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-				Năng lực sản xuất của <strong>Chạm Atelier</strong> không chỉ nằm ở quy trình mà nằm ở đôi bàn tay của những nghệ nhân gìn giữ hồn cốt dân tộc. Chúng tôi tự hào xây dựng mạng lưới liên kết chặt chẽ với các làng nghề truyền thống trứ danh khắp đất Kinh Kỳ và vùng Bắc Bộ.
-			</p>
+			<p class="text-stone-600 text-base sm:text-lg leading-relaxed" set:html={t.about.orgProfileDesc} />
 		</div>
 
 		<!-- Craft Network Detailed Cards -->
@@ -24,49 +26,49 @@
 			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
 				<div class="flex items-center gap-3">
 					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">01</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">Sơn mài Hạ Thái</h4>
+					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft1Title}</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">Chiều sâu sắc thái của kỹ thuật sơn mài truyền thống, qua nhiều tầng lớp mài ủ công phu tạo nên bề mặt bóng sâu độc bản.</p>
+				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft1Desc}</p>
 			</div>
 
 			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
 				<div class="flex items-center gap-3">
 					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">02</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">Khảm trai Chuôn Ngọ</h4>
+					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft2Title}</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">Ánh xà cừ óng ánh, từng chi tiết cẩn trai tỉ mỉ được gọt giũa và ghép mộng chuẩn xác vào gỗ quý.</p>
+				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft2Desc}</p>
 			</div>
 
 			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
 				<div class="flex items-center gap-3">
 					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">03</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">Gốm nung Bát Tràng</h4>
+					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft3Title}</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">Hồn đất nung trong lửa đỏ, kết hợp các bài men mộc cổ truyền mang đến nét đẹp mộc mạc, tĩnh tại và đầy nghệ thuật.</p>
+				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft3Desc}</p>
 			</div>
 
 			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
 				<div class="flex items-center gap-3">
 					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">04</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">Mộc thủ công Duyên Thái</h4>
+					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft4Title}</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">Nét mộc mạc nhưng thanh thoát của các sản phẩm mộc, tạo hình tinh tế phù hợp không gian sống và trang trí kiến trúc đương đại.</p>
+				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft4Desc}</p>
 			</div>
 
 			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
 				<div class="flex items-center gap-3">
 					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">05</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">Lụa tơ tằm Vạn Phúc</h4>
+					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft5Title}</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">Nhịp thoi đưa từ làng lụa nghìn năm tuổi, mềm mại, óng ả, hoàn hảo cho các bộ quà tặng ngoại giao và thời trang cao cấp.</p>
+				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft5Desc}</p>
 			</div>
 
 			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
 				<div class="flex items-center gap-3">
 					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">06</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">Mây tre đan Phú Vinh & Nón Chuông</h4>
+					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft6Title}</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">Vẻ đẹp thanh thoát, dẻo dai từ mây tre đan kết hợp cùng nét duyên dáng của nón lá truyền thống xứ Đoài.</p>
+				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft6Desc}</p>
 			</div>
 		</div>
 	</div>

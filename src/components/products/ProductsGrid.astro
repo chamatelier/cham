@@ -2,6 +2,12 @@
 import { getCollection } from 'astro:content';
 import CategoryTabs from './CategoryTabs.astro';
 import ProductCard from './ProductCard.astro';
+import { useTranslations } from '@/i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
+
+const allLabel = locale === 'vi' ? 'Tất cả' : 'All';
 
 const products = await getCollection('products', ({ data }) => !data.draft);
 
@@ -15,7 +21,7 @@ const sortedProducts = products.sort((a, b) => {
 });
 
 // Categories list for tabs
-const categories = ['Tất cả', ...Array.from(new Set(products.map((p) => p.data.category)))];
+const categories = [allLabel, ...Array.from(new Set(products.map((p) => p.data.category)))];
 ---
 
 <div class="space-y-10" id="products-container">
@@ -31,13 +37,13 @@ const categories = ['Tất cả', ...Array.from(new Set(products.map((p) => p.da
 
 	<!-- Empty state if no products match filter -->
 	<div id="no-products" class="hidden text-center py-16 space-y-3">
-		<p class="text-stone-500 font-serif text-lg">Không có sản phẩm nào trong danh mục này.</p>
+		<p class="text-stone-500 font-serif text-lg">{t.products.emptyState}</p>
 		<button
 			type="button"
 			id="reset-filter-btn"
 			class="text-sm font-semibold text-[#b45309] hover:underline cursor-pointer"
 		>
-			Xem tất cả sản phẩm
+			{t.products.resetFilter}
 		</button>
 	</div>
 </div>
@@ -48,6 +54,8 @@ function setupProductTabs() {
 	const cards = document.querySelectorAll<HTMLElement>('.product-card');
 	const noProducts = document.getElementById('no-products');
 	const resetBtn = document.getElementById('reset-filter-btn');
+
+	const allLabel = document.documentElement.lang === 'vi' ? 'Tất cả' : 'All';
 
 	function filterCategory(targetCategory: string) {
 		let visibleCount = 0;
@@ -65,7 +73,7 @@ function setupProductTabs() {
 
 		cards.forEach((card) => {
 			const cardCat = card.getAttribute('data-category');
-			if (targetCategory === 'Tất cả' || cardCat === targetCategory) {
+			if (targetCategory === allLabel || cardCat === targetCategory) {
 				card.classList.remove('hidden');
 				visibleCount++;
 			} else {
@@ -84,14 +92,14 @@ function setupProductTabs() {
 
 	tabs.forEach((tab) => {
 		tab.addEventListener('click', () => {
-			const cat = tab.getAttribute('data-category') || 'Tất cả';
+			const cat = tab.getAttribute('data-category') || allLabel;
 			filterCategory(cat);
 		});
 	});
 
 	if (resetBtn) {
 		resetBtn.addEventListener('click', () => {
-			filterCategory('Tất cả');
+			filterCategory(allLabel);
 		});
 	}
 }

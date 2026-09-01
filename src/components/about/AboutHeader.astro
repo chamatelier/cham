@@ -1,7 +1,9 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations } from '@/i18n';
 
 const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
 ---
 
 <section class="app-layout">
@@ -12,23 +14,23 @@ const locale = Astro.currentLocale ?? 'vi';
 		<a
 			href={getRelativeLocaleUrl(locale, "")}
 			class="hover:text-[#b45309] transition-colors"
-			>Trang chủ</a
+			>{t.about.breadcrumbHome}</a
 		>
 		<span>/</span>
-		<span class="text-stone-900 font-medium">Giới thiệu</span>
+		<span class="text-stone-900 font-medium">{t.about.breadcrumbCurrent}</span>
 	</nav>
 	<div class="space-y-4">
 		<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
-			CÂU CHUYỆN & SỨ MỆNH
+			{t.about.badgeText}
 		</span>
 		<h1
 			class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 leading-tight"
 			style="font-family: var(--font-serif-heading), Georgia, serif;"
 		>
-			Giới thiệu về Chạm Atelier
+			{t.about.title}
 		</h1>
 		<p class="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
-			Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.
+			{t.about.headerDesc}
 		</p>
 	</div>
 </section>

@@ -1,4 +1,8 @@
 ---
+import { useTranslations } from '@/i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
 ---
 
 <!-- Story of Us (Thư ngỏ / Câu chuyện thương hiệu) -->
@@ -20,13 +24,13 @@
 				<div
 					class="inline-flex items-center gap-2 rounded-full border border-[#b45309]/30 bg-[#b45309]/10 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wider text-[#b45309] uppercase"
 				>
-					<span>✦ Câu chuyện của chúng tôi ✦</span>
+					<span>{t.about.letterBadge}</span>
 				</div>
 				<h2
 					class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-stone-900"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					Gìn giữ hồn cốt dân tộc trong từng nét chạm đương đại
+					{t.about.letterTitle}
 				</h2>
 			</div>
 
@@ -35,19 +39,15 @@
 				class="space-y-5 text-base sm:text-lg leading-relaxed text-stone-600 font-sans"
 			>
 				<p class="font-semibold text-stone-900">
-					Kính gửi Quý Khách hàng và Quý Đối tác,
+					{t.about.letterSalutation}
 				</p>
 
-				<p>
-					Xuất phát từ tình yêu nồng nàn với di sản văn hóa dân tộc và tư duy thiết kế hiện đại, <strong class="text-stone-900">Chạm Atelier</strong> là đơn vị tiên phong kiến tạo giải pháp toàn diện: thiết kế sáng tạo, in ấn chuyên nghiệp, quà tặng văn hóa và sản phẩm decor nghệ thuật cao cấp.
-				</p>
+				<p set:html={t.about.letterBody1} />
+
+				<p set:html={t.about.letterBody2} />
 
 				<p>
-					Mỗi tạo tác của <strong class="text-stone-900">Chạm</strong> không đơn thuần là một vật phẩm, mà là sự hội tụ giữa chất liệu chọn lọc thượng hạng, kỹ nghệ chế tác tài hoa của các nghệ nhân làng nghề truyền thống và ngôn ngữ thẩm mỹ đương đại. Chúng tôi tin rằng, những giá trị nguyên bản của văn hóa Việt khi được khoác lên tấm áo mới sẽ chạm tới chiều sâu cảm xúc của mọi thế hệ người Việt và bạn bè quốc tế.
-				</p>
-
-				<p>
-					Sự tin yêu và đồng hành của Quý vị là nguồn động lực lớn lao để Chạm Atelier không ngừng sáng tạo, hoàn thiện và cùng lan tỏa niềm tự hào di sản.
+					{t.about.letterBody3}
 				</p>
 			</div>
 
@@ -57,9 +57,9 @@
 					class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
 				>
 					<div>
-						<p class="font-medium text-stone-500 text-sm">Trân trọng,</p>
+						<p class="font-medium text-stone-500 text-sm">{t.about.letterSignatureLabel}</p>
 						<p class="mt-1 text-xl font-serif font-bold text-stone-900">
-							Chạm Atelier Team
+							{t.about.letterSignatureName}
 						</p>
 					</div>
 

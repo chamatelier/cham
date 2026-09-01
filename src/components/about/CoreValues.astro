@@ -1,25 +1,29 @@
 ---
+import { useTranslations } from '@/i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
 ---
 
 <!-- Core Values (Giá trị cốt lõi) -->
 <section class="app-layout space-y-12">
 	<div class="mx-auto max-w-3xl space-y-4 text-center">
 		<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
-			TRIẾT LÝ HÀNH ĐỘNG
+			{t.about.coreValuesBadge}
 		</span>
 		<h3 
 			class="text-3xl sm:text-4xl font-serif font-bold text-stone-900"
 			style="font-family: var(--font-serif-heading), Georgia, serif;"
 		>
-			Giá trị cốt lõi làm nên Chạm
+			{t.about.coreValuesTitle}
 		</h3>
 		<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-			Chúng tôi chắt lọc tinh hoa từ nguồn vật liệu thượng hạng, theo đuổi sự hoàn hảo trong từng chi tiết thủ công và đặt cảm xúc con người làm trung tâm để tạo nên những món quà văn hóa ý nghĩa, để lại dấu ấn dài lâu.
+			{t.about.coreValuesDesc}
 		</p>
 	</div>
 
 	<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-		<!-- Value 1: Chắt lọc vật liệu thượng hạng -->
+		<!-- Value 1 -->
 		<div
 			class="bg-white border-stone-200 hover:border-[#b45309]/40 flex flex-col justify-between rounded-3xl border p-8 transition-all duration-300 hover:shadow-lg space-y-4"
 		>
@@ -29,14 +33,14 @@
 				>
 					01
 				</div>
-				<h4 class="text-xl font-serif font-bold text-stone-900">Vật liệu tinh hoa</h4>
+				<h4 class="text-xl font-serif font-bold text-stone-900">{t.about.value1Title}</h4>
 				<p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-					Tuyển chọn khắt khe những vật liệu thuần Việt và tự nhiên tốt nhất: sơn mài tự nhiên Hạ Thái, gỗ cao cấp Duyên Thái, xà cừ Chuôn Ngọ, đất sét Bát Tràng và tơ lụa Vạn Phúc.
+					{t.about.value1Desc}
 				</p>
 			</div>
 		</div>
 
-		<!-- Value 2: Sự hoàn hảo trong từng chi tiết thủ công -->
+		<!-- Value 2 -->
 		<div
 			class="bg-white border-stone-200 hover:border-[#b45309]/40 flex flex-col justify-between rounded-3xl border p-8 transition-all duration-300 hover:shadow-lg space-y-4"
 		>
@@ -46,14 +50,14 @@
 				>
 					02
 				</div>
-				<h4 class="text-xl font-serif font-bold text-stone-900">Nghệ thuật thủ công</h4>
+				<h4 class="text-xl font-serif font-bold text-stone-900">{t.about.value2Title}</h4>
 				<p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-					Theo đuổi sự tinh xảo tuyệt đối qua hàng chục công đoạn tỉ mỉ dưới bàn tay tài hoa của các nghệ nhân làng nghề giàu kinh nghiệm, trao gửi tâm huyết vào từng đường nét.
+					{t.about.value2Desc}
 				</p>
 			</div>
 		</div>
 
-		<!-- Value 3: Cảm xúc con người làm trung tâm -->
+		<!-- Value 3 -->
 		<div
 			class="bg-white border-stone-200 hover:border-[#b45309]/40 flex flex-col justify-between rounded-3xl border p-8 transition-all duration-300 hover:shadow-lg space-y-4"
 		>
@@ -63,9 +67,9 @@
 				>
 					03
 				</div>
-				<h4 class="text-xl font-serif font-bold text-stone-900">Cảm xúc & Dấu ấn</h4>
+				<h4 class="text-xl font-serif font-bold text-stone-900">{t.about.value3Title}</h4>
 				<p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-					Đặt cảm xúc người nhận làm trung tâm, biến mỗi món quà thành cầu nối văn hóa trọn vẹn, để lại ấn tượng sâu sắc và khó quên theo thời gian.
+					{t.about.value3Desc}
 				</p>
 			</div>
 		</div>

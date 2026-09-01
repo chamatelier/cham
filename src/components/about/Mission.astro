@@ -1,4 +1,8 @@
 ---
+import { useTranslations } from '@/i18n';
+
+const locale = Astro.currentLocale ?? 'vi';
+const t = useTranslations(locale);
 ---
 
 <!-- Overview & Mission (Tổng quan & Sứ mệnh) -->
@@ -9,20 +13,18 @@
 		<div
 			class="border-[#b45309]/20 bg-[#b45309]/5 text-[#b45309] inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wider uppercase"
 		>
-			<span>🎯 Sứ mệnh của chúng tôi</span>
+			<span>{t.about.missionBadge}</span>
 		</div>
 		<h2 
 			class="text-stone-900 text-3xl sm:text-4xl font-serif font-bold leading-tight"
 			style="font-family: var(--font-serif-heading), Georgia, serif;"
 		>
-			Đánh thức vẻ đẹp tiềm ẩn của di sản Việt
+			{t.about.missionTitle}
 		</h2>
 		<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-			Khơi dậy vẻ đẹp tiềm ẩn của di sản văn hóa Việt Nam, chúng tôi khéo léo kết tinh những giá trị ấy vào từng món quà tinh xảo và độc bản.
+			{t.about.missionBody1}
 		</p>
-		<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-			Vượt lên trên một sản phẩm vật lý thông thường, <strong>Chạm Atelier</strong> mang đến sợi dây gắn kết tâm hồn — nơi mỗi cái <em>'Chạm'</em> để lại một dấu <em>'Ấn'</em> khó phai, và mỗi món quà trở thành câu chuyện tự hào về nguồn cội dân tộc.
-		</p>
+		<p class="text-stone-600 text-base sm:text-lg leading-relaxed" set:html={t.about.missionBody2} />
 	</div>
 	<div class="lg:col-span-5">
 		<div
@@ -33,10 +35,10 @@
 			></div>
 			<div class="relative space-y-4">
 				<div class="text-[#b45309] text-2xl font-serif font-bold">
-					A Touch to Remember
+					{t.about.missionQuoteLabel}
 				</div>
 				<p class="text-stone-600 text-base leading-relaxed">
-					Chúng tôi tin rằng món quà ý nghĩa nhất chính là món quà chạm được vào cảm xúc người nhận, mang hơi thở văn hóa và giá trị trường tồn qua năm tháng.
+					{t.about.missionQuoteText}
 				</p>
 			</div>
 		</div>
