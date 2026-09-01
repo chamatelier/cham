@@ -107,3 +107,20 @@ Làng gốm Bát Tràng là tọa độ du lịch ngoại thành Hà Nội hoàn
 
 > [!TIP]
 > Bạn đang lên kế hoạch khám phá làng gốm Bát Tràng cho gia đình hay nhóm bạn? Hãy chọn trang phục thoải mái để dễ dàng trải nghiệm vuốt gốm và đừng ngần ngại hỏi chuyện các nghệ nhân già để hiểu thêm về cái tâm gìn giữ hồn đất nung!
+
+## Nguồn tham khảo
+
+[1] [https://dsvh.gov.vn](https://dsvh.gov.vn/nghe-gom-lang-bat-trang-3211)
+[2] [https://battrangvietnam.vn](https://battrangvietnam.vn/san-xuat/quy-trinh/)
+[3] [https://vinaly.vn](https://vinaly.vn/quy-trinh-lam-gom-bat-trang-qua-8-buoc/)
+[4] [https://minhlong1.net](https://minhlong1.net/tim-hieu-quy-trinh-san-xuat-gom-bat-trang/)
+[5] [https://khonggiangom.com](https://khonggiangom.com/blogs/news/tim-hieu-quy-trinh-lam-gom-tai-lang-gom-bat-trang)
+[6] [https://qmosaic.vn](https://qmosaic.vn/quy-trinh-lam-gom-bat-trang/)
+[7] [https://www.nowthingstodo.com](https://www.nowthingstodo.com/activity/THDP16270/hanoi/half-day-hands-on-pottery-workshop-at-bat-trang)
+[8] [https://www.tripadvisor.com](https://www.tripadvisor.com/AttractionProductHighlight-g293924-d11476015-Bat_Trang_Pottery_Workshop_Half_day_Tour-Hanoi.html)
+[9] [https://www.youtube.com](https://www.youtube.com/watch?v=MdeIZ1xHlD0)
+[10] [https://www.viator.com](https://www.viator.com/Hanoi/d351/p-133395P2)
+[11] [https://vnexpress.net](https://vnexpress.net/cam-nang-du-lich-lang-gom-bat-trang-4991663.html)
+[12] [https://vinwonders.com](https://vinwonders.com/vi/wonderpedia/news/cam-nang-du-lich-bat-trang-ha-noi/)
+[13] [https://ecotripasia.com](https://ecotripasia.com/hanoi-bat-trang-pottery-jeep-tour)
+
