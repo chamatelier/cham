@@ -11,8 +11,6 @@ import type { ResolvedAstroPaperConfig } from './types/config';
 
 const DEFAULT_OG_IMAGE = 'og.webp';
 
-export const COMPANY_NAME = 'CÔNG TY TNHH TƯ VẤN CẢI TIẾN CHẤT LƯỢNG VIỆT NAM';
-
 const config: ResolvedAstroPaperConfig = {
 	site: {
 		...userConfig.site,
