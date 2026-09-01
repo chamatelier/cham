@@ -19,7 +19,7 @@ const phoneUrl = `tel:${phoneNumber}`;
 		href={zaloUrl}
 		target="_blank"
 		rel="noopener noreferrer"
-		class="zalo-float-btn group relative flex items-center justify-end focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309] rounded-full"
+		class="zalo-float-btn group relative flex items-center justify-end focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary rounded-full"
 		aria-label={t.zaloButton.zaloLabel}
 	>
 		<!-- Tooltip -->
@@ -27,15 +27,15 @@ const phoneUrl = `tel:${phoneNumber}`;
 			class="contact-tooltip pointer-events-none absolute right-full mr-3 flex items-center gap-2 whitespace-nowrap rounded-xl bg-white/95 border border-stone-200/80 px-4 py-2 text-sm font-semibold text-stone-800 shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 sm:flex"
 		>
 			<span class="relative flex size-2 shrink-0">
-				<span class="absolute inline-flex size-full animate-ping rounded-full bg-[#0068FF]/40"></span>
-				<span class="relative inline-flex size-2 rounded-full bg-[#0068FF]"></span>
+				<span class="absolute inline-flex size-full animate-ping rounded-full bg-secondary/40"></span>
+				<span class="relative inline-flex size-2 rounded-full bg-secondary"></span>
 			</span>
 			Chat Zalo: {phoneNumber}
 		</span>
 
 		<!-- Button -->
 		<div
-			class="zalo-btn relative flex size-12 items-center justify-center rounded-full bg-[#0068FF] text-white shadow-lg shadow-[#0068FF]/25 transition-all duration-300 ease-out group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-[#0068FF]/35 sm:size-14"
+			class="zalo-btn relative flex size-12 items-center justify-center rounded-full bg-secondary text-white shadow-lg shadow-secondary/25 transition-all duration-300 ease-out group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-secondary/35 sm:size-14"
 		>
 			<svg
 				viewBox="0 0 24 24"
@@ -118,7 +118,7 @@ function initContactFab() {
 			if (!breathing) return;
 			animate(
 				zaloBtn,
-				{ boxShadow: ['0 8px 24px -4px rgba(0,104,255,0.25)', '0 8px 32px -2px rgba(0,104,255,0.4)', '0 8px 24px -4px rgba(0,104,255,0.25)'] },
+				{ boxShadow: ['0 8px 24px -4px rgba(79,112,156,0.25)', '0 8px 32px -2px rgba(79,112,156,0.4)', '0 8px 24px -4px rgba(79,112,156,0.25)'] },
 				{ duration: 3, easing: 'ease-in-out' },
 			).then(() => pulseLoop());
 		}
