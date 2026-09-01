@@ -65,3 +65,8 @@ Tranh sơn mài Việt Nam độc đáo ở chỗ không dừng lại ở nét v
 >Bạn muốn trải nghiệm trực tiếp quy trình vuốt sơn, cẩn ốc hay chiêm ngưỡng các bộ sưu tập quà tặng sơn mài độc bản tại Hà Nội? Hãy liên hệ với Chạm Atelier để được đồng hành và tư vấn chi tiết!
 
 ## Nguồn
+
+[1] [https://nhandan.vn](https://nhandan.vn/bao-ton-va-phat-trien-nghe-son-mai-truyen-thong-post782943.html)
+[2] [https://dsvh.gov.vn](https://dsvh.gov.vn/nghe-son-mai-truyen-thong-di-san-van-hoa-phi-vat-the-quoc-gia-3420)
+[3] [https://mythuatbui.edu.vn](https://mythuatbui.edu.vn/son-mai-dong-tranh-truyen-thong-va-dac-sac-cua-viet-nam/)
+[4] [https://www.tranhsonmainghethuat.com](https://www.tranhsonmainghethuat.com/quy-trinh-lam-tranh-son-mai-truyen-thong/)
