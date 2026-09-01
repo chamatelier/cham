@@ -7,7 +7,9 @@ const t = useTranslations(locale);
 
 <!-- Vision (Tầm nhìn) -->
 <section class="bg-[#5c3e21] py-20 text-white relative overflow-hidden">
-	<div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+	<div
+		class="absolute inset-0 opacity-10 pointer-events-none mix-blend-soft-light bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"
+	></div>
 
 	<div
 		class="app-layout grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center relative z-10"
@@ -17,10 +19,14 @@ const t = useTranslations(locale);
 			<div
 				class="relative flex aspect-video size-full flex-col justify-end overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-white/40 lg:aspect-square"
 			>
-				<span
-					class="my-12 w-full text-center text-8xl drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] filter"
-					>✨</span
-				>
+				<div class="my-auto flex w-full items-center justify-center py-6">
+					<img
+						src="/logo/logo-white.webp"
+						alt="Chạm Atelier Logo"
+						class="h-72 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+						loading="lazy"
+					>
+				</div>
 				<span
 					class="mb-2 font-mono font-semibold tracking-wider text-amber-200 uppercase"
 					>{t.about.visionCardLabel}</span
@@ -43,7 +49,7 @@ const t = useTranslations(locale);
 			</div>
 
 			<!-- Main Heading -->
-			<h2 
+			<h2
 				class="text-3xl sm:text-4xl lg:text-5xl leading-tight font-serif font-bold text-white"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
