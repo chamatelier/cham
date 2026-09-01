@@ -18,6 +18,7 @@ Create implementation-ready, token-driven UI guidance for Chạm Atelier (`chama
 | Token | CSS Variable / Tailwind | Light Mode (Default) | Dark Mode | Usage |
 |---|---|---|---|---|
 | Primary | `--color-primary` / `var(--primary)` | `#6d4c2b` (Earthy Brown) | `#8d633b` | Tiêu đề chính, nút nhấn chính, brand accent |
+| Secondary | `--color-secondary` / `var(--secondary)` | `#4F709C` (Slate Blue) | `#4F709C` | Màu phụ, điểm nhấn thứ cấp |
 | Background | `--color-background` / `var(--background)` | `#fdfbf7` (Soft Warm White) | `#1c1917` | Nền trang tổng thể |
 | Foreground | `--color-foreground` / `var(--foreground)` | `#1c1917` (Warm Charcoal) | `#fdfbf7` | Văn bản nội dung, body text |
 | Accent | `--color-accent` / `var(--accent)` | `#b45309` (Warm Amber/Terracotta) | `#d97706` | Điểm nhấn, hover state, link highlights, badge |
