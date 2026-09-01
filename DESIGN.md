@@ -2,7 +2,7 @@
 
 ## Mission
 
-Create implementation-ready, token-driven UI guidance for Chạm Atelier (`chamatelier.com`) optimized for visual craftsmanship, accessibility (WCAG 2.2 AA), brand consistency, and performance across all digital touchpoints.
+Create implementation-ready, token-driven UI guidance for Chạm Atelier (`cham-eby.pages.dev`) optimized for visual craftsmanship, accessibility (WCAG 2.2 AA), brand consistency, and performance across all digital touchpoints.
 
 ## Brand Identity
 

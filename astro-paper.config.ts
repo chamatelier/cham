@@ -2,12 +2,12 @@ import { defineAstroPaperConfig } from './src/types/config';
 
 export default defineAstroPaperConfig({
 	site: {
-		url: 'https://chamatelier.com/',
+		url: 'https://cham-eby.pages.dev/',
 		title: 'Chạm | A Touch to Remember',
 		description:
 			'Chạm Atelier - Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
 		author: 'Chạm Atelier',
-		profile: 'https://chamatelier.com',
+		profile: 'https://cham-eby.pages.dev',
 		ogImage: 'og.webp',
 		lang: 'vi',
 		timezone: 'Asia/Ho_Chi_Minh',

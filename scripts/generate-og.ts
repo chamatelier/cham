@@ -300,7 +300,7 @@ async function generateOgImage() {
 														textTransform: 'uppercase',
 														color: '#dfb77c',
 													},
-													children: 'chamatelier.com',
+													children: 'cham-eby.pages.dev',
 												},
 											},
 										],
