@@ -7,7 +7,9 @@ const { categories } = Astro.props;
 ---
 
 <!-- Category Filter Tabs -->
-<div class="flex flex-wrap items-center gap-2 border-b border-stone-200/80 pb-4">
+<div
+	class="flex flex-wrap items-center gap-2 border-b border-stone-200/80 pb-4"
+>
 	{categories.map((cat, idx) => (
 		<button
 			type="button"

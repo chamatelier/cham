@@ -6,7 +6,11 @@ interface Props extends HTMLAttributes<'div'> {
 	locale?: string;
 }
 
-const { locale = Astro.currentLocale ?? 'vi', class: className, ...attrs } = Astro.props;
+const {
+	locale = Astro.currentLocale ?? 'vi',
+	class: className,
+	...attrs
+} = Astro.props;
 ---
 
 <div class:list={["flex items-center gap-4", className]} {...attrs}>
@@ -17,12 +21,18 @@ const { locale = Astro.currentLocale ?? 'vi', class: className, ...attrs } = Ast
 		id="header-brand-logo"
 	>
 		<!-- Subtle Ambient Glow on Hover -->
-		<div class="logo-ambient-glow absolute inset-0 rounded-xl bg-gradient-to-r from-amber-500/0 via-amber-500/10 to-amber-500/0 opacity-0 group-hover:opacity-100 transition-opacity blur-sm pointer-events-none"></div>
+		<div
+			class="logo-ambient-glow absolute inset-0 rounded-xl bg-gradient-to-r from-amber-500/0 via-amber-500/10 to-amber-500/0 opacity-0 group-hover:opacity-100 transition-opacity blur-sm pointer-events-none"
+		></div>
 
 		<!-- Logo Mark SVG Box with Dynamic Seal Shapes -->
-		<div class="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center p-0.5 rounded-lg bg-stone-50 border border-stone-200/80 shadow-xs group-hover:border-amber-400/60 transition-colors">
+		<div
+			class="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center p-0.5 rounded-lg bg-stone-50 border border-stone-200/80 shadow-xs group-hover:border-amber-400/60 transition-colors"
+		>
 			<!-- Interactive Ripple Canvas -->
-			<div class="logo-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-lg"></div>
+			<div
+				class="logo-ripple-container absolute inset-0 pointer-events-none overflow-hidden rounded-lg"
+			></div>
 
 			<svg
 				id="header-seal-svg"

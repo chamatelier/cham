@@ -27,8 +27,12 @@ const phoneUrl = `tel:${phoneNumber}`;
 			class="contact-tooltip pointer-events-none absolute right-full mr-3 flex items-center gap-2 whitespace-nowrap rounded-xl bg-white/95 border border-stone-200/80 px-4 py-2 text-sm font-semibold text-stone-800 shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 sm:flex"
 		>
 			<span class="relative flex size-2 shrink-0">
-				<span class="absolute inline-flex size-full animate-ping rounded-full bg-secondary/40"></span>
-				<span class="relative inline-flex size-2 rounded-full bg-secondary"></span>
+				<span
+					class="absolute inline-flex size-full animate-ping rounded-full bg-secondary/40"
+				></span>
+				<span
+					class="relative inline-flex size-2 rounded-full bg-secondary"
+				></span>
 			</span>
 			Chat Zalo: {phoneNumber}
 		</span>
@@ -61,8 +65,12 @@ const phoneUrl = `tel:${phoneNumber}`;
 			class="contact-tooltip pointer-events-none absolute right-full mr-3 flex items-center gap-2 whitespace-nowrap rounded-xl bg-white/95 border border-stone-200/80 px-4 py-2 text-sm font-semibold text-stone-800 shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 sm:flex"
 		>
 			<span class="relative flex size-2 shrink-0">
-				<span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/40"></span>
-				<span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+				<span
+					class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/40"
+				></span>
+				<span
+					class="relative inline-flex size-2 rounded-full bg-emerald-500"
+				></span>
 			</span>
 			Gọi ngay: {phoneNumber}
 		</span>
@@ -99,14 +107,20 @@ function initContactFab() {
 	if (zaloBtn) {
 		animate(
 			zaloBtn,
-			{ transform: ['translateY(20px) scale(0.8)', 'translateY(0) scale(1)'], opacity: [0, 1] },
+			{
+				transform: ['translateY(20px) scale(0.8)', 'translateY(0) scale(1)'],
+				opacity: [0, 1],
+			},
 			{ type: 'spring', stiffness: 300, damping: 20 },
 		);
 	}
 	if (phoneBtn) {
 		animate(
 			phoneBtn,
-			{ transform: ['translateY(20px) scale(0.8)', 'translateY(0) scale(1)'], opacity: [0, 1] },
+			{
+				transform: ['translateY(20px) scale(0.8)', 'translateY(0) scale(1)'],
+				opacity: [0, 1],
+			},
 			{ type: 'spring', stiffness: 300, damping: 20, delay: 0.1 },
 		);
 	}
@@ -118,14 +132,22 @@ function initContactFab() {
 			if (!breathing) return;
 			animate(
 				zaloBtn,
-				{ boxShadow: ['0 8px 24px -4px rgba(79,112,156,0.25)', '0 8px 32px -2px rgba(79,112,156,0.4)', '0 8px 24px -4px rgba(79,112,156,0.25)'] },
+				{
+					boxShadow: [
+						'0 8px 24px -4px rgba(79,112,156,0.25)',
+						'0 8px 32px -2px rgba(79,112,156,0.4)',
+						'0 8px 24px -4px rgba(79,112,156,0.25)',
+					],
+				},
 				{ duration: 3, easing: 'ease-in-out' },
 			).then(() => pulseLoop());
 		}
 		pulseLoop();
 
 		// Stop breathing on hover for cleaner interaction
-		zaloBtn.closest('a')?.addEventListener('mouseenter', () => { breathing = false; });
+		zaloBtn.closest('a')?.addEventListener('mouseenter', () => {
+			breathing = false;
+		});
 		zaloBtn.closest('a')?.addEventListener('mouseleave', () => {
 			breathing = true;
 			pulseLoop();
@@ -134,14 +156,24 @@ function initContactFab() {
 
 	// Tactile press feedback
 	fabGroup.querySelectorAll('a').forEach((link) => {
-		const innerBtn = link.querySelector('.zalo-btn, .phone-btn') as HTMLElement | null;
+		const innerBtn = link.querySelector(
+			'.zalo-btn, .phone-btn',
+		) as HTMLElement | null;
 		if (!innerBtn) return;
 
 		link.addEventListener('mousedown', () => {
-			animate(innerBtn, { scale: 0.92 }, { duration: 0.15, easing: 'ease-out' });
+			animate(
+				innerBtn,
+				{ scale: 0.92 },
+				{ duration: 0.15, easing: 'ease-out' },
+			);
 		});
 		link.addEventListener('mouseup', () => {
-			animate(innerBtn, { scale: 1 }, { type: 'spring', stiffness: 400, damping: 15 });
+			animate(
+				innerBtn,
+				{ scale: 1 },
+				{ type: 'spring', stiffness: 400, damping: 15 },
+			);
 		});
 		link.addEventListener('mouseleave', () => {
 			animate(innerBtn, { scale: 1 }, { duration: 0.2, easing: 'ease-out' });

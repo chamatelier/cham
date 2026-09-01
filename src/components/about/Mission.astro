@@ -15,7 +15,7 @@ const t = useTranslations(locale);
 		>
 			<span>{t.about.missionBadge}</span>
 		</div>
-		<h2 
+		<h2
 			class="text-stone-900 text-3xl sm:text-4xl font-serif font-bold leading-tight"
 			style="font-family: var(--font-serif-heading), Georgia, serif;"
 		>
@@ -24,7 +24,10 @@ const t = useTranslations(locale);
 		<p class="text-stone-600 text-base sm:text-lg leading-relaxed">
 			{t.about.missionBody1}
 		</p>
-		<p class="text-stone-600 text-base sm:text-lg leading-relaxed" set:html={t.about.missionBody2} />
+		<p
+			class="text-stone-600 text-base sm:text-lg leading-relaxed"
+			set:html={t.about.missionBody2}
+		/>
 	</div>
 	<div class="lg:col-span-5">
 		<div

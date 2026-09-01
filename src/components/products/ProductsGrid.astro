@@ -16,12 +16,16 @@ const sortedProducts = products.sort((a, b) => {
 	if (a.data.featured && !b.data.featured) return -1;
 	if (!a.data.featured && b.data.featured) return 1;
 	return (
-		new Date(b.data.pubDatetime).getTime() - new Date(a.data.pubDatetime).getTime()
+		new Date(b.data.pubDatetime).getTime() -
+		new Date(a.data.pubDatetime).getTime()
 	);
 });
 
 // Categories list for tabs
-const categories = [allLabel, ...Array.from(new Set(products.map((p) => p.data.category)))];
+const categories = [
+	allLabel,
+	...Array.from(new Set(products.map((p) => p.data.category))),
+];
 ---
 
 <div class="space-y-10" id="products-container">
@@ -29,7 +33,10 @@ const categories = [allLabel, ...Array.from(new Set(products.map((p) => p.data.c
 	<CategoryTabs {categories} />
 
 	<!-- Product Cards Grid -->
-	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+	<div
+		class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+		id="products-grid"
+	>
 		{sortedProducts.map((product) => (
 			<ProductCard {product} />
 		))}
@@ -63,10 +70,20 @@ function setupProductTabs() {
 		tabs.forEach((tab) => {
 			const cat = tab.getAttribute('data-category');
 			if (cat === targetCategory) {
-				tab.classList.add('bg-stone-900', 'text-white', 'shadow-xs', 'active-tab');
+				tab.classList.add(
+					'bg-stone-900',
+					'text-white',
+					'shadow-xs',
+					'active-tab',
+				);
 				tab.classList.remove('bg-stone-100', 'text-stone-600');
 			} else {
-				tab.classList.remove('bg-stone-900', 'text-white', 'shadow-xs', 'active-tab');
+				tab.classList.remove(
+					'bg-stone-900',
+					'text-white',
+					'shadow-xs',
+					'active-tab',
+				);
 				tab.classList.add('bg-stone-100', 'text-stone-600');
 			}
 		});

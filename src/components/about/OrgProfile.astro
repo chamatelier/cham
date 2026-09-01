@@ -9,66 +9,131 @@ const t = useTranslations(locale);
 <section class="bg-[#f5efe6] border-stone-200/80 border-t py-16">
 	<div class="app-layout space-y-12">
 		<div class="max-w-3xl space-y-4">
-			<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+			<span
+				class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+			>
 				{t.about.orgProfileBadge}
 			</span>
-			<h3 
+			<h3
 				class="text-3xl sm:text-4xl font-serif font-bold text-stone-900"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
 				{t.about.orgProfileTitle}
 			</h3>
-			<p class="text-stone-600 text-base sm:text-lg leading-relaxed" set:html={t.about.orgProfileDesc} />
+			<p
+				class="text-stone-600 text-base sm:text-lg leading-relaxed"
+				set:html={t.about.orgProfileDesc}
+			/>
 		</div>
 
 		<!-- Craft Network Detailed Cards -->
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+			<div
+				class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3"
+			>
 				<div class="flex items-center gap-3">
-					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">01</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft1Title}</h4>
+					<div
+						class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold"
+					>
+						01
+					</div>
+					<h4 class="font-serif font-bold text-lg text-stone-900">
+						{t.about.craft1Title}
+					</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft1Desc}</p>
+				<p class="text-stone-600 text-sm leading-relaxed">
+					{t.about.craft1Desc}
+				</p>
 			</div>
 
-			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+			<div
+				class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3"
+			>
 				<div class="flex items-center gap-3">
-					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">02</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft2Title}</h4>
+					<div
+						class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold"
+					>
+						02
+					</div>
+					<h4 class="font-serif font-bold text-lg text-stone-900">
+						{t.about.craft2Title}
+					</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft2Desc}</p>
+				<p class="text-stone-600 text-sm leading-relaxed">
+					{t.about.craft2Desc}
+				</p>
 			</div>
 
-			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+			<div
+				class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3"
+			>
 				<div class="flex items-center gap-3">
-					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">03</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft3Title}</h4>
+					<div
+						class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold"
+					>
+						03
+					</div>
+					<h4 class="font-serif font-bold text-lg text-stone-900">
+						{t.about.craft3Title}
+					</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft3Desc}</p>
+				<p class="text-stone-600 text-sm leading-relaxed">
+					{t.about.craft3Desc}
+				</p>
 			</div>
 
-			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+			<div
+				class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3"
+			>
 				<div class="flex items-center gap-3">
-					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">04</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft4Title}</h4>
+					<div
+						class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold"
+					>
+						04
+					</div>
+					<h4 class="font-serif font-bold text-lg text-stone-900">
+						{t.about.craft4Title}
+					</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft4Desc}</p>
+				<p class="text-stone-600 text-sm leading-relaxed">
+					{t.about.craft4Desc}
+				</p>
 			</div>
 
-			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+			<div
+				class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3"
+			>
 				<div class="flex items-center gap-3">
-					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">05</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft5Title}</h4>
+					<div
+						class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold"
+					>
+						05
+					</div>
+					<h4 class="font-serif font-bold text-lg text-stone-900">
+						{t.about.craft5Title}
+					</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft5Desc}</p>
+				<p class="text-stone-600 text-sm leading-relaxed">
+					{t.about.craft5Desc}
+				</p>
 			</div>
 
-			<div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+			<div
+				class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3"
+			>
 				<div class="flex items-center gap-3">
-					<div class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold">06</div>
-					<h4 class="font-serif font-bold text-lg text-stone-900">{t.about.craft6Title}</h4>
+					<div
+						class="size-10 rounded-xl bg-amber-100 flex items-center justify-center text-[#b45309] font-bold"
+					>
+						06
+					</div>
+					<h4 class="font-serif font-bold text-lg text-stone-900">
+						{t.about.craft6Title}
+					</h4>
 				</div>
-				<p class="text-stone-600 text-sm leading-relaxed">{t.about.craft6Desc}</p>
+				<p class="text-stone-600 text-sm leading-relaxed">
+					{t.about.craft6Desc}
+				</p>
 			</div>
 		</div>
 	</div>

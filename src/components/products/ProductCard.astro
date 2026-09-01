@@ -27,7 +27,10 @@ const {
 	data-category={category}
 >
 	<!-- Product Image with Badge & Hover zoom -->
-	<a href={productUrl} class="relative w-full aspect-[4/3] overflow-hidden bg-stone-50 block">
+	<a
+		href={productUrl}
+		class="relative w-full aspect-[4/3] overflow-hidden bg-stone-50 block"
+	>
 		{badge && (
 			<span class="absolute top-3.5 left-3.5 z-10 bg-[#b45309] text-white text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
 				{badge}
@@ -50,12 +53,17 @@ const {
 	<!-- Product Content -->
 	<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
 		<div class="space-y-2">
-			<div class="flex items-center justify-between text-xs font-semibold text-[#b45309] uppercase tracking-wider">
+			<div
+				class="flex items-center justify-between text-xs font-semibold text-[#b45309] uppercase tracking-wider"
+			>
 				<span>{category}</span>
 				{origin && <span class="text-stone-400 font-normal normal-case">{origin}</span>}
 			</div>
 
-			<a href={productUrl} class="block group-hover:text-[#b45309] transition-colors">
+			<a
+				href={productUrl}
+				class="block group-hover:text-[#b45309] transition-colors"
+			>
 				<h2
 					class="text-xl font-serif font-bold text-stone-900 line-clamp-2 leading-snug"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
@@ -75,7 +83,9 @@ const {
 			)}
 		</div>
 
-		<div class="pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+		<div
+			class="pt-4 border-t border-stone-100 flex items-center justify-between gap-2"
+		>
 			<div class="flex items-baseline gap-2">
 				<span class="text-lg font-bold text-stone-950 font-serif">
 					{price || "Liên hệ"}
@@ -107,8 +117,18 @@ const {
 					class="inline-flex items-center gap-1 text-sm font-bold text-[#b45309] hover:underline"
 				>
 					<span>Chi tiết</span>
-					<svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+					<svg
+						class="size-4"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M8.25 4.5l7.5 7.5-7.5 7.5"
+						/>
 					</svg>
 				</a>
 			</div>

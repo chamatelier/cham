@@ -1,4 +1,8 @@
-import { dictionaries, defaultLang, type SupportedLocale, supportedLocales } from './dictionaries';
+import {
+	dictionaries,
+	defaultLang,
+	type SupportedLocale,
+} from './dictionaries';
 import type { UIStrings } from './types';
 
 export { tplStr } from './format';
@@ -15,4 +19,3 @@ export function useTranslations(locale?: string): UIStrings {
 	}
 	return dictionaries[defaultLang];
 }
-

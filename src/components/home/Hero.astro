@@ -33,257 +33,276 @@ const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 </section>
 
 <style>
-	/* Mother-of-pearl (Cẩn Xà Cừ / Khảm Trai) Iridescent Text Effect */
-	:global(.pearl-inlay-text) {
-		background: linear-gradient(
-			115deg,
-			#fff2df 0%,
-			#fed7aa 15%,
-			#bbf7d0 30%,
-			#fef08a 45%,
-			#bae6fd 60%,
-			#fed7e2 75%,
-			#fef3c7 90%,
-			#fff2df 100%
+/* Mother-of-pearl (Cẩn Xà Cừ / Khảm Trai) Iridescent Text Effect */
+:global(.pearl-inlay-text) {
+	background: linear-gradient(
+		115deg,
+		#fff2df 0%,
+		#fed7aa 15%,
+		#bbf7d0 30%,
+		#fef08a 45%,
+		#bae6fd 60%,
+		#fed7e2 75%,
+		#fef3c7 90%,
+		#fff2df 100%
+	);
+	background-size: 250% auto;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: pearlTextShimmer 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+	text-shadow: 0 0 30px rgba(254, 240, 138, 0.25);
+	filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes pearlTextShimmer {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* Ambient pearl color shimmer in background */
+:global(.pearl-ambient-shimmer) {
+	background:
+		radial-gradient(
+			circle at 20% 30%,
+			rgba(167, 243, 208, 0.12) 0%,
+			transparent 40%
+		),
+		radial-gradient(
+			circle at 80% 40%,
+			rgba(254, 207, 232, 0.12) 0%,
+			transparent 45%
+		),
+		radial-gradient(
+			circle at 50% 80%,
+			rgba(186, 230, 253, 0.15) 0%,
+			transparent 50%
 		);
-		background-size: 250% auto;
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		animation: pearlTextShimmer 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-		text-shadow: 0 0 30px rgba(254, 240, 138, 0.25);
-		filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-	}
+	animation: pearlAmbientPulse 10s ease-in-out infinite alternate;
+}
 
-	@keyframes pearlTextShimmer {
-		0% {
-			background-position: 0% 50%;
-		}
-		50% {
-			background-position: 100% 50%;
-		}
-		100% {
-			background-position: 0% 50%;
-		}
+@keyframes pearlAmbientPulse {
+	0% {
+		transform: scale(1) rotate(0deg);
+		opacity: 0.25;
 	}
+	50% {
+		transform: scale(1.05) rotate(2deg);
+		opacity: 0.45;
+	}
+	100% {
+		transform: scale(0.98) rotate(-2deg);
+		opacity: 0.3;
+	}
+}
 
-	/* Ambient pearl color shimmer in background */
-	:global(.pearl-ambient-shimmer) {
-		background: radial-gradient(
-				circle at 20% 30%,
-				rgba(167, 243, 208, 0.12) 0%,
-				transparent 40%
-			),
-			radial-gradient(
-				circle at 80% 40%,
-				rgba(254, 207, 232, 0.12) 0%,
-				transparent 45%
-			),
-			radial-gradient(
-				circle at 50% 80%,
-				rgba(186, 230, 253, 0.15) 0%,
-				transparent 50%
-			);
-		animation: pearlAmbientPulse 10s ease-in-out infinite alternate;
-	}
+/* Mother-of-pearl Inlay Borders on Handcraft Gallery Frames */
+:global(.pearl-inlay-frame) {
+	position: relative;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
 
-	@keyframes pearlAmbientPulse {
-		0% {
-			transform: scale(1) rotate(0deg);
-			opacity: 0.25;
-		}
-		50% {
-			transform: scale(1.05) rotate(2deg);
-			opacity: 0.45;
-		}
-		100% {
-			transform: scale(0.98) rotate(-2deg);
-			opacity: 0.3;
-		}
-	}
+:global(.pearl-inlay-border) {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 3.5px;
+	background: linear-gradient(
+		135deg,
+		rgba(254, 215, 170, 0.9),
+		rgba(167, 243, 208, 0.7),
+		rgba(254, 240, 138, 0.9),
+		rgba(186, 230, 253, 0.8),
+		rgba(251, 207, 232, 0.9),
+		rgba(254, 215, 170, 0.9)
+	);
+	background-size: 300% 300%;
+	-webkit-mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	z-index: 20;
+	animation: pearlBorderShine 8s ease infinite;
+	box-shadow: 0 0 15px rgba(254, 240, 138, 0.25);
+}
 
-	/* Mother-of-pearl Inlay Borders on Handcraft Gallery Frames */
-	:global(.pearl-inlay-frame) {
-		position: relative;
-		border: 1px solid rgba(255, 255, 255, 0.2);
-	}
+:global(.pearl-inlay-border-thin) {
+	padding: 2.5px;
+}
 
-	:global(.pearl-inlay-border) {
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		padding: 3.5px;
-		background: linear-gradient(
-			135deg,
-			rgba(254, 215, 170, 0.9),
-			rgba(167, 243, 208, 0.7),
-			rgba(254, 240, 138, 0.9),
-			rgba(186, 230, 253, 0.8),
-			rgba(251, 207, 232, 0.9),
-			rgba(254, 215, 170, 0.9)
-		);
-		background-size: 300% 300%;
-		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-		-webkit-mask-composite: xor;
-		mask-composite: exclude;
-		pointer-events: none;
-		z-index: 20;
-		animation: pearlBorderShine 8s ease infinite;
-		box-shadow: 0 0 15px rgba(254, 240, 138, 0.25);
+@keyframes pearlBorderShine {
+	0% {
+		background-position: 0% 50%;
 	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
 
-	:global(.pearl-inlay-border-thin) {
-		padding: 2.5px;
-	}
+/* Mother-of-pearl Iridescent Glaze Sweep Across Images */
+:global(.pearl-shimmer-sweep) {
+	position: absolute;
+	inset: -100%;
+	background: linear-gradient(
+		105deg,
+		transparent 35%,
+		rgba(186, 230, 253, 0.08) 42%,
+		rgba(254, 240, 138, 0.22) 48%,
+		rgba(251, 207, 232, 0.18) 52%,
+		rgba(167, 243, 208, 0.1) 56%,
+		transparent 65%
+	);
+	transform: rotate(-25deg);
+	transition: opacity 0.5s ease;
+	animation: pearlSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+	z-index: 10;
+	mix-blend-mode: color-dodge;
+}
 
-	@keyframes pearlBorderShine {
-		0% {
-			background-position: 0% 50%;
-		}
-		50% {
-			background-position: 100% 50%;
-		}
-		100% {
-			background-position: 0% 50%;
-		}
+@keyframes pearlSweep {
+	0% {
+		transform: translateX(-80%) translateY(-80%) rotate(-25deg);
 	}
+	40%,
+	100% {
+		transform: translateX(80%) translateY(80%) rotate(-25deg);
+	}
+}
 
-	/* Mother-of-pearl Iridescent Glaze Sweep Across Images */
-	:global(.pearl-shimmer-sweep) {
-		position: absolute;
-		inset: -100%;
-		background: linear-gradient(
-			105deg,
-			transparent 35%,
-			rgba(186, 230, 253, 0.08) 42%,
-			rgba(254, 240, 138, 0.22) 48%,
-			rgba(251, 207, 232, 0.18) 52%,
-			rgba(167, 243, 208, 0.1) 56%,
-			transparent 65%
-		);
-		transform: rotate(-25deg);
-		transition: opacity 0.5s ease;
-		animation: pearlSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-		z-index: 10;
-		mix-blend-mode: color-dodge;
-	}
+/* Pearl Button Luster & Interactive Glow */
+:global(.pearl-button) {
+	background: linear-gradient(135deg, #fef9c3 0%, #ffedd5 50%, #fef3c7 100%);
+	box-shadow:
+		0 4px 20px rgba(0, 0, 0, 0.3),
+		inset 0 1px 2px rgba(255, 255, 255, 0.8);
+	border: 1px solid rgba(255, 255, 255, 0.6);
+}
 
-	@keyframes pearlSweep {
-		0% {
-			transform: translateX(-80%) translateY(-80%) rotate(-25deg);
-		}
-		40%, 100% {
-			transform: translateX(80%) translateY(80%) rotate(-25deg);
-		}
-	}
+:global(.pearl-button::before) {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(167, 243, 208, 0.4),
+		rgba(186, 230, 253, 0.5),
+		rgba(251, 207, 232, 0.4),
+		transparent
+	);
+	background-size: 200% 100%;
+	opacity: 0.6;
+	transition: opacity 0.3s ease;
+	animation: pearlBtnShimmer 4s infinite linear;
+}
 
-	/* Pearl Button Luster & Interactive Glow */
-	:global(.pearl-button) {
-		background: linear-gradient(135deg, #fef9c3 0%, #ffedd5 50%, #fef3c7 100%);
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-		border: 1px solid rgba(255, 255, 255, 0.6);
-	}
+:global(.pearl-button:hover::before) {
+	opacity: 1;
+}
 
-	:global(.pearl-button::before) {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		background: linear-gradient(
-			90deg,
-			transparent,
-			rgba(167, 243, 208, 0.4),
-			rgba(186, 230, 253, 0.5),
-			rgba(251, 207, 232, 0.4),
-			transparent
-		);
-		background-size: 200% 100%;
-		opacity: 0.6;
-		transition: opacity 0.3s ease;
-		animation: pearlBtnShimmer 4s infinite linear;
-	}
+:global(.pearl-button:hover) {
+	box-shadow:
+		0 0 25px rgba(254, 240, 138, 0.6),
+		0 0 45px rgba(186, 230, 253, 0.4);
+	transform: translateY(-2px);
+}
 
-	:global(.pearl-button:hover::before) {
-		opacity: 1;
+@keyframes pearlBtnShimmer {
+	0% {
+		background-position: -200% 0;
 	}
+	100% {
+		background-position: 200% 0;
+	}
+}
 
-	:global(.pearl-button:hover) {
-		box-shadow: 0 0 25px rgba(254, 240, 138, 0.6), 0 0 45px rgba(186, 230, 253, 0.4);
-		transform: translateY(-2px);
-	}
+/* Sparkle / Inlay Flash Particles */
+:global(.pearl-sparkle) {
+	position: absolute;
+	pointer-events: none;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		#ffffff 0%,
+		rgba(254, 240, 138, 0.9) 40%,
+		rgba(186, 230, 253, 0.6) 70%,
+		transparent 100%
+	);
+	box-shadow:
+		0 0 12px rgba(255, 255, 255, 0.9),
+		0 0 20px rgba(167, 243, 208, 0.5);
+	animation: sparkleFade 3s ease-in-out infinite;
+}
 
-	@keyframes pearlBtnShimmer {
-		0% {
-			background-position: -200% 0;
-		}
-		100% {
-			background-position: 200% 0;
-		}
+@keyframes sparkleFade {
+	0%,
+	100% {
+		opacity: 0;
+		transform: scale(0.2) rotate(0deg);
 	}
-
-	/* Sparkle / Inlay Flash Particles */
-	:global(.pearl-sparkle) {
-		position: absolute;
-		pointer-events: none;
-		border-radius: 50%;
-		background: radial-gradient(circle, #ffffff 0%, rgba(254, 240, 138, 0.9) 40%, rgba(186, 230, 253, 0.6) 70%, transparent 100%);
-		box-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 20px rgba(167, 243, 208, 0.5);
-		animation: sparkleFade 3s ease-in-out infinite;
+	50% {
+		opacity: 0.9;
+		transform: scale(1) rotate(180deg);
 	}
-
-	@keyframes sparkleFade {
-		0%, 100% {
-			opacity: 0;
-			transform: scale(0.2) rotate(0deg);
-		}
-		50% {
-			opacity: 0.9;
-			transform: scale(1) rotate(180deg);
-		}
-	}
+}
 </style>
 
 <script>
-	// Interactive Mother-of-pearl Sparkle Particles and Mouse Light Sheen Effect
-	function initPearlEffects() {
-		const container = document.getElementById('hero-sparks-container');
-		if (!container) return;
+// Interactive Mother-of-pearl Sparkle Particles and Mouse Light Sheen Effect
+function initPearlEffects() {
+	const container = document.getElementById('hero-sparks-container');
+	if (!container) return;
 
-		container.innerHTML = '';
+	container.innerHTML = '';
 
-		// Create delicate floating mother-of-pearl flecks
-		const particleCount = 18;
-		for (let i = 0; i < particleCount; i++) {
-			const sparkle = document.createElement('div');
-			sparkle.className = 'pearl-sparkle';
-			
-			const size = Math.random() * 6 + 3; // 3px to 9px
-			sparkle.style.width = `${size}px`;
-			sparkle.style.height = `${size}px`;
-			sparkle.style.left = `${Math.random() * 100}%`;
-			sparkle.style.top = `${Math.random() * 100}%`;
-			sparkle.style.animationDelay = `${Math.random() * 5}s`;
-			sparkle.style.animationDuration = `${Math.random() * 3 + 2.5}s`;
+	// Create delicate floating mother-of-pearl flecks
+	const particleCount = 18;
+	for (let i = 0; i < particleCount; i++) {
+		const sparkle = document.createElement('div');
+		sparkle.className = 'pearl-sparkle';
 
-			container.appendChild(sparkle);
-		}
+		const size = Math.random() * 6 + 3; // 3px to 9px
+		sparkle.style.width = `${size}px`;
+		sparkle.style.height = `${size}px`;
+		sparkle.style.left = `${Math.random() * 100}%`;
+		sparkle.style.top = `${Math.random() * 100}%`;
+		sparkle.style.animationDelay = `${Math.random() * 5}s`;
+		sparkle.style.animationDuration = `${Math.random() * 3 + 2.5}s`;
 
-		// Responsive Touch / Mouse move light reflection
-		const heroSection = document.getElementById('hero-touch-section');
-		const ambientGlow = heroSection?.querySelector('.hero-ambient-glow') as HTMLElement | null;
-
-		if (heroSection && ambientGlow) {
-			heroSection.addEventListener('mousemove', (e: MouseEvent) => {
-				const rect = heroSection.getBoundingClientRect();
-				const x = e.clientX - rect.left;
-				const y = e.clientY - rect.top;
-				
-				ambientGlow.style.left = `${x}px`;
-				ambientGlow.style.top = `${y}px`;
-				ambientGlow.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
-			});
-		}
+		container.appendChild(sparkle);
 	}
 
-	initPearlEffects();
-	document.addEventListener('astro:page-load', initPearlEffects);
+	// Responsive Touch / Mouse move light reflection
+	const heroSection = document.getElementById('hero-touch-section');
+	const ambientGlow = heroSection?.querySelector(
+		'.hero-ambient-glow',
+	) as HTMLElement | null;
+
+	if (heroSection && ambientGlow) {
+		heroSection.addEventListener('mousemove', (e: MouseEvent) => {
+			const rect = heroSection.getBoundingClientRect();
+			const x = e.clientX - rect.left;
+			const y = e.clientY - rect.top;
+
+			ambientGlow.style.left = `${x}px`;
+			ambientGlow.style.top = `${y}px`;
+			ambientGlow.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+		});
+	}
+}
+
+initPearlEffects();
+document.addEventListener('astro:page-load', initPearlEffects);
 </script>

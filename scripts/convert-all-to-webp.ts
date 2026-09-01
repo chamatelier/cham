@@ -32,9 +32,7 @@ const deleteOriginal = process.argv.some(
 	(arg) => arg === '--delete' || arg === '-d',
 );
 
-const replaceCodeRefs = !process.argv.some(
-	(arg) => arg === '--no-replace',
-);
+const replaceCodeRefs = !process.argv.some((arg) => arg === '--no-replace');
 
 const qualityArg = process.argv.find((arg) => arg.startsWith('--quality='));
 const quality = qualityArg
@@ -114,11 +112,11 @@ const imageGlob = new Bun.Glob(
 
 interface ConvertedPair {
 	originalPath: string; // e.g. "public/images/box.png"
-	newPath: string;      // e.g. "public/images/box.webp"
+	newPath: string; // e.g. "public/images/box.webp"
 	originalPublicPath?: string; // e.g. "/images/box.png"
-	newPublicPath?: string;      // e.g. "/images/box.webp"
+	newPublicPath?: string; // e.g. "/images/box.webp"
 	originalName: string; // e.g. "box.png"
-	newName: string;      // e.g. "box.webp"
+	newName: string; // e.g. "box.webp"
 }
 
 const convertedFiles: ConvertedPair[] = [];
@@ -197,7 +195,9 @@ for await (const match of imageGlob.scan({ cwd: cleanTargetDir, dot: false })) {
 console.log('✨ All images converted to WebP successfully!');
 
 if (replaceCodeRefs && convertedFiles.length > 0) {
-	console.log('\n📝 Scanning and updating file references across the project...');
+	console.log(
+		'\n📝 Scanning and updating file references across the project...',
+	);
 
 	// Build replacement rules, longest/most-specific matches first
 	const replacements: { search: string; replace: string }[] = [];
@@ -269,7 +269,9 @@ if (replaceCodeRefs && convertedFiles.length > 0) {
 			if (changedInFile > 0 && updatedText !== originalText) {
 				await Bun.write(normalized, updatedText);
 				modifiedCount++;
-				console.log(`  ✓ Updated ${normalized} (${changedInFile} reference${changedInFile > 1 ? 's' : ''})`);
+				console.log(
+					`  ✓ Updated ${normalized} (${changedInFile} reference${changedInFile > 1 ? 's' : ''})`,
+				);
 			}
 		} catch (err) {
 			console.error(`  ✗ Error updating ${normalized}:`, err);

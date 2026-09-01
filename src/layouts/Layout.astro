@@ -73,7 +73,10 @@ const rssHref = getRelativeLocaleUrl(
 		<link rel="sitemap" href={getAssetPath("sitemap-index.xml")}>
 
 		<!-- Open Graph -->
-		<meta property="og:locale" content={(Astro.currentLocale ?? site.lang) === 'en' ? 'en_US' : 'vi_VN'}>
+		<meta
+			property="og:locale"
+			content={(Astro.currentLocale ?? site.lang) === 'en' ? 'en_US' : 'vi_VN'}
+		>
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content={site.title}>
 		<meta property="og:title" content={title}>

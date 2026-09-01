@@ -113,7 +113,7 @@ export const vi: UIStrings = {
 		missionBody1:
 			'Khơi dậy vẻ đẹp tiềm ẩn của di sản văn hóa Việt Nam, chúng tôi khéo léo kết tinh những giá trị ấy vào từng món quà tinh xảo và độc bản.',
 		missionBody2:
-			'Vượt lên trên một sản phẩm vật lý thông thường, <strong>Chạm Atelier</strong> mang đến sợi dây gắn kết tâm hồn — nơi mỗi cái <em>\'Chạm\'</em> để lại một dấu <em>\'Ấn\'</em> khó phai, và mỗi món quà trở thành câu chuyện tự hào về nguồn cội dân tộc.',
+			"Vượt lên trên một sản phẩm vật lý thông thường, <strong>Chạm Atelier</strong> mang đến sợi dây gắn kết tâm hồn — nơi mỗi cái <em>'Chạm'</em> để lại một dấu <em>'Ấn'</em> khó phai, và mỗi món quà trở thành câu chuyện tự hào về nguồn cội dân tộc.",
 		missionQuoteLabel: 'A Touch to Remember',
 		missionQuoteText:
 			'Chúng tôi tin rằng món quà ý nghĩa nhất chính là món quà chạm được vào cảm xúc người nhận, mang hơi thở văn hóa và giá trị trường tồn qua năm tháng.',
@@ -169,7 +169,8 @@ export const vi: UIStrings = {
 			'Gửi thông điệp của bạn, đội ngũ sáng tạo của Chạm Atelier sẽ liên hệ tư vấn giải pháp quà tặng và thiết kế không gian trong thời gian sớm nhất.',
 		workshopTitle: 'Xưởng & Không gian trưng bày',
 		workshopAddressLabel: 'Địa chỉ',
-		workshopAddress: 'Số 186 Phố Kim Ngưu, Phường Bạch Mai, TP. Hà Nội, Việt Nam.',
+		workshopAddress:
+			'Số 186 Phố Kim Ngưu, Phường Bạch Mai, TP. Hà Nội, Việt Nam.',
 		contactInfoTitle: 'Chạm Atelier',
 		contactInfoDesc:
 			'Mọi thông tin liên hệ đặt hàng dự án B2B, quà tặng ngoại giao và hỗ trợ chăm sóc khách hàng:',
@@ -215,7 +216,8 @@ export const vi: UIStrings = {
 		section1Body2:
 			'Đối với các đơn hàng quà tặng doanh nghiệp may đo theo yêu cầu (Bespoke), Chạm Atelier hỗ trợ kiểm tra và nghiệm thu sản phẩm ngay tại thời điểm bàn giao theo hợp đồng ký kết.',
 		section2Title: 'Điều kiện chấp nhận đổi trả',
-		section2Intro: 'Sản phẩm được chấp nhận đổi trả khi đáp ứng một trong các điều kiện sau:',
+		section2Intro:
+			'Sản phẩm được chấp nhận đổi trả khi đáp ứng một trong các điều kiện sau:',
 		section2Item1:
 			'Sản phẩm bị nứt, vỡ, móp méo, trầy xước bề mặt sơn mài/gốm/gỗ do quá trình vận chuyển.',
 		section2Item2:
@@ -388,17 +390,17 @@ export const en: UIStrings = {
 		missionBody1:
 			'Awakening the hidden beauty of Vietnamese cultural heritage, we skillfully crystallize those values into each exquisite and unique gift.',
 		missionBody2:
-			'Beyond a mere physical product, <strong>Chạm Atelier</strong> delivers a soul-binding connection — where every <em>\'Touch\'</em> leaves an indelible <em>\'Impression\'</em>, and every gift becomes a proud story of our ethnic origins.',
+			"Beyond a mere physical product, <strong>Chạm Atelier</strong> delivers a soul-binding connection — where every <em>'Touch'</em> leaves an indelible <em>'Impression'</em>, and every gift becomes a proud story of our ethnic origins.",
 		missionQuoteLabel: 'A Touch to Remember',
 		missionQuoteText:
-			'We believe the most meaningful gift is one that touches the recipient\'s emotions, carrying the breath of culture and enduring values through the ages.',
+			"We believe the most meaningful gift is one that touches the recipient's emotions, carrying the breath of culture and enduring values through the ages.",
 		visionLabel: 'Strategic Vision',
 		visionMainTitle: 'Bridging Heritage Excellence with Contemporary Life',
-		visionSubtitle: 'Vietnam\'s #1 Cultural Gift Brand',
+		visionSubtitle: "Vietnam's #1 Cultural Gift Brand",
 		visionDescription:
-			'Becoming Vietnam\'s leading cultural gift brand, harmonizing the nation\'s heritage essence with the rhythm of modern life and reaching international horizons.',
+			"Becoming Vietnam's leading cultural gift brand, harmonizing the nation's heritage essence with the rhythm of modern life and reaching international horizons.",
 		visionCardLabel: 'BRAND VISION',
-		visionCardTitle: 'Vietnam\'s #1 Cultural Gift Brand',
+		visionCardTitle: "Vietnam's #1 Cultural Gift Brand",
 		coreValuesBadge: 'PHILOSOPHY IN ACTION',
 		coreValuesTitle: 'The Core Values That Define Chạm',
 		coreValuesDesc:
@@ -411,11 +413,11 @@ export const en: UIStrings = {
 			'Pursuing absolute refinement through dozens of meticulous stages under the skilled hands of experienced village artisans, infusing dedication into every detail.',
 		value3Title: 'Emotion & Lasting Impression',
 		value3Desc:
-			'Placing the recipient\'s emotions at the center, transforming every gift into a complete cultural bridge that leaves a profound and unforgettable impression over time.',
+			"Placing the recipient's emotions at the center, transforming every gift into a complete cultural bridge that leaves a profound and unforgettable impression over time.",
 		orgProfileBadge: 'PRODUCTION CAPACITY & CRAFTSMANSHIP',
 		orgProfileTitle: 'Production Capacity & Craft Village Network',
 		orgProfileDesc:
-			'The production capacity of <strong>Chạm Atelier</strong> lies not only in processes but in the hands of artisans preserving the nation\'s cultural soul. We are proud to build a closely interconnected network with renowned traditional craft villages across the Red River Delta and Northern Vietnam.',
+			"The production capacity of <strong>Chạm Atelier</strong> lies not only in processes but in the hands of artisans preserving the nation's cultural soul. We are proud to build a closely interconnected network with renowned traditional craft villages across the Red River Delta and Northern Vietnam.",
 		craft1Title: 'Ha Thai Lacquerware',
 		craft1Desc:
 			'The dimensional depth of traditional lacquer techniques, through many painstaking layers of polishing and curing, creating a uniquely deep glossy surface.',
@@ -430,7 +432,7 @@ export const en: UIStrings = {
 			'The rustic yet elegant character of woodcraft products, with refined forms suited for contemporary living spaces and architectural decoration.',
 		craft5Title: 'Van Phuc Silk',
 		craft5Desc:
-			'The shuttle\'s rhythm from a thousand-year-old silk village — soft, lustrous, perfect for diplomatic gift sets and luxury fashion.',
+			"The shuttle's rhythm from a thousand-year-old silk village — soft, lustrous, perfect for diplomatic gift sets and luxury fashion.",
 		craft6Title: 'Phu Vinh Bamboo Weave & Chuong Conical Hats',
 		craft6Desc:
 			'The graceful, resilient beauty of bamboo weaving combined with the charming tradition of conical hats from the ancient land of Doai.',
@@ -441,7 +443,7 @@ export const en: UIStrings = {
 		badgeText: 'CONNECT WITH US',
 		title: 'Contact & Bespoke Orders',
 		headerDesc:
-			'Send us your message and Chạm Atelier\'s creative team will get in touch to consult on gift solutions and space design as soon as possible.',
+			"Send us your message and Chạm Atelier's creative team will get in touch to consult on gift solutions and space design as soon as possible.",
 		workshopTitle: 'Workshop & Showroom',
 		workshopAddressLabel: 'Address',
 		workshopAddress: '186 Kim Nguu Street, Bach Mai Ward, Hanoi, Vietnam.',
@@ -483,16 +485,18 @@ export const en: UIStrings = {
 		badgeText: 'CUSTOMER CARE & WARRANTY',
 		title: 'Return, Refund & Warranty Policy',
 		headerDesc:
-			'At <strong>Chạm Atelier</strong>, each traditional handcrafted creation embodies our artisans\' dedication. We are committed to providing the most reassuring experience with clear and attentive policies.',
+			"At <strong>Chạm Atelier</strong>, each traditional handcrafted creation embodies our artisans' dedication. We are committed to providing the most reassuring experience with clear and attentive policies.",
 		section1Title: 'Return Eligibility Window',
 		section1Body1:
 			'Customers may request an exchange or return within <strong>7 days</strong> of verified delivery receipt from our courier partners.',
 		section1Body2:
 			'For custom tailored bespoke corporate orders, quality inspection and acceptance take place upon handover according to the signed agreement.',
 		section2Title: 'Return Conditions',
-		section2Intro: 'Returns and exchanges are accepted when meeting any of the following criteria:',
+		section2Intro:
+			'Returns and exchanges are accepted when meeting any of the following criteria:',
 		section2Item1: 'Items cracked, chipped, or scratched in transit.',
-		section2Item2: 'Incorrect product SKU, color, or specifications compared to confirmed order.',
+		section2Item2:
+			'Incorrect product SKU, color, or specifications compared to confirmed order.',
 		section2Item3:
 			'Manufacturing defect originating from craft production (lacquer peeling, core ceramic defect, joint defect not caused by external impact).',
 		section2Item4:
@@ -501,7 +505,8 @@ export const en: UIStrings = {
 		section3Item1: 'Requests made after the 7-day period.',
 		section3Item2:
 			'Damage caused by improper care or misuse (submerging lacquer in water, drops, extreme heat).',
-		section3Item3: 'Natural glaze variations inherent to authentic handmade crafts previously described.',
+		section3Item3:
+			'Natural glaze variations inherent to authentic handmade crafts previously described.',
 		section3Item4:
 			'Bespoke personalized gift sets with custom client branding/engraving (unless defective from manufacturing).',
 		section4Title: '3-Step Resolution Process',

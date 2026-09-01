@@ -28,12 +28,16 @@ const t = useTranslations(locale);
 					>{t.policy.breadcrumbHome}</a
 				>
 				<span>/</span>
-				<span class="text-stone-900 font-medium">{t.policy.breadcrumbCurrent}</span>
+				<span class="text-stone-900 font-medium"
+					>{t.policy.breadcrumbCurrent}</span
+				>
 			</nav>
 
 			<!-- Header -->
 			<div class="space-y-4 border-b border-stone-200/80 pb-8">
-				<span class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase">
+				<span
+					class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
+				>
 					{t.policy.badgeText}
 				</span>
 				<h1
@@ -42,15 +46,25 @@ const t = useTranslations(locale);
 				>
 					{t.policy.title}
 				</h1>
-				<p class="text-stone-600 text-base sm:text-lg leading-relaxed" set:html={t.policy.headerDesc} />
+				<p
+					class="text-stone-600 text-base sm:text-lg leading-relaxed"
+					set:html={t.policy.headerDesc}
+				/>
 			</div>
 
 			<!-- Policy Content -->
-			<div class="space-y-10 text-stone-700 leading-relaxed font-sans text-base sm:text-lg">
+			<div
+				class="space-y-10 text-stone-700 leading-relaxed font-sans text-base sm:text-lg"
+			>
 				<!-- Section 1 -->
-				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+				<section
+					class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs"
+				>
 					<div class="flex items-center gap-3">
-						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">01</span>
+						<span
+							class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base"
+							>01</span
+						>
 						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
 							{t.policy.section1Title}
 						</h2>
@@ -62,9 +76,14 @@ const t = useTranslations(locale);
 				</section>
 
 				<!-- Section 2 -->
-				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+				<section
+					class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs"
+				>
 					<div class="flex items-center gap-3">
-						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">02</span>
+						<span
+							class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base"
+							>02</span
+						>
 						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
 							{t.policy.section2Title}
 						</h2>
@@ -81,9 +100,14 @@ const t = useTranslations(locale);
 				</section>
 
 				<!-- Section 3 -->
-				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+				<section
+					class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs"
+				>
 					<div class="flex items-center gap-3">
-						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">03</span>
+						<span
+							class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base"
+							>03</span
+						>
 						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
 							{t.policy.section3Title}
 						</h2>
@@ -99,33 +123,70 @@ const t = useTranslations(locale);
 				</section>
 
 				<!-- Section 4 -->
-				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+				<section
+					class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs"
+				>
 					<div class="flex items-center gap-3">
-						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">04</span>
+						<span
+							class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base"
+							>04</span
+						>
 						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
 							{t.policy.section4Title}
 						</h2>
 					</div>
 					<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 pl-2 sm:pl-11">
-						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
-							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">{t.policy.section4Step1Title}</div>
-							<p class="text-xs text-stone-600" set:html={t.policy.section4Step1Desc} />
+						<div
+							class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2"
+						>
+							<div
+								class="font-serif font-bold text-[#b45309] text-sm uppercase"
+							>
+								{t.policy.section4Step1Title}
+							</div>
+							<p
+								class="text-xs text-stone-600"
+								set:html={t.policy.section4Step1Desc}
+							/>
 						</div>
-						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
-							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">{t.policy.section4Step2Title}</div>
-							<p class="text-xs text-stone-600" set:html={t.policy.section4Step2Desc} />
+						<div
+							class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2"
+						>
+							<div
+								class="font-serif font-bold text-[#b45309] text-sm uppercase"
+							>
+								{t.policy.section4Step2Title}
+							</div>
+							<p
+								class="text-xs text-stone-600"
+								set:html={t.policy.section4Step2Desc}
+							/>
 						</div>
-						<div class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2">
-							<div class="font-serif font-bold text-[#b45309] text-sm uppercase">{t.policy.section4Step3Title}</div>
-							<p class="text-xs text-stone-600" set:html={t.policy.section4Step3Desc} />
+						<div
+							class="bg-[#fdfbf7] p-4 rounded-2xl border border-stone-200 space-y-2"
+						>
+							<div
+								class="font-serif font-bold text-[#b45309] text-sm uppercase"
+							>
+								{t.policy.section4Step3Title}
+							</div>
+							<p
+								class="text-xs text-stone-600"
+								set:html={t.policy.section4Step3Desc}
+							/>
 						</div>
 					</div>
 				</section>
 
 				<!-- Section 5 -->
-				<section class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs">
+				<section
+					class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs"
+				>
 					<div class="flex items-center gap-3">
-						<span class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base">05</span>
+						<span
+							class="size-8 rounded-xl bg-amber-100 text-[#b45309] flex items-center justify-center font-bold font-serif text-base"
+							>05</span
+						>
 						<h2 class="text-xl sm:text-2xl font-serif font-bold text-stone-900">
 							{t.policy.section5Title}
 						</h2>
@@ -138,7 +199,9 @@ const t = useTranslations(locale);
 			</div>
 
 			<!-- Contact Help Box -->
-			<div class="bg-[#5c3e21] text-white p-8 rounded-3xl space-y-4 text-center">
+			<div
+				class="bg-[#5c3e21] text-white p-8 rounded-3xl space-y-4 text-center"
+			>
 				<h3 class="text-2xl font-serif font-bold">{t.policy.helpBoxTitle}</h3>
 				<p class="text-amber-100/90 text-sm sm:text-base max-w-xl mx-auto">
 					{t.policy.helpBoxDesc}

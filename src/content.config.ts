@@ -7,7 +7,7 @@ export const BLOG_PATH = 'src/content/posts';
 export const PRODUCTS_PATH = 'src/content/products';
 
 const posts = defineCollection({
-	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: `./${BLOG_PATH}` }),
+	loader: glob({ pattern: '**/[^_]*.md', base: `./${BLOG_PATH}` }),
 	schema: ({ image }) =>
 		z.object({
 			author: z.string().default(config.site.author),
@@ -26,7 +26,7 @@ const posts = defineCollection({
 });
 
 const products = defineCollection({
-	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: `./${PRODUCTS_PATH}` }),
+	loader: glob({ pattern: '**/[^_]*.md', base: `./${PRODUCTS_PATH}` }),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),

@@ -31,7 +31,10 @@ function getProductSlugPath(id: string, filePath: string | undefined): string {
 /**
  * Returns the slug-only path for use as a route param in `getStaticPaths`.
  */
-export function getProductSlug(id: string, filePath: string | undefined): string {
+export function getProductSlug(
+	id: string,
+	filePath: string | undefined,
+): string {
 	return `/${getProductSlugPath(id, filePath)}`;
 }
 
@@ -43,5 +46,8 @@ export function getProductUrl(
 	filePath: string | undefined,
 	locale: string | undefined = config.site.lang,
 ): string {
-	return getRelativeLocaleUrl(locale, `products/${getProductSlugPath(id, filePath)}`);
+	return getRelativeLocaleUrl(
+		locale,
+		`products/${getProductSlugPath(id, filePath)}`,
+	);
 }

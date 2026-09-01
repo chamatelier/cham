@@ -18,7 +18,7 @@
 :root,
 [data-theme="light"] {
 	--primary: #6d4c2b; /* Rich earthy brown */
-	--secondary: #4F709C; /* Secondary muted slate blue */
+	--secondary: #4f709c; /* Secondary muted slate blue */
 	--background: #fdfbf7; /* Clean warm soft white */
 	--foreground: #1c1917; /* Dark warm charcoal */
 	--accent: #b45309; /* Warm amber / terracotta */
@@ -32,7 +32,7 @@
 /* Dark theme values */
 [data-theme="dark"] {
 	--primary: #8d633b;
-	--secondary: #4F709C;
+	--secondary: #4f709c;
 	--background: #1c1917;
 	--foreground: #fdfbf7;
 	--accent: #d97706;
