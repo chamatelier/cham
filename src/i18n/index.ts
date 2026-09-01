@@ -16,12 +16,3 @@ export function useTranslations(locale?: string): UIStrings {
 	return dictionaries[defaultLang];
 }
 
-/**
- * Safely parse a locale string or fallback to defaultLang ('vi').
- */
-export function getLocale(locale?: string): SupportedLocale {
-	if (locale && (supportedLocales as readonly string[]).includes(locale)) {
-		return locale as SupportedLocale;
-	}
-	return defaultLang;
-}
