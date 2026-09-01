@@ -86,7 +86,7 @@ const phoneUrl = `tel:${phoneNumber}`;
 </div>
 
 <script>
-import { animate, spring } from 'motion';
+import { animate } from 'motion';
 
 function initContactFab() {
 	const fabGroup = document.getElementById('contact-fab-group');
@@ -100,14 +100,14 @@ function initContactFab() {
 		animate(
 			zaloBtn,
 			{ transform: ['translateY(20px) scale(0.8)', 'translateY(0) scale(1)'], opacity: [0, 1] },
-			{ duration: 0.5, easing: spring({ stiffness: 300, damping: 20 }) },
+			{ type: 'spring', stiffness: 300, damping: 20 },
 		);
 	}
 	if (phoneBtn) {
 		animate(
 			phoneBtn,
 			{ transform: ['translateY(20px) scale(0.8)', 'translateY(0) scale(1)'], opacity: [0, 1] },
-			{ duration: 0.5, delay: 0.1, easing: spring({ stiffness: 300, damping: 20 }) },
+			{ type: 'spring', stiffness: 300, damping: 20, delay: 0.1 },
 		);
 	}
 
@@ -141,7 +141,7 @@ function initContactFab() {
 			animate(innerBtn, { scale: 0.92 }, { duration: 0.15, easing: 'ease-out' });
 		});
 		link.addEventListener('mouseup', () => {
-			animate(innerBtn, { scale: 1 }, { duration: 0.25, easing: spring({ stiffness: 400, damping: 15 }) });
+			animate(innerBtn, { scale: 1 }, { type: 'spring', stiffness: 400, damping: 15 });
 		});
 		link.addEventListener('mouseleave', () => {
 			animate(innerBtn, { scale: 1 }, { duration: 0.2, easing: 'ease-out' });
