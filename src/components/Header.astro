@@ -1,9 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import IconMenuDeep from '@/assets/icons/IconMenuDeep.svg';
-import IconX from '@/assets/icons/IconX.svg';
 import BrandLogo from './BrandLogo.astro';
-import NavMenu from './NavMenu.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import config from '@/config';
 import { stripBase, stripLocale } from '@/utils/withBase';
@@ -186,7 +184,7 @@ const isActive = (path: string) => {
 </header>
 
 <script>
-import { animate, spring } from 'motion';
+import { animate } from 'motion';
 
 function setupHeaderAnimations() {
 	const brandLogo = document.querySelector('#header-brand-logo');
@@ -208,7 +206,7 @@ function setupHeaderAnimations() {
 				],
 				opacity: [0.3, 1],
 			},
-			{ duration: 0.6, easing: spring({ stiffness: 300, damping: 20 }) },
+			{ type: 'spring', stiffness: 300, damping: 20 },
 		);
 		animate(
 			sealParts[1],
@@ -220,9 +218,10 @@ function setupHeaderAnimations() {
 				opacity: [0.3, 1],
 			},
 			{
-				duration: 0.6,
+				type: 'spring',
+				stiffness: 300,
+				damping: 20,
 				delay: 0.05,
-				easing: spring({ stiffness: 300, damping: 20 }),
 			},
 		);
 		animate(
@@ -235,9 +234,10 @@ function setupHeaderAnimations() {
 				opacity: [0.3, 1],
 			},
 			{
-				duration: 0.6,
+				type: 'spring',
+				stiffness: 300,
+				damping: 20,
 				delay: 0.1,
-				easing: spring({ stiffness: 300, damping: 20 }),
 			},
 		);
 		animate(
@@ -250,9 +250,10 @@ function setupHeaderAnimations() {
 				opacity: [0.3, 1],
 			},
 			{
-				duration: 0.6,
+				type: 'spring',
+				stiffness: 300,
+				damping: 20,
 				delay: 0.15,
-				easing: spring({ stiffness: 300, damping: 20 }),
 			},
 		);
 	}
@@ -263,22 +264,22 @@ function setupHeaderAnimations() {
 			animate(
 				sealParts[0],
 				{ transform: 'translate(-3px, -3px) rotate(-4deg)' },
-				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+				{ type: 'spring', stiffness: 450, damping: 18 },
 			);
 			animate(
 				sealParts[1],
 				{ transform: 'translate(3px, -3px) rotate(4deg)' },
-				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+				{ type: 'spring', stiffness: 450, damping: 18 },
 			);
 			animate(
 				sealParts[2],
 				{ transform: 'translate(-3px, 3px) rotate(4deg)' },
-				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+				{ type: 'spring', stiffness: 450, damping: 18 },
 			);
 			animate(
 				sealParts[3],
 				{ transform: 'translate(3px, 3px) rotate(-4deg)' },
-				{ duration: 0.25, easing: spring({ stiffness: 450, damping: 18 }) },
+				{ type: 'spring', stiffness: 450, damping: 18 },
 			);
 		}
 		if (brandName) {
@@ -288,7 +289,7 @@ function setupHeaderAnimations() {
 					transform: ['scale(1)', 'scale(1.06)', 'scale(1.03)'],
 					color: '#78350f',
 				},
-				{ duration: 0.35, easing: spring({ stiffness: 400, damping: 15 }) },
+				{ type: 'spring', stiffness: 400, damping: 15 },
 			);
 		}
 		if (brandSubtext) {
@@ -306,7 +307,7 @@ function setupHeaderAnimations() {
 				animate(
 					part,
 					{ transform: 'translate(0px, 0px) rotate(0deg)' },
-					{ duration: 0.35, easing: spring({ stiffness: 350, damping: 22 }) },
+					{ type: 'spring', stiffness: 350, damping: 22 },
 				);
 			});
 		}
@@ -345,7 +346,7 @@ function setupHeaderAnimations() {
 
 			animate(
 				ripple,
-				{ scale: [1, 8], opacity: [1, 0] },
+				{ transform: ['scale(1)', 'scale(8)'], opacity: [1, 0] },
 				{ duration: 0.55, easing: 'ease-out' },
 			).then(() => {
 				ripple.remove();
@@ -355,8 +356,10 @@ function setupHeaderAnimations() {
 		// Elastic stamp press animation
 		animate(
 			brandLogo,
-			{ scale: [1, 0.94, 1.03, 1] },
-			{ duration: 0.4, easing: spring({ stiffness: 550, damping: 16 }) },
+			{
+				transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'],
+			},
+			{ type: 'spring', stiffness: 550, damping: 16 },
 		);
 	});
 }
