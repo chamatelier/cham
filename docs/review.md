@@ -39,17 +39,6 @@ Files: `src/styles/theme.css`, `src/styles/global.css`, `src/layouts/Layout.astr
 
 Recommendation: Remove all dark theme CSS (`[data-theme="dark"]` block, `@custom-variant dark`) to reduce CSS bundle size. The variables are never applied.
 
-### 3. `motion` library imported in multiple components without bundling consideration
-
-Files: `Header.astro`, `ZaloButton.astro`
-
-Both components import `animate` and `spring` from `motion`. Since these are separate `<script>` blocks, each gets its own bundle. Consider:
-
-- Lazy-loading the animation library
-- Or consolidating into a single animation module
-
-For a marketing site, the ~30KB `motion` library overhead on every page is notable.
-
 ## 🟡 Medium Priority
 
 ### 4. Footer has hardcoded contact info alongside i18n strings
