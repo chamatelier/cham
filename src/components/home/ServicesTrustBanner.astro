@@ -1,4 +1,6 @@
 ---
+import ServiceTrustCard from './ServiceTrustCard.astro';
+
 interface Step {
 	number: string;
 	title: string;
@@ -136,46 +138,30 @@ const steps = isEn ? stepsEn : stepsVi;
 		<div
 			class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-center"
 		>
-			<div
-				class="trust-item bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-stone-200/80 space-y-2 shadow-2xs hover:shadow-md hover:border-[#b45309]/50 transition-all will-change-transform"
-			>
-				<div class="font-serif font-bold text-stone-900 text-lg">
-					VIP Cultural Gifts
-				</div>
-				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					{isEn ? "Diplomatic gifts & national identity merchandise" : "Quà tặng ngoại giao & sự kiện bản sắc dân tộc"}
-				</p>
-			</div>
-			<div
-				class="trust-item bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-stone-200/80 space-y-2 shadow-2xs hover:shadow-md hover:border-[#b45309]/50 transition-all will-change-transform"
-			>
-				<div class="font-serif font-bold text-stone-900 text-lg">
-					Architectural Deco
-				</div>
-				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					{isEn ? "Natural indigenous materials for architectural spaces" : "Vật liệu tự nhiên cho không gian kiến trúc"}
-				</p>
-			</div>
-			<div
-				class="trust-item bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-stone-200/80 space-y-2 shadow-2xs hover:shadow-md hover:border-[#b45309]/50 transition-all will-change-transform"
-			>
-				<div class="font-serif font-bold text-stone-900 text-lg">
-					Charm - Lacquer
-				</div>
-				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					{isEn ? "Intricate lacquer and mother-of-pearl art" : "Nghệ thuật sơn mài & khảm trai tinh xảo"}
-				</p>
-			</div>
-			<div
-				class="trust-item bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-stone-200/80 space-y-2 shadow-2xs hover:shadow-md hover:border-[#b45309]/50 transition-all will-change-transform"
-			>
-				<div class="font-serif font-bold text-stone-900 text-lg">
-					Wooden Decor
-				</div>
-				<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-					{isEn ? "Rustic and sustainable handcrafted woodwork" : "Chế tác gỗ thủ công mộc mạc và bền vững"}
-				</p>
-			</div>
+			<ServiceTrustCard
+				title="VIP Cultural Gifts"
+				description={isEn ? "Diplomatic gifts & national identity merchandise" : "Quà tặng ngoại giao & sự kiện bản sắc dân tộc"}
+				image="/images/box.webp"
+				imageAlt={isEn ? "Diplomatic gifts & national identity merchandise" : "Quà tặng ngoại giao & sự kiện bản sắc dân tộc"}
+			/>
+			<ServiceTrustCard
+				title="Architectural Deco"
+				description={isEn ? "Natural indigenous materials for architectural spaces" : "Vật liệu tự nhiên cho không gian kiến trúc"}
+				image="/images/deco-0.png"
+				imageAlt={isEn ? "Natural indigenous materials for architectural spaces" : "Vật liệu tự nhiên cho không gian kiến trúc"}
+			/>
+			<ServiceTrustCard
+				title="Charm - Lacquer"
+				description={isEn ? "Intricate lacquer and mother-of-pearl art" : "Nghệ thuật sơn mài & khảm trai tinh xảo"}
+				image="/images/charm.webp"
+				imageAlt={isEn ? "Intricate lacquer and mother-of-pearl art" : "Nghệ thuật sơn mài & khảm trai tinh xảo"}
+			/>
+			<ServiceTrustCard
+				title="Wooden Decor"
+				description={isEn ? "Rustic and sustainable handcrafted woodwork" : "Chế tác gỗ thủ công mộc mạc và bền vững"}
+				image="/images/deco-1.png"
+				imageAlt={isEn ? "Rustic and sustainable handcrafted woodwork" : "Chế tác gỗ thủ công mộc mạc và bền vững"}
+			/>
 		</div>
 
 		<!-- 7-Step Responsible Production & Quality Control Process -->
