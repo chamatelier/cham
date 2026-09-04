@@ -13,7 +13,9 @@ const { title, description, image, imageAlt = title } = Astro.props;
 	class="trust-item bg-white/80 backdrop-blur-sm p-6 sm:p-7 rounded-2xl border border-stone-200/80 space-y-4 shadow-2xs hover:shadow-md hover:border-[#b45309]/50 transition-all will-change-transform flex flex-col justify-between min-h-[500px] sm:min-h-[500px]"
 >
 	<div class="space-y-2.5">
-		<div class="font-serif font-bold text-stone-900 text-lg sm:text-xl">
+		<div
+			class="font-serif font-bold text-stone-900 text-lg sm:text-xl whitespace-pre-line"
+		>
 			{title}
 		</div>
 		<p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
