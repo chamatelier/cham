@@ -1,4 +1,5 @@
 ---
+import ProcessStepCard from './ProcessStepCard.astro';
 import ServiceTrustCard from './ServiceTrustCard.astro';
 
 interface Step {
@@ -236,167 +237,46 @@ const steps = isEn ? stepsEn : stepsVi;
 				</div>
 
 				<!-- Step 01: Top (Angle ~ -90° / 12 o'clock) -->
-				<div
-					class="absolute left-1/2 -translate-x-1/2 top-0 w-[300px] z-30 group"
-				>
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[0].badgeColor}`}
-							>
-								{steps[0].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[0].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[0].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[0]}
+					className="absolute left-1/2 -translate-x-1/2 -top-2 w-[350px] z-30"
+				/>
 
 				<!-- Step 02: Top-Right (Angle ~ -38.5° / 1:30 position) -->
-				<div class="absolute right-0 top-12 w-[310px] z-30 group">
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[1].badgeColor}`}
-							>
-								{steps[1].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[1].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[1].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[1]}
+					className="absolute -right-4 top-10 w-[350px] z-30"
+				/>
 
 				<!-- Step 03: Middle-Right (Angle ~ +13° / 3:30 position) -->
-				<div class="absolute right-0 top-[260px] w-[310px] z-30 group">
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[2].badgeColor}`}
-							>
-								{steps[2].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[2].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[2].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[2]}
+					className="absolute -right-4 top-[260px] w-[350px] z-30"
+				/>
 
 				<!-- Step 04: Bottom-Right (Angle ~ +64° / 5:00 position) -->
-				<div class="absolute right-12 bottom-0 w-[310px] z-30 group">
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[3].badgeColor}`}
-							>
-								{steps[3].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[3].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[3].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[3]}
+					className="absolute right-8 -bottom-2 w-[350px] z-30"
+				/>
 
 				<!-- Step 05: Bottom-Left (Angle ~ +115.5° / 7:00 position) -->
-				<div class="absolute left-12 bottom-0 w-[310px] z-30 group">
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[4].badgeColor}`}
-							>
-								{steps[4].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[4].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[4].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[4]}
+					className="absolute left-8 -bottom-2 w-[350px] z-30"
+				/>
 
 				<!-- Step 06: Middle-Left (Angle ~ +167° / 8:30 position) -->
-				<div class="absolute left-0 top-[260px] w-[310px] z-30 group">
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[5].badgeColor}`}
-							>
-								{steps[5].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[5].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[5].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[5]}
+					className="absolute -left-4 top-[260px] w-[350px] z-30"
+				/>
 
 				<!-- Step 07: Top-Left (Angle ~ -141.5° / 10:30 position) -->
-				<div class="absolute left-0 top-12 w-[310px] z-30 group">
-					<div
-						class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-4 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
-					>
-						<div class="flex items-center gap-3 mb-1.5">
-							<span
-								class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${steps[6].badgeColor}`}
-							>
-								{steps[6].number}
-							</span>
-							<h3
-								class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
-							>
-								{steps[6].title}
-							</h3>
-						</div>
-						<p class="text-stone-600 text-xs leading-relaxed pl-10">
-							{steps[6].description}
-						</p>
-					</div>
-				</div>
+				<ProcessStepCard
+					{...steps[6]}
+					className="absolute -left-4 top-10 w-[350px] z-30"
+				/>
 			</div>
 
 			<!-- Tablet & Mobile Layout: Compact Center Wheel + Surrounding Cards -->
