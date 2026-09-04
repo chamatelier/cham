@@ -120,7 +120,66 @@ const stepsEn: Step[] = [
 	},
 ];
 
+// Trust service highlights
+const trustServicesVi = [
+	{
+		title: 'VIP Cultural Gifts',
+		description: 'Quà tặng ngoại giao & sự kiện bản sắc dân tộc',
+		image: '/images/box.webp',
+	},
+	{
+		title: 'Architectural Deco',
+		description: 'Vật liệu tự nhiên cho không gian kiến trúc',
+		image: '/images/deco-0.png',
+	},
+	{
+		title: 'Charm - Lacquer',
+		description: 'Nghệ thuật sơn mài & khảm trai tinh xảo',
+		image: '/images/charm.webp',
+	},
+	{
+		title: 'Wooden Decor',
+		description: 'Chế tác gỗ thủ công mộc mạc và bền vững',
+		image: '/images/deco-1.png',
+	},
+];
+
+const trustServicesEn = [
+	{
+		title: 'VIP Cultural Gifts',
+		description: 'Diplomatic gifts & national identity merchandise',
+		image: '/images/box.webp',
+	},
+	{
+		title: 'Architectural Deco',
+		description: 'Natural indigenous materials for architectural spaces',
+		image: '/images/deco-0.png',
+	},
+	{
+		title: 'Charm - Lacquer',
+		description: 'Intricate lacquer and mother-of-pearl art',
+		image: '/images/charm.webp',
+	},
+	{
+		title: 'Wooden Decor',
+		description: 'Rustic and sustainable handcrafted woodwork',
+		image: '/images/deco-1.png',
+	},
+];
+
+const trustServices = isEn ? trustServicesEn : trustServicesVi;
 const steps = isEn ? stepsEn : stepsVi;
+
+// Orbital positions for the 7 desktop process steps around the circular infographic
+const orbitalPositions = [
+	'absolute left-1/2 -translate-x-1/2 -top-2 w-[350px] z-30', // Step 01: Top (12 o'clock)
+	'absolute -right-4 top-10 w-[350px] z-30', // Step 02: Top-Right (1:30)
+	'absolute -right-4 top-[260px] w-[350px] z-30', // Step 03: Middle-Right (3:30)
+	'absolute right-8 -bottom-2 w-[350px] z-30', // Step 04: Bottom-Right (5:00)
+	'absolute left-8 -bottom-2 w-[350px] z-30', // Step 05: Bottom-Left (7:00)
+	'absolute -left-4 top-[260px] w-[350px] z-30', // Step 06: Middle-Left (8:30)
+	'absolute -left-4 top-10 w-[350px] z-30', // Step 07: Top-Left (10:30)
+];
 ---
 
 <section
@@ -139,30 +198,14 @@ const steps = isEn ? stepsEn : stepsVi;
 		<div
 			class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-center"
 		>
-			<ServiceTrustCard
-				title="VIP Cultural Gifts"
-				description={isEn ? "Diplomatic gifts & national identity merchandise" : "Quà tặng ngoại giao & sự kiện bản sắc dân tộc"}
-				image="/images/box.webp"
-				imageAlt={isEn ? "Diplomatic gifts & national identity merchandise" : "Quà tặng ngoại giao & sự kiện bản sắc dân tộc"}
-			/>
-			<ServiceTrustCard
-				title="Architectural Deco"
-				description={isEn ? "Natural indigenous materials for architectural spaces" : "Vật liệu tự nhiên cho không gian kiến trúc"}
-				image="/images/deco-0.png"
-				imageAlt={isEn ? "Natural indigenous materials for architectural spaces" : "Vật liệu tự nhiên cho không gian kiến trúc"}
-			/>
-			<ServiceTrustCard
-				title="Charm - Lacquer"
-				description={isEn ? "Intricate lacquer and mother-of-pearl art" : "Nghệ thuật sơn mài & khảm trai tinh xảo"}
-				image="/images/charm.webp"
-				imageAlt={isEn ? "Intricate lacquer and mother-of-pearl art" : "Nghệ thuật sơn mài & khảm trai tinh xảo"}
-			/>
-			<ServiceTrustCard
-				title="Wooden Decor"
-				description={isEn ? "Rustic and sustainable handcrafted woodwork" : "Chế tác gỗ thủ công mộc mạc và bền vững"}
-				image="/images/deco-1.png"
-				imageAlt={isEn ? "Rustic and sustainable handcrafted woodwork" : "Chế tác gỗ thủ công mộc mạc và bền vững"}
-			/>
+			{trustServices.map((service) => (
+				<ServiceTrustCard
+					title={service.title}
+					description={service.description}
+					image={service.image}
+					imageAlt={service.description}
+				/>
+			))}
 		</div>
 
 		<!-- 7-Step Responsible Production & Quality Control Process -->
@@ -236,47 +279,13 @@ const steps = isEn ? stepsEn : stepsVi;
 					</div>
 				</div>
 
-				<!-- Step 01: Top (Angle ~ -90° / 12 o'clock) -->
-				<ProcessStepCard
-					{...steps[0]}
-					className="absolute left-1/2 -translate-x-1/2 -top-2 w-[350px] z-30"
-				/>
-
-				<!-- Step 02: Top-Right (Angle ~ -38.5° / 1:30 position) -->
-				<ProcessStepCard
-					{...steps[1]}
-					className="absolute -right-4 top-10 w-[350px] z-30"
-				/>
-
-				<!-- Step 03: Middle-Right (Angle ~ +13° / 3:30 position) -->
-				<ProcessStepCard
-					{...steps[2]}
-					className="absolute -right-4 top-[260px] w-[350px] z-30"
-				/>
-
-				<!-- Step 04: Bottom-Right (Angle ~ +64° / 5:00 position) -->
-				<ProcessStepCard
-					{...steps[3]}
-					className="absolute right-8 -bottom-2 w-[350px] z-30"
-				/>
-
-				<!-- Step 05: Bottom-Left (Angle ~ +115.5° / 7:00 position) -->
-				<ProcessStepCard
-					{...steps[4]}
-					className="absolute left-8 -bottom-2 w-[350px] z-30"
-				/>
-
-				<!-- Step 06: Middle-Left (Angle ~ +167° / 8:30 position) -->
-				<ProcessStepCard
-					{...steps[5]}
-					className="absolute -left-4 top-[260px] w-[350px] z-30"
-				/>
-
-				<!-- Step 07: Top-Left (Angle ~ -141.5° / 10:30 position) -->
-				<ProcessStepCard
-					{...steps[6]}
-					className="absolute -left-4 top-10 w-[350px] z-30"
-				/>
+				<!-- 7 Process Steps placed orbitally around the center wheel -->
+				{steps.map((step, index) => (
+					<ProcessStepCard
+						{...step}
+						className={orbitalPositions[index]}
+					/>
+				))}
 			</div>
 
 			<!-- Tablet & Mobile Layout: Compact Center Wheel + Surrounding Cards -->
@@ -326,24 +335,12 @@ const steps = isEn ? stepsEn : stepsVi;
 				<!-- Step Cards Grid -->
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					{steps.map((step, index) => (
-							<div
-								class={`bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-5 shadow-md border border-stone-200/90 space-y-2.5 hover:border-[#b45309]/50 transition-all ${
-									index === 6 ? 'sm:col-span-2' : ''
-								}`}
-							>
-								<div class="flex items-center gap-3">
-									<span class={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${step.badgeColor}`}>
-										{step.number}
-									</span>
-									<h3 class="font-serif font-bold text-base text-stone-900 leading-snug">
-										{step.title}
-									</h3>
-								</div>
-								<p class="text-stone-600 text-xs sm:text-sm leading-relaxed pl-11">
-									{step.description}
-								</p>
-							</div>
-						))}
+						<ProcessStepCard
+							{...step}
+							className={index === 6 ? 'sm:col-span-2' : ''}
+							isMobile={true}
+						/>
+					))}
 				</div>
 			</div>
 		</div>

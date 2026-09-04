@@ -5,28 +5,44 @@ interface Props {
 	description: string;
 	badgeColor: string;
 	className?: string;
+	isMobile?: boolean;
 }
 
-const { number, title, description, badgeColor, className = '' } = Astro.props;
+const {
+	number,
+	title,
+	description,
+	badgeColor,
+	className = '',
+	isMobile = false,
+} = Astro.props;
 ---
 
 <div class={`group ${className}`}>
 	<div
-		class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-5 shadow-md border border-stone-200/90 transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
+		class="bg-white/95 backdrop-blur-xs text-stone-900 rounded-2xl p-5 shadow-md border border-stone-200/90 space-y-2.5 transition-all duration-300 hover:border-[#b45309]/50 group-hover:scale-105 group-hover:shadow-xl group-hover:border-[#b45309]/50"
 	>
-		<div class="flex items-center gap-3 mb-2">
+		<div class="flex items-center gap-3">
 			<span
 				class={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${badgeColor}`}
 			>
 				{number}
 			</span>
 			<h3
-				class="font-serif font-bold text-sm text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors"
+				class:list={[
+					"font-serif font-bold text-stone-900 leading-snug group-hover:text-[#b45309] transition-colors",
+					isMobile ? "text-base" : "text-sm",
+				]}
 			>
 				{title}
 			</h3>
 		</div>
-		<p class="text-stone-600 text-sm leading-relaxed pl-10">
+		<p
+			class:list={[
+				"text-stone-600 leading-relaxed",
+				isMobile ? "text-xs sm:text-sm pl-11" : "text-sm pl-10",
+			]}
+		>
 			{description}
 		</p>
 	</div>
