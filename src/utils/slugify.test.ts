@@ -1,0 +1,118 @@
+import { describe, expect, test } from 'bun:test';
+import { kebabcase, slugifyAll, slugifyStr } from './slugify';
+
+describe('kebabcase', () => {
+	test('converts camelCase', () => {
+		expect(kebabcase('helloWorld')).toBe('hello-world');
+	});
+
+	test('converts PascalCase', () => {
+		expect(kebabcase('HelloWorld')).toBe('hello-world');
+	});
+
+	test('converts spaces', () => {
+		expect(kebabcase('Hello World')).toBe('hello-world');
+	});
+
+	test('converts underscores', () => {
+		expect(kebabcase('hello_world')).toBe('hello-world');
+	});
+
+	test('converts mixed separators', () => {
+		expect(kebabcase('Hello_World Test')).toBe('hello-world-test');
+	});
+
+	test('handles multiple consecutive spaces', () => {
+		expect(kebabcase('hello   world')).toBe('hello-world');
+	});
+
+	test('handles multiple consecutive underscores', () => {
+		expect(kebabcase('hello___world')).toBe('hello-world');
+	});
+
+	test('returns lowercase for single word', () => {
+		expect(kebabcase('Hello')).toBe('hello');
+	});
+
+	test('handles already kebab-case', () => {
+		expect(kebabcase('hello-world')).toBe('hello-world');
+	});
+
+	test('handles empty string', () => {
+		expect(kebabcase('')).toBe('');
+	});
+
+	test('converts multi-hump camelCase', () => {
+		expect(kebabcase('myVariableName')).toBe('my-variable-name');
+	});
+
+	test('preserves Chinese characters', () => {
+		expect(kebabcase('你好世界')).toBe('你好世界');
+	});
+
+	test('converts Chinese with spaces', () => {
+		expect(kebabcase('你好 世界')).toBe('你好-世界');
+	});
+
+	test('converts mixed Chinese and English with spaces', () => {
+		expect(kebabcase('Hello 世界')).toBe('hello-世界');
+	});
+
+	test('converts mixed Chinese and camelCase English', () => {
+		expect(kebabcase('helloWorld 你好')).toBe('hello-world-你好');
+	});
+
+	test('converts Chinese with underscores', () => {
+		expect(kebabcase('前端_开发')).toBe('前端-开发');
+	});
+});
+
+describe('slugifyStr', () => {
+	test('uses slugify for Latin strings', () => {
+		expect(slugifyStr('Hello World')).toBe('hello-world');
+	});
+
+	test('uses slugify for E2E style strings', () => {
+		expect(slugifyStr('E2E Testing')).toBe('e2e-testing');
+	});
+
+	test('uses kebabcase for Chinese strings', () => {
+		expect(slugifyStr('你好世界')).toBe('你好世界');
+	});
+
+	test('uses kebabcase for mixed Chinese and English', () => {
+		expect(slugifyStr('Hello 世界')).toBe('hello-世界');
+	});
+
+	test('handles camelCase Latin strings', () => {
+		expect(slugifyStr('helloWorld')).toBe('helloworld');
+	});
+
+	test('handles strings with special characters', () => {
+		expect(slugifyStr('Hello & World')).toBe('hello-and-world');
+	});
+
+	test('handles empty string', () => {
+		expect(slugifyStr('')).toBe('');
+	});
+});
+
+describe('slugifyAll', () => {
+	test('slugifies an array of strings', () => {
+		expect(slugifyAll(['Hello World', 'Foo Bar'])).toEqual([
+			'hello-world',
+			'foo-bar',
+		]);
+	});
+
+	test('handles mixed Latin and Chinese', () => {
+		expect(slugifyAll(['Hello World', '你好世界'])).toEqual([
+			'hello-world',
+			'你好世界',
+		]);
+	});
+
+	test('handles empty array', () => {
+		expect(slugifyAll([])).toEqual([]);
+	});
+});
