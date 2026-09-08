@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { kebabcase, slugifyAll, slugifyStr } from './slugify';
+import { kebabcase, slugify, slugifyAll, slugifyStr } from './slugify';
 
 describe('kebabcase', () => {
 	test('converts camelCase', () => {
@@ -67,6 +67,52 @@ describe('kebabcase', () => {
 	});
 });
 
+describe('slugify', () => {
+	test('converts spaces to hyphens', () => {
+		expect(slugify('Hello World')).toBe('hello-world');
+	});
+
+	test('lowercases text', () => {
+		expect(slugify('HELLO')).toBe('hello');
+	});
+
+	test('strips accented characters', () => {
+		expect(slugify('café')).toBe('cafe');
+	});
+
+	test('strips accents from multiple characters', () => {
+		expect(slugify('résumé naïve')).toBe('resume-naive');
+	});
+
+	test('removes special characters', () => {
+		expect(slugify('Hello & World!')).toBe('hello-world');
+	});
+
+	test('deduplicates consecutive hyphens', () => {
+		expect(slugify('hello---world')).toBe('hello-world');
+	});
+
+	test('trims whitespace', () => {
+		expect(slugify('  hello world  ')).toBe('hello-world');
+	});
+
+	test('collapses multiple spaces into one hyphen', () => {
+		expect(slugify('hello   world')).toBe('hello-world');
+	});
+
+	test('preserves numbers', () => {
+		expect(slugify('E2E Testing')).toBe('e2e-testing');
+	});
+
+	test('handles empty string', () => {
+		expect(slugify('')).toBe('');
+	});
+
+	test('handles string with only special characters', () => {
+		expect(slugify('!@#$%')).toBe('');
+	});
+});
+
 describe('slugifyStr', () => {
 	test('uses slugify for Latin strings', () => {
 		expect(slugifyStr('Hello World')).toBe('hello-world');
@@ -89,7 +135,7 @@ describe('slugifyStr', () => {
 	});
 
 	test('handles strings with special characters', () => {
-		expect(slugifyStr('Hello & World')).toBe('hello-and-world');
+		expect(slugifyStr('Hello & World')).toBe('hello-world');
 	});
 
 	test('handles empty string', () => {
