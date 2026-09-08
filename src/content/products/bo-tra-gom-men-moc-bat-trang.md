@@ -27,7 +27,8 @@ Lấy cảm hứng từ thú thưởng trà tao nhã của người Tràng An x�
 
 Được nung ở nhiệt độ **1.280°C - 1.320°C**, xương gốm đanh chắc như đá, loại bỏ hoàn toàn tạp chất và giữ nhiệt hoàn hảo khi pha các dòng trà cổ thụ như Shan Tuyết Tà Xùa, Trà Sen Tây Hồ.
 
-### Đặc điểm thiết kế & công năng:
+### Đặc điểm thiết kế & công năng
+
 - **Dòng chảy ngắt sắc nét:** Vòi ấm được chế tác chuẩn xác với lỗ lọc tổ ong mịn, dòng nước rót tròn đều và không bị đọng giọt.
 - **Men mộc tự nhiên:** Không sử dụng hóa chất tạo màu bóng loáng, bề mặt mang sắc trầm ấm của khoáng đất và tro trấu, càng dùng càng lên nước bóng đẹp.
 - **Hộp quà giấy mỹ thuật:** Kèm hướng dẫn dưỡng ấm và thiệp chúc viết tay từ nghệ nhân.

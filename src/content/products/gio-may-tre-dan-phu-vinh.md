@@ -23,11 +23,12 @@ buyUrl: "https://shopee.vn/cham-atelier-gio-may-tre-dan-phu-vinh-i.123456789.987
 
 ## Nhịp Đan Thủ Công Gìn Giữ Hồn Xứ Đoài
 
-Làng nghề **Mây tre đan Phú Vinh** với lịch sử hơn 400 năm nổi tiếng bởi kỹ thuật chuốt nan siêu mỏng như sợi tơ và các đường đan hoa văn nan nổi, hoa thị phức tạp.
+Làng nghề Mây tre đan Phú Vinh với lịch sử hơn 400 năm nổi tiếng bởi kỹ thuật chuốt nan siêu mỏng như sợi tơ và các đường đan hoa văn nan nổi, hoa thị phức tạp.
 
 Chiếc giỏ dáng thuyền từ Chạm Atelier là món phụ kiện decor đa năng lý tưởng cho phòng khách, bàn trà, căn hộ resort hoặc giỏ đựng quà tặng nông sản bản địa.
 
-### Ưu điểm vượt trội:
-- **Nguyên liệu mây già tuyển chọn:** Dẻo dai, không giòn gãy, được xử lý phơi sấy chống mốc theo phương pháp truyền thống an toàn không ngâm hóa chất độc hại.
-- **Màu sắc ấm áp:** Màu vàng nhạt tự nhiên của mây tre, phủ sáp bảo vệ mờ satin giữ nguyên vân xơ tự nhiên.
-- **Thân thiện tuyệt đối với môi trường:** 100% tự phân hủy sinh học, góp phần bảo tồn nghề truyền thống cho các thế hệ thợ trẻ.
+### Ưu điểm vượt trội
+
+- Nguyên liệu mây già tuyển chọn: Dẻo dai, không giòn gãy, được xử lý phơi sấy chống mốc theo phương pháp truyền thống an toàn không ngâm hóa chất độc hại.
+- Màu sắc ấm áp: Màu vàng nhạt tự nhiên của mây tre, phủ sáp bảo vệ mờ satin giữ nguyên vân xơ tự nhiên.
+- Thân thiện tuyệt đối với môi trường: 100% tự phân hủy sinh học, góp phần bảo tồn nghề truyền thống cho các thế hệ thợ trẻ.

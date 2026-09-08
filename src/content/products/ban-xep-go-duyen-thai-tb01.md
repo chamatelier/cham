@@ -23,11 +23,12 @@ buyUrl: "https://shopee.vn/cham-atelier-ban-xep-go-duyen-thai-tb01-i.123456789.9
 
 ## Tinh hoa Mộc Việt trong Thiết Kế Hiện Đại
 
-Chiếc bàn/ghế xếp **Duyên Thái TB01** tôn vinh vẻ đẹp chân thực của những thớ gỗ tự nhiên được chọn lọc kỹ càng từ khâu làm phôi mộc. 
+Chiếc bàn/ghế xếp Duyên Thái TB01 tôn vinh vẻ đẹp chân thực của những thớ gỗ tự nhiên được chọn lọc kỹ càng từ khâu làm phôi mộc.
 
 Thiết kế đóng mở linh hoạt với khớp mộng gỗ truyền thống kết hợp phụ kiện đồng đúc nguyên khối, tạo nên độ vững chãi đáng kinh ngạc và trải nghiệm sử dụng êm ái.
 
-### Ứng dụng & Chi tiết hoàn thiện:
-- **Xử lý bề mặt:** Lau dầu thực vật hữu cơ Rubio Monocoat chống bám nước, giữ trọn cảm giác tiếp xúc ấm áp tự nhiên của vân gỗ.
-- **Tính cơ động cao:** Trọng lượng chỉ 3.2kg, dễ dàng gấp gọn mang đi dã ngoại, ban công ngắm phố hoặc bố trí tại góc đọc sách.
-- **Bảo hành:** 2 năm kết cấu mộng và hỗ trợ làm mới bề mặt trọn đời.
+### Ứng dụng & Chi tiết hoàn thiện
+
+- Xử lý bề mặt: Lau dầu thực vật hữu cơ Rubio Monocoat chống bám nước, giữ trọn cảm giác tiếp xúc ấm áp tự nhiên của vân gỗ.
+- Tính cơ động cao: Trọng lượng chỉ 3.2kg, dễ dàng gấp gọn mang đi dã ngoại, ban công ngắm phố hoặc bố trí tại góc đọc sách.
+- Bảo hành: 2 năm kết cấu mộng và hỗ trợ làm mới bề mặt trọn đời.
