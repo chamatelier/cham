@@ -16,7 +16,7 @@ const config: ResolvedAstroPaperConfig = {
 		...userConfig.site,
 		ogImage: userConfig.site.ogImage ?? DEFAULT_OG_IMAGE,
 		lang: userConfig.site.lang ?? 'vi',
-		timezone: userConfig.site.timezone ?? 'UTC+7',
+		timezone: userConfig.site.timezone ?? 'Asia/Ho_Chi_Minh',
 		dir: userConfig.site.dir ?? 'ltr',
 		googleVerification:
 			userConfig.site.googleVerification || PUBLIC_GOOGLE_SITE_VERIFICATION,
