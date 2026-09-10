@@ -65,6 +65,18 @@ describe('kebabcase', () => {
 	test('converts Chinese with underscores', () => {
 		expect(kebabcase('前端_开发')).toBe('前端-开发');
 	});
+
+	test('converts Vietnamese with spaces', () => {
+		expect(kebabcase('Xin chào thế giới')).toBe('xin-chào-thế-giới');
+	});
+
+	test('converts mixed Vietnamese and English with spaces', () => {
+		expect(kebabcase('Hello Việt Nam')).toBe('hello-việt-nam');
+	});
+
+	test('converts Vietnamese with underscores', () => {
+		expect(kebabcase('làng_nghề_sơn_mài')).toBe('làng-nghề-sơn-mài');
+	});
 });
 
 describe('slugify', () => {
@@ -82,6 +94,11 @@ describe('slugify', () => {
 
 	test('strips accents from multiple characters', () => {
 		expect(slugify('résumé naïve')).toBe('resume-naive');
+	});
+
+	test('strips Vietnamese accents', () => {
+		expect(slugify('Xin chào thế giới')).toBe('xin-chao-the-gioi');
+		expect(slugify('Tiếng Việt')).toBe('tieng-viet');
 	});
 
 	test('removes special characters', () => {
@@ -130,6 +147,15 @@ describe('slugifyStr', () => {
 		expect(slugifyStr('Hello 世界')).toBe('hello-世界');
 	});
 
+	test('uses kebabcase for Vietnamese strings', () => {
+		expect(slugifyStr('Xin chào thế giới')).toBe('xin-chào-thế-giới');
+		expect(slugifyStr('Tiếng Việt')).toBe('tiếng-việt');
+	});
+
+	test('uses kebabcase for mixed Vietnamese and English', () => {
+		expect(slugifyStr('Hello Việt Nam')).toBe('hello-việt-nam');
+	});
+
 	test('handles camelCase Latin strings', () => {
 		expect(slugifyStr('helloWorld')).toBe('helloworld');
 	});
@@ -155,6 +181,13 @@ describe('slugifyAll', () => {
 		expect(slugifyAll(['Hello World', '你好世界'])).toEqual([
 			'hello-world',
 			'你好世界',
+		]);
+	});
+
+	test('handles mixed Latin and Vietnamese', () => {
+		expect(slugifyAll(['Hello World', 'Tiếng Việt'])).toEqual([
+			'hello-world',
+			'tiếng-việt',
 		]);
 	});
 
