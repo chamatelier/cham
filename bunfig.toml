@@ -1,5 +1,5 @@
 [install]
 linker = "isolated"
 globalStore = true
-# 2 hours in milliseconds
-minimumReleaseAge = 7200000
+# Only install versions published at least 3 days ago
+minimumReleaseAge = 259200
