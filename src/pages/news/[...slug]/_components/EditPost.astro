@@ -17,16 +17,16 @@ const showEditPost = editPost.enabled && !hideEditPost && href.trim() !== '';
 ---
 
 {showEditPost && (
-		<a
-			href={href}
-			target="_blank"
-			rel="noopener noreferrer"
-			class:list={[
-				"hover:text-accent text-muted-foreground flex justify-baseline gap-1.5",
-				className,
-			]}
-		>
-			<IconEdit class="inline-block" />
-			<span>Chỉnh sửa trang</span>
-		</a>
-	)}
+	<a
+		href={href}
+		target="_blank"
+		rel="noopener noreferrer"
+		class:list={[
+			'hover:text-accent text-muted-foreground flex justify-baseline gap-1.5',
+			className,
+		]}
+	>
+		<IconEdit class="inline-block" />
+		<span>Chỉnh sửa trang</span>
+	</a>
+)}

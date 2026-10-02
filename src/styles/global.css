@@ -2,8 +2,6 @@
 @import "./theme.css";
 @import "./typography.css";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @layer base {
 	* {
 		@apply border-border outline-accent/75;

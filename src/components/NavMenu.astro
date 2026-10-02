@@ -39,7 +39,7 @@ const navItems = [
 	},
 	{
 		label: locale === 'vi' ? 'Đối tác' : 'Partners',
-		href: getRelativeLocaleUrl(locale, '') + '#customers',
+		href: `${getRelativeLocaleUrl(locale, '')}#customers`,
 		active: false,
 	},
 	{
@@ -66,18 +66,18 @@ const navItems = [
 			id="menu-items"
 			class="mt-4 hidden w-full grid-cols-2 place-content-center gap-2 text-white sm:mt-0 sm:flex sm:w-auto sm:items-center sm:justify-center sm:gap-x-1 sm:gap-y-0 md:gap-x-2 [&>li>a]:block [&>li>a]:rounded-md [&>li>a]:px-3 [&>li>a]:py-2 [&>li>a]:text-center [&>li>a]:font-semibold [&>li>a]:text-white [&>li>a]:transition-colors [&>li>a]:hover:bg-white/10 lg:[&>li>a]:px-4"
 		>
-			{navItems.map(item => (
-					<li>
-						<a
-							href={item.href}
-							class:list={{
-								"bg-white/20 font-bold": item.active,
-							}}
-						>
-							{item.label}
-						</a>
-					</li>
-				))}
+			{navItems.map((item) => (
+				<li>
+					<a
+						href={item.href}
+						class:list={{
+							'bg-white/20 font-bold': item.active,
+						}}
+					>
+						{item.label}
+					</a>
+				</li>
+			))}
 		</ul>
 	</div>
 </nav>

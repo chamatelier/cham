@@ -27,21 +27,21 @@ const date = formatDate(datetime, postTimezone ?? config.site.timezone);
 ---
 
 <div
-	class:list={["text-muted-foreground flex items-center gap-x-2", className]}
+	class:list={['text-muted-foreground flex items-center gap-x-2', className]}
 >
 	<IconCalendar
 		class:list={[
-			"inline-block size-6 min-w-5.5",
-			{ "scale-90": size === "sm" },
+			'inline-block size-6 min-w-5.5',
+			{ 'scale-90': size === 'sm' },
 		]}
 	/>
 	{isModified && (
-			<span class:list={["text-sm", { "sm:text-lg": size === "lg" }]}>
-				Cập nhật:
-			</span>
-		)}
+		<span class:list={['text-sm', { 'sm:text-lg': size === 'lg' }]}>
+			Cập nhật:
+		</span>
+	)}
 	<time
-		class:list={["text-sm", { "sm:text-lg": size === "lg" }]}
+		class:list={['text-sm', { 'sm:text-lg': size === 'lg' }]}
 		datetime={datetime.toISOString()}
 	>
 		{date}

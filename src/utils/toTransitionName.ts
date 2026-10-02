@@ -8,19 +8,21 @@ import { slugifyStr } from './slugify';
  */
 export const toTransitionName = (str: string): string => {
 	const base = slugifyStr(str.replaceAll('.', '-'));
-	let result = base
-		// encode non-ASCII chars (Chinese, Japanese, etc.)
-		.replace(
-			/[^\x00-\x7F]/gu,
-			(c) => 'u' + c.codePointAt(0)!.toString(16).padStart(6, '0'),
-		)
+	// encode non-ASCII chars (no control-character regex needed)
+	const encoded = Array.from(base)
+		.map((c) => {
+			const code = c.codePointAt(0) ?? 0;
+			return code > 0x7e ? `u${code.toString(16).padStart(6, '0')}` : c;
+		})
+		.join('');
+	let result = encoded
 		// replace any remaining invalid chars (colons, slashes, etc.)
 		.replace(/[^a-zA-Z0-9_-]/g, '-')
 		// collapse consecutive hyphens and trim
 		.replace(/-+/g, '-')
 		.replace(/^-+|-+$/g, '');
 	// CSS ident must not start with a digit
-	if (/^\d/.test(result)) result = 'p-' + result;
+	if (/^\d/.test(result)) result = `p-${result}`;
 	if (!result) result = 'post';
 	return result;
 };

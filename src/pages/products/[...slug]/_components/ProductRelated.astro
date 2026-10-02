@@ -21,7 +21,7 @@ const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 				Sản phẩm cùng bộ sưu tập
 			</h3>
 			<a
-				href={getRelativeLocaleUrl(locale, "products")}
+				href={getRelativeLocaleUrl(locale, 'products')}
 				class="text-sm font-bold text-[#b45309] hover:underline"
 			>
 				Xem tất cả →
@@ -44,11 +44,15 @@ const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 								class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
 							/>
 						</div>
-						<div class="text-[11px] font-bold text-[#b45309] uppercase">{rel.data.category}</div>
+						<div class="text-[11px] font-bold text-[#b45309] uppercase">
+							{rel.data.category}
+						</div>
 						<div class="font-serif font-bold text-stone-900 group-hover:text-[#b45309] transition-colors line-clamp-1">
 							{rel.data.title}
 						</div>
-						<div class="text-sm font-bold text-stone-900 mt-1">{rel.data.price || 'Liên hệ'}</div>
+						<div class="text-sm font-bold text-stone-900 mt-1">
+							{rel.data.price || 'Liên hệ'}
+						</div>
 					</a>
 				);
 			})}

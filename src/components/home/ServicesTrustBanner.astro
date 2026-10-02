@@ -198,9 +198,7 @@ const orbitalPositions = [
 		class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 relative z-10"
 	>
 		<!-- Top Trust Services Summary -->
-		<div
-			class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-center"
-		>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-center">
 			{trustServices.map((service) => (
 				<ServiceTrustCard
 					title={service.title}
@@ -218,18 +216,22 @@ const orbitalPositions = [
 				<span
 					class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 				>
-					{isEn ? "STANDARDIZED & RESPONSIBLE PROCESS" : "QUY TRÌNH CHUẨN MỰC & TRÁCH NHIỆM"}
+					{isEn
+						? 'STANDARDIZED & RESPONSIBLE PROCESS'
+						: 'QUY TRÌNH CHUẨN MỰC & TRÁCH NHIỆM'}
 				</span>
 				<h2
 					class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-tight"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					{isEn ? "7-Step Responsible Production & Quality Control Process" : "Quy trình 7 Bước Sản xuất Trách nhiệm & Kiểm soát Chất lượng"}
+					{isEn
+						? '7-Step Responsible Production & Quality Control Process'
+						: 'Quy trình 7 Bước Sản xuất Trách nhiệm & Kiểm soát Chất lượng'}
 				</h2>
 				<p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-					{isEn 
-						? "Rigorous quality control from concept ideation to delivery into client hands, backed by our decisive warranty and full accountability."
-						: "Kiểm soát chất lượng nghiêm ngặt từ khâu tiếp nhận ý tưởng đến khi thành phẩm trao tận tay đối tác với cam kết bảo hành và trách nhiệm trọn vẹn."}
+					{isEn
+						? 'Rigorous quality control from concept ideation to delivery into client hands, backed by our decisive warranty and full accountability.'
+						: 'Kiểm soát chất lượng nghiêm ngặt từ khâu tiếp nhận ý tưởng đến khi thành phẩm trao tận tay đối tác với cam kết bảo hành và trách nhiệm trọn vẹn.'}
 				</p>
 			</div>
 
@@ -284,10 +286,7 @@ const orbitalPositions = [
 
 				<!-- 7 Process Steps placed orbitally around the center wheel -->
 				{steps.map((step, index) => (
-					<ProcessStepCard
-						{...step}
-						className={orbitalPositions[index]}
-					/>
+					<ProcessStepCard {...step} className={orbitalPositions[index]} />
 				))}
 			</div>
 

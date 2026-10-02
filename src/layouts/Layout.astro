@@ -35,7 +35,7 @@ const rssHref = getRelativeLocaleUrl(
 
 <!doctype html>
 <html
-	dir={site.dir ?? "ltr"}
+	dir={site.dir ?? 'ltr'}
 	lang={Astro.currentLocale ?? site.lang}
 	data-theme="light"
 	class="overflow-y-scroll scroll-smooth"
@@ -43,8 +43,8 @@ const rssHref = getRelativeLocaleUrl(
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")}>
-		<link rel="manifest" href={getAssetPath("site.webmanifest")}>
+		<link rel="icon" type="image/svg+xml" href={getAssetPath('favicon.svg')}>
+		<link rel="manifest" href={getAssetPath('site.webmanifest')}>
 		{canonicalURL && <link rel="canonical" href={canonicalURL} />}
 		<meta name="robots" content={robots}>
 		<meta name="generator" content={Astro.generator}>
@@ -53,15 +53,15 @@ const rssHref = getRelativeLocaleUrl(
 		<Font
 			cssVariable="--font-inter"
 			preload={[
-				{ subset: "latin", weight: 400, style: "normal" },
-				{ subset: "vietnamese", weight: 400, style: "normal" },
+				{ subset: 'latin', weight: 400, style: 'normal' },
+				{ subset: 'vietnamese', weight: 400, style: 'normal' },
 			]}
 		/>
 		<Font
 			cssVariable="--font-serif-heading"
 			preload={[
-				{ subset: "latin", weight: 600, style: "normal" },
-				{ subset: "vietnamese", weight: 600, style: "normal" },
+				{ subset: 'latin', weight: 600, style: 'normal' },
+				{ subset: 'vietnamese', weight: 600, style: 'normal' },
 			]}
 		/>
 
@@ -70,7 +70,7 @@ const rssHref = getRelativeLocaleUrl(
 		<meta name="title" content={title}>
 		<meta name="description" content={description}>
 		<meta name="author" content={site.author}>
-		<link rel="sitemap" href={getAssetPath("sitemap-index.xml")}>
+		<link rel="sitemap" href={getAssetPath('sitemap-index.xml')}>
 
 		<!-- Open Graph -->
 		<meta
@@ -105,11 +105,8 @@ const rssHref = getRelativeLocaleUrl(
 		<slot name="head" />
 
 		{site.googleVerification && (
-				<meta
-					name="google-site-verification"
-					content={site.googleVerification}
-				/>
-			)}
+			<meta name="google-site-verification" content={site.googleVerification} />
+		)}
 
 		<ClientRouter />
 	</head>

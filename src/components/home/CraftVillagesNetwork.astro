@@ -18,19 +18,39 @@ const isEn = locale === 'en';
 				<span
 					class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 				>
-					{isEn ? "PRODUCTION CAPACITY & ARTISANS" : "NĂNG LỰC SẢN XUẤT & NGHỆ NHÂN"}
+					{isEn
+						? 'PRODUCTION CAPACITY & ARTISANS'
+						: 'NĂNG LỰC SẢN XUẤT & NGHỆ NHÂN'}
 				</span>
 				<h3
 					class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-tight"
 					style="font-family: var(--font-serif-heading), Georgia, serif;"
 				>
-					{isEn ? "Network of Renowned Traditional Craft Villages" : "Mạng lưới các làng nghề thủ công truyền thống trứ danh"}
+					{isEn
+						? 'Network of Renowned Traditional Craft Villages'
+						: 'Mạng lưới các làng nghề thủ công truyền thống trứ danh'}
 				</h3>
 				<p class="text-stone-600 text-base leading-relaxed pt-1">
 					{isEn ? (
-						<>Where master artisan mastery converges: from the subtle depth of <em>Ha Thai lacquer</em>, rustic elegance of <em>Duyen Thai woodwork</em>, shimmering mother-of-pearl from <em>Chuon Ngo</em>, to kilned pottery from <em>Bat Trang ceramics</em>, <em>Van Phuc silk</em>, <em>Phu Vinh bamboo weaving</em>, and the grace of <em>Chuong village conical hats</em>.</>
+						<>
+							Where master artisan mastery converges: from the subtle depth of{' '}
+							<em>Ha Thai lacquer</em>, rustic elegance of{' '}
+							<em>Duyen Thai woodwork</em>, shimmering mother-of-pearl from{' '}
+							<em>Chuon Ngo</em>, to kilned pottery from{' '}
+							<em>Bat Trang ceramics</em>, <em>Van Phuc silk</em>,{' '}
+							<em>Phu Vinh bamboo weaving</em>, and the grace of{' '}
+							<em>Chuong village conical hats</em>.
+						</>
 					) : (
-						<>Nơi hội tụ tinh hoa bàn tay vàng của các nghệ nhân: từ chiều sâu sắc thái của <em>sơn mài Hạ Thái</em>, nét mộc mạc thanh thoát của <em>gỗ Duyên Thái</em>, ánh xà cừ óng ánh từ <em>khảm trai Chuôn Ngọ</em>, đến hồn đất nung lửa từ <em>gốm Bát Tràng</em>, dải <em>lụa Vạn Phúc</em>, <em>mây tre đan Phú Vinh</em> và nét duyên <em>nón lá làng Chuông</em>.</>
+						<>
+							Nơi hội tụ tinh hoa bàn tay vàng của các nghệ nhân: từ chiều sâu
+							sắc thái của <em>sơn mài Hạ Thái</em>, nét mộc mạc thanh thoát của{' '}
+							<em>gỗ Duyên Thái</em>, ánh xà cừ óng ánh từ{' '}
+							<em>khảm trai Chuôn Ngọ</em>, đến hồn đất nung lửa từ{' '}
+							<em>gốm Bát Tràng</em>, dải <em>lụa Vạn Phúc</em>,{' '}
+							<em>mây tre đan Phú Vinh</em> và nét duyên{' '}
+							<em>nón lá làng Chuông</em>.
+						</>
 					)}
 				</p>
 			</div>
@@ -44,7 +64,9 @@ const isEn = locale === 'en';
 					>
 						<img
 							src="/images/handmade.webp"
-							alt={isEn ? "Silk weaving and traditional handicraft artisans" : "Nghệ nhân dệt lụa và thủ công mỹ nghệ"}
+							alt={isEn
+								? 'Silk weaving and traditional handicraft artisans'
+								: 'Nghệ nhân dệt lụa và thủ công mỹ nghệ'}
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
 							loading="lazy"
 						>
@@ -56,7 +78,9 @@ const isEn = locale === 'en';
 					>
 						<img
 							src="/images/carpentry.webp"
-							alt={isEn ? "Wood carving and master woodworking artisans" : "Nghệ nhân đục đẽo và chế tác gỗ thủ công"}
+							alt={isEn
+								? 'Wood carving and master woodworking artisans'
+								: 'Nghệ nhân đục đẽo và chế tác gỗ thủ công'}
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
 							loading="lazy"
 						>
@@ -68,7 +92,9 @@ const isEn = locale === 'en';
 					>
 						<img
 							src="/images/ceramics.webp"
-							alt={isEn ? "Traditional ceramic and pottery crafting" : "Nghệ nhân chế tác gốm sứ truyền thống"}
+							alt={isEn
+								? 'Traditional ceramic and pottery crafting'
+								: 'Nghệ nhân chế tác gốm sứ truyền thống'}
 							class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
 							loading="lazy"
 						>
@@ -87,60 +113,60 @@ const isEn = locale === 'en';
 			class="craft-pill bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors cursor-pointer will-change-transform"
 		>
 			<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">
-				{isEn ? "Lacquerware" : "Sơn Mài"}
+				{isEn ? 'Lacquerware' : 'Sơn Mài'}
 			</div>
 			<div class="text-xs text-stone-500 mt-0.5">
-				{isEn ? "Ha Thai" : "Hạ Thái"}
+				{isEn ? 'Ha Thai' : 'Hạ Thái'}
 			</div>
 		</div>
 		<div
 			class="craft-pill bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors cursor-pointer will-change-transform"
 		>
 			<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">
-				{isEn ? "Mother of Pearl" : "Khảm Trai"}
+				{isEn ? 'Mother of Pearl' : 'Khảm Trai'}
 			</div>
 			<div class="text-xs text-stone-500 mt-0.5">
-				{isEn ? "Chuon Ngo" : "Chuôn Ngọ"}
+				{isEn ? 'Chuon Ngo' : 'Chuôn Ngọ'}
 			</div>
 		</div>
 		<div
 			class="craft-pill bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors cursor-pointer will-change-transform"
 		>
 			<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">
-				{isEn ? "Ceramics" : "Gốm Sứ"}
+				{isEn ? 'Ceramics' : 'Gốm Sứ'}
 			</div>
 			<div class="text-xs text-stone-500 mt-0.5">
-				{isEn ? "Bat Trang" : "Bát Tràng"}
+				{isEn ? 'Bat Trang' : 'Bát Tràng'}
 			</div>
 		</div>
 		<div
 			class="craft-pill bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors cursor-pointer will-change-transform"
 		>
 			<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">
-				{isEn ? "Bamboo Weave" : "Mây Tre Đan"}
+				{isEn ? 'Bamboo Weave' : 'Mây Tre Đan'}
 			</div>
 			<div class="text-xs text-stone-500 mt-0.5">
-				{isEn ? "Phu Vinh" : "Phú Vinh"}
+				{isEn ? 'Phu Vinh' : 'Phú Vinh'}
 			</div>
 		</div>
 		<div
 			class="craft-pill bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors cursor-pointer will-change-transform"
 		>
 			<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">
-				{isEn ? "Silk Weaving" : "Lụa Tơ Tằm"}
+				{isEn ? 'Silk Weaving' : 'Lụa Tơ Tằm'}
 			</div>
 			<div class="text-xs text-stone-500 mt-0.5">
-				{isEn ? "Van Phuc" : "Vạn Phúc"}
+				{isEn ? 'Van Phuc' : 'Vạn Phúc'}
 			</div>
 		</div>
 		<div
 			class="craft-pill bg-white p-3.5 rounded-xl border border-stone-200 text-center shadow-2xs hover:border-[#b45309] transition-colors cursor-pointer will-change-transform"
 		>
 			<div class="font-serif font-bold text-stone-900 text-sm sm:text-base">
-				{isEn ? "Artisan Wood" : "Gỗ Thủ Công"}
+				{isEn ? 'Artisan Wood' : 'Gỗ Thủ Công'}
 			</div>
 			<div class="text-xs text-stone-500 mt-0.5">
-				{isEn ? "Duyen Thai" : "Duyên Thái"}
+				{isEn ? 'Duyen Thai' : 'Duyên Thái'}
 			</div>
 		</div>
 	</div>

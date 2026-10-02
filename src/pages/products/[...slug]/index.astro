@@ -67,14 +67,14 @@ const relatedProducts = allProducts
 				aria-label="Breadcrumb"
 			>
 				<a
-					href={getRelativeLocaleUrl(locale, "")}
+					href={getRelativeLocaleUrl(locale, '')}
 					class="hover:text-[#b45309] transition-colors"
 				>
 					Trang chủ
 				</a>
 				<span>/</span>
 				<a
-					href={getRelativeLocaleUrl(locale, "products")}
+					href={getRelativeLocaleUrl(locale, 'products')}
 					class="hover:text-[#b45309] transition-colors"
 				>
 					Sản phẩm
@@ -100,11 +100,7 @@ const relatedProducts = allProducts
 							</span>
 						)}
 						{image ? (
-							<img
-								src={image}
-								alt={title}
-								class="w-full h-full object-cover"
-							/>
+							<img src={image} alt={title} class="w-full h-full object-cover" />
 						) : (
 							<div class="w-full h-full flex items-center justify-center text-stone-400 font-serif">
 								Chạm Atelier
@@ -132,7 +128,7 @@ const relatedProducts = allProducts
 					<!-- Pricing -->
 					<div class="flex items-baseline gap-3 pb-4 border-b border-stone-200">
 						<span class="text-3xl font-bold font-serif text-stone-950">
-							{price || "Liên hệ đặt hàng"}
+							{price || 'Liên hệ đặt hàng'}
 						</span>
 						{originalPrice && (
 							<span class="text-base text-stone-400 line-through">

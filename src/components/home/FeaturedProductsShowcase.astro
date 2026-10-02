@@ -97,20 +97,24 @@ const productCollections = isEn ? productCollectionsEn : productCollectionsVi;
 			<span
 				class="text-xs sm:text-sm font-semibold tracking-widest text-[#b45309] uppercase"
 			>
-				{isEn ? "3D PRODUCTS & ARTISAN SYSTEMS" : "HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC"}
+				{isEn
+					? '3D PRODUCTS & ARTISAN SYSTEMS'
+					: 'HỆ THỐNG SẢN PHẨM 3D & CHẾ TÁC'}
 			</span>
 			<h3
 				class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 mt-1"
 				style="font-family: var(--font-serif-heading), Georgia, serif;"
 			>
-				{isEn ? "Featured Collections & Signatures" : "Bộ sưu tập & Thiết kế đặc trưng"}
+				{isEn
+					? 'Featured Collections & Signatures'
+					: 'Bộ sưu tập & Thiết kế đặc trưng'}
 			</h3>
 		</div>
 		<a
-			href={getRelativeLocaleUrl(locale, "products")}
+			href={getRelativeLocaleUrl(locale, 'products')}
 			class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base group"
 		>
-			<span>{isEn ? "View all catalog" : "Xem tất cả danh mục"}</span>
+			<span>{isEn ? 'View all catalog' : 'Xem tất cả danh mục'}</span>
 			<svg
 				class="size-4 transition-transform duration-300 group-hover:translate-x-1"
 				fill="none"
@@ -151,9 +155,7 @@ const productCollections = isEn ? productCollectionsEn : productCollectionsVi;
 					<h4 class="font-serif font-bold text-stone-900 group-hover:text-[#b45309] transition-colors text-base line-clamp-1">
 						{p.title}
 					</h4>
-					<div class="text-sm font-bold text-[#b45309]">
-						{p.salePrice}
-					</div>
+					<div class="text-sm font-bold text-[#b45309]">{p.salePrice}</div>
 				</div>
 			</div>
 		))}

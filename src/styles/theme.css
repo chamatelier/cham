@@ -14,7 +14,8 @@
 	--font-heading: var(--font-serif-heading);
 }
 
-/* Light theme values - Warm Craftsmanship Palette */
+/* Light theme values - Warm Craftsmanship Palette (single theme;
+   dark mode is disabled via `lightAndDarkMode: false`) */
 :root,
 [data-theme="light"] {
 	--primary: #6d4c2b; /* Rich earthy brown */
@@ -27,18 +28,4 @@
 	--muted: #f4efe6; /* Light warm beige */
 	--muted-foreground: #78716c; /* Stone grey */
 	--border: #e7dfd5; /* Soft warm border */
-}
-
-/* Dark theme values */
-[data-theme="dark"] {
-	--primary: #8d633b;
-	--secondary: #4f709c;
-	--background: #1c1917;
-	--foreground: #fdfbf7;
-	--accent: #d97706;
-	--accent-foreground: #ffffff;
-	--accent-blue: #b45309;
-	--muted: #292524;
-	--muted-foreground: #a8a29e;
-	--border: #44403c;
 }

@@ -111,7 +111,7 @@ const ogImage = ogImageUrl
 
 	<main
 		id="main-content"
-		class:list={["app-layout", { "mt-8": !config.features.showBackButton }]}
+		class:list={['app-layout', { 'mt-8': !config.features.showBackButton }]}
 		data-pagefind-body
 	>
 		<h1
@@ -126,7 +126,7 @@ const ogImage = ogImageUrl
 			<span
 				aria-hidden="true"
 				class:list={[
-					"text-muted-foreground max-sm:hidden",
+					'text-muted-foreground max-sm:hidden',
 					{ hidden: !config.features.editPost?.enabled || hideEditPost },
 				]}
 			>
@@ -146,7 +146,7 @@ const ogImage = ogImageUrl
 		<BackToTopButton />
 
 		<ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
-			{tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
+			{tags.map((tag) => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
 		</ul>
 
 		<ShareLinks />
