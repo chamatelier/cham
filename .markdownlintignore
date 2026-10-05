@@ -1,0 +1,10 @@
+dist/
+.astro/
+node_modules/
+public/
+
+*.log
+.env
+.env.production
+.DS_Store
+public/pagefind
