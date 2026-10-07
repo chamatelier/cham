@@ -8,6 +8,7 @@ export interface UIStrings {
 		search: string;
 		products: string;
 		services: string;
+		projects: string;
 		policy: string;
 		contact: string;
 	};
@@ -159,6 +160,13 @@ export interface UIStrings {
 		socialLabel: string;
 	};
 	news: {
+		breadcrumbHome: string;
+		breadcrumbCurrent: string;
+		badgeText: string;
+		title: string;
+		headerDesc: string;
+	};
+	projects: {
 		breadcrumbHome: string;
 		breadcrumbCurrent: string;
 		badgeText: string;

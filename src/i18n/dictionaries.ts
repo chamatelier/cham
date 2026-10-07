@@ -10,6 +10,7 @@ export const vi: UIStrings = {
 		search: 'Tìm kiếm',
 		products: 'Sản phẩm',
 		services: 'Dịch vụ',
+		projects: 'Dự án',
 		policy: 'Chính sách',
 		contact: 'Liên hệ',
 	},
@@ -187,6 +188,14 @@ export const vi: UIStrings = {
 		headerDesc:
 			'Khám phá chiều sâu văn hóa dân tộc, quy trình chế tác thủ công tinh hoa và những câu chuyện xúc động phía sau bàn tay vàng của các nghệ nhân Chạm Atelier.',
 	},
+	projects: {
+		breadcrumbHome: 'Trang chủ',
+		breadcrumbCurrent: 'Khách hàng & Dự án tiêu biểu',
+		badgeText: 'HỒ SƠ NĂNG LỰC & DỰ ÁN',
+		title: 'Dự án & Đối tác tiêu biểu',
+		headerDesc:
+			'Khám phá các dự án may đo quà tặng văn hóa, quà tặng ngoại giao và giải pháp trang trí kiến trúc do Chạm Atelier đồng hành cùng các đối tác doanh nghiệp.',
+	},
 	products: {
 		breadcrumbHome: 'Trang chủ',
 		breadcrumbCurrent: 'Sản phẩm & Chế tác',
@@ -285,6 +294,7 @@ export const en: UIStrings = {
 		search: 'Search',
 		products: 'Products',
 		services: 'Services',
+		projects: 'Projects',
 		policy: 'Policies',
 		contact: 'Contact',
 	},
@@ -461,6 +471,14 @@ export const en: UIStrings = {
 		title: 'Articles & Heritage Stories',
 		headerDesc:
 			'Discover the depth of national culture, exquisite artisan craftsmanship processes, and touching stories behind the golden hands of Chạm Atelier artisans.',
+	},
+	projects: {
+		breadcrumbHome: 'Home',
+		breadcrumbCurrent: 'Featured Projects & Partners',
+		badgeText: 'PORTFOLIO & PROJECTS',
+		title: 'Featured Projects & Partners',
+		headerDesc:
+			'Explore bespoke cultural gift projects, diplomatic gifts, and architectural decoration solutions crafted by Chạm Atelier with enterprise partners.',
 	},
 	products: {
 		breadcrumbHome: 'Home',

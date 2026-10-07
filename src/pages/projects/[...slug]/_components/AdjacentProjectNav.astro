@@ -1,0 +1,51 @@
+---
+import IconArrowLeft from '@/assets/icons/IconArrowLeft.svg';
+import IconArrowRight from '@/assets/icons/IconArrowRight.svg';
+import { getProjectUrl } from '@/utils/getProjectPaths';
+import config from '@/config';
+
+type AdjacentProject = {
+	id: string;
+	title: string;
+	filePath: string | undefined;
+} | null;
+
+type Props = {
+	prevProject: AdjacentProject;
+	nextProject: AdjacentProject;
+};
+
+const { prevProject, nextProject } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+---
+
+<div data-pagefind-ignore class="my-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+	{prevProject && (
+		<a
+			href={getProjectUrl(prevProject.id, prevProject.filePath, locale)}
+			class="flex w-full gap-1 hover:opacity-75"
+		>
+			<IconArrowLeft class="inline-block flex-none rtl:rotate-180" />
+			<div>
+				<span class="text-xs uppercase text-muted-foreground font-semibold">
+					{locale === 'en' ? 'Previous Project' : 'Dự án trước'}
+				</span>
+				<div class="text-accent/85 font-medium">{prevProject.title}</div>
+			</div>
+		</a>
+	)}
+	{nextProject && (
+		<a
+			href={getProjectUrl(nextProject.id, nextProject.filePath, locale)}
+			class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
+		>
+			<div>
+				<span class="text-xs uppercase text-muted-foreground font-semibold">
+					{locale === 'en' ? 'Next Project' : 'Dự án tiếp theo'}
+				</span>
+				<div class="text-accent/85 font-medium">{nextProject.title}</div>
+			</div>
+			<IconArrowRight class="inline-block flex-none rtl:rotate-180" />
+		</a>
+	)}
+</div>

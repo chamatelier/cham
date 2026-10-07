@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import { getSortedProjects } from '@/utils/getSortedProjects';
+import { getProjectUrl } from '@/utils/getProjectPaths';
+
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+const sortedProjects = getSortedProjects(projects);
+const locale = Astro.currentLocale ?? 'vi';
+---
+
+<div class="space-y-8">
+	<div class="border-border flex items-center justify-between border-b pb-4">
+		<h2 class="text-stone-900 font-serif text-2xl font-bold">
+			{locale === 'en' ? 'Featured Projects & Collaborations' : 'Dự án may đo & Hợp tác tiêu biểu'}
+		</h2>
+		<span
+			class="text-[#b45309] bg-[#b45309]/10 rounded-lg px-3 py-1 font-semibold text-xs uppercase tracking-wider"
+			>{locale === 'en' ? 'Latest' : 'Mới nhất'}</span
+		>
+	</div>
+
+	<div class="space-y-8">
+		{sortedProjects.map((project) => {
+			const dateStr = new Date(project.data.pubDatetime).toLocaleDateString(
+				locale === 'en' ? 'en-US' : 'vi-VN',
+				{
+					day: '2-digit',
+					month: '2-digit',
+					year: 'numeric',
+				},
+			);
+			const projectUrl = getProjectUrl(project.id, project.filePath, locale);
+
+			return (
+				<article class="bg-background border-border hover:border-accent/30 space-y-4 rounded-3xl border p-6 transition-all duration-300 hover:shadow-lg">
+					<div class="flex flex-wrap items-center justify-between gap-2">
+						<div class="flex flex-wrap items-center gap-2">
+							<span class="text-accent font-bold tracking-wider uppercase text-sm">
+								{project.data.client || project.data.service || project.data.tags[0] || 'Dự án'}
+							</span>
+							{project.data.service && project.data.client && (
+								<span class="text-xs bg-[#b45309]/10 text-[#b45309] px-2.5 py-0.5 rounded-full font-semibold">
+									{project.data.service}
+								</span>
+							)}
+							{project.data.status && (
+								<span class="text-xs bg-stone-100 text-stone-700 px-2.5 py-0.5 rounded-full font-medium">
+									{project.data.status}
+								</span>
+							)}
+						</div>
+						<span class="text-muted-foreground font-mono text-sm">{dateStr}</span>
+					</div>
+					<div class="space-y-2">
+						<a href={projectUrl} class="block group">
+							<h3 class="text-foreground group-hover:text-accent text-xl font-bold transition-colors">
+								{project.data.title}
+							</h3>
+						</a>
+						<p class="text-muted-foreground leading-relaxed">
+							{project.data.description}
+						</p>
+					</div>
+					<div class="pt-2">
+						<a
+							href={projectUrl}
+							class="text-accent inline-flex items-center gap-1.5 font-bold hover:underline"
+						>
+							{locale === 'en' ? 'View project details' : 'Xem chi tiết dự án'}
+							<svg
+								class="size-4"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								stroke-width="2"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M9 5l7 7-7 7"
+								/>
+							</svg>
+						</a>
+					</div>
+				</article>
+			);
+		})}
+	</div>
+</div>
