@@ -63,7 +63,7 @@ const relatedProducts = allProducts
 		<div class="app-layout space-y-12">
 			<!-- Breadcrumb -->
 			<nav
-				class="text-muted-foreground flex gap-2 text-sm font-serif"
+				class="text-muted-foreground flex gap-2 text-sm"
 				aria-label="Breadcrumb"
 			>
 				<a
@@ -102,7 +102,7 @@ const relatedProducts = allProducts
 						{image ? (
 							<img src={image} alt={title} class="w-full h-full object-cover" />
 						) : (
-							<div class="w-full h-full flex items-center justify-center text-stone-400 font-serif">
+							<div class="w-full h-full flex items-center justify-center text-stone-400">
 								Chạm Atelier
 							</div>
 						)}
@@ -118,8 +118,7 @@ const relatedProducts = allProducts
 							{category}
 						</span>
 						<h1
-							class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-tight"
-							style="font-family: var(--font-serif-heading), Georgia, serif;"
+							class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight"
 						>
 							{title}
 						</h1>
@@ -127,7 +126,7 @@ const relatedProducts = allProducts
 
 					<!-- Pricing -->
 					<div class="flex items-baseline gap-3 pb-4 border-b border-stone-200">
-						<span class="text-3xl font-bold font-serif text-stone-950">
+						<span class="text-3xl font-bold text-stone-950">
 							{price || 'Liên hệ đặt hàng'}
 						</span>
 						{originalPrice && (
@@ -170,10 +169,7 @@ const relatedProducts = allProducts
 			<div class="mt-16 pt-12 border-t border-stone-200">
 				<div class="max-w-4xl mx-auto space-y-6">
 					<div class="border-b border-stone-200 pb-4">
-						<h2
-							class="text-2xl sm:text-3xl font-serif font-bold text-stone-900"
-							style="font-family: var(--font-serif-heading), Georgia, serif;"
-						>
+						<h2 class="text-2xl sm:text-3xl font-bold text-stone-900">
 							Câu chuyện Chế tác & Chi tiết sản phẩm
 						</h2>
 					</div>

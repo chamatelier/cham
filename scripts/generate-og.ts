@@ -30,12 +30,11 @@ async function generateOgImage() {
 		'Fetching Google Fonts for OG Image with full Vietnamese glyphs...',
 	);
 
-	const [interRegular, interMedium, interBold, playfairBold] =
+	const [montserratRegular, montserratMedium, montserratBold] =
 		await Promise.all([
-			fetchGoogleFontTTF('Inter', 400),
-			fetchGoogleFontTTF('Inter', 500),
-			fetchGoogleFontTTF('Inter', 700),
-			fetchGoogleFontTTF('Playfair Display', 700),
+			fetchGoogleFontTTF('Montserrat', 400),
+			fetchGoogleFontTTF('Montserrat', 500),
+			fetchGoogleFontTTF('Montserrat', 700),
 		]);
 
 	// Render crisp Gold Logo from vector SVG
@@ -69,7 +68,7 @@ async function generateOgImage() {
 					backgroundColor: '#090f1d',
 					backgroundImage:
 						'radial-gradient(circle at 50% 32%, #182642 0%, #090f1d 75%)',
-					fontFamily: 'Inter',
+					fontFamily: 'Montserrat',
 					position: 'relative',
 					padding: '40px',
 					boxSizing: 'border-box',
@@ -190,13 +189,13 @@ async function generateOgImage() {
 										},
 									},
 								},
-								// Tagline in Playfair Display
+								// Tagline in Montserrat
 								{
 									type: 'div',
 									props: {
 										style: {
 											fontSize: '48px',
-											fontFamily: 'Playfair Display',
+											fontFamily: 'Montserrat',
 											fontWeight: 700,
 											color: '#ffffff',
 											letterSpacing: '0.03em',
@@ -262,7 +261,7 @@ async function generateOgImage() {
 									props: {
 										style: {
 											fontSize: '23px',
-											fontFamily: 'Inter',
+											fontFamily: 'Montserrat',
 											fontWeight: 400,
 											color: '#f6ede3',
 											lineHeight: 1.4,
@@ -294,7 +293,7 @@ async function generateOgImage() {
 												props: {
 													style: {
 														fontSize: '16px',
-														fontFamily: 'Inter',
+														fontFamily: 'Montserrat',
 														fontWeight: 700,
 														letterSpacing: '0.2em',
 														textTransform: 'uppercase',
@@ -317,26 +316,20 @@ async function generateOgImage() {
 			height: 630,
 			fonts: [
 				{
-					name: 'Inter',
-					data: interRegular,
+					name: 'Montserrat',
+					data: montserratRegular,
 					weight: 400,
 					style: 'normal',
 				},
 				{
-					name: 'Inter',
-					data: interMedium,
+					name: 'Montserrat',
+					data: montserratMedium,
 					weight: 500,
 					style: 'normal',
 				},
 				{
-					name: 'Inter',
-					data: interBold,
-					weight: 700,
-					style: 'normal',
-				},
-				{
-					name: 'Playfair Display',
-					data: playfairBold,
+					name: 'Montserrat',
+					data: montserratBold,
 					weight: 700,
 					style: 'normal',
 				},

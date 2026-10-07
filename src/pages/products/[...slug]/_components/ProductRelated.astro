@@ -14,10 +14,7 @@ const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 {relatedProducts.length > 0 && (
 	<div class="mt-20 pt-16 border-t border-stone-200 space-y-8">
 		<div class="flex items-center justify-between">
-			<h3
-				class="text-2xl font-serif font-bold text-stone-900"
-				style="font-family: var(--font-serif-heading), Georgia, serif;"
-			>
+			<h3 class="text-2xl font-bold text-stone-900">
 				Sản phẩm cùng bộ sưu tập
 			</h3>
 			<a
@@ -47,7 +44,7 @@ const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 						<div class="text-[11px] font-bold text-[#b45309] uppercase">
 							{rel.data.category}
 						</div>
-						<div class="font-serif font-bold text-stone-900 group-hover:text-[#b45309] transition-colors line-clamp-1">
+						<div class="font-bold text-stone-900 group-hover:text-[#b45309] transition-colors line-clamp-1">
 							{rel.data.title}
 						</div>
 						<div class="text-sm font-bold text-stone-900 mt-1">

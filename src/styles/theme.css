@@ -10,8 +10,15 @@
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
 	--color-border: var(--border);
-	--font-app: var(--font-inter);
-	--font-heading: var(--font-serif-heading);
+	--font-sans: var(--font-montserrat);
+	--font-serif: var(--font-montserrat);
+	--font-app: var(--font-montserrat);
+	--font-heading: var(--font-montserrat);
+}
+
+:root {
+	--font-serif-heading: var(--font-montserrat);
+	--font-inter: var(--font-montserrat);
 }
 
 /* Light theme values - Warm Craftsmanship Palette (single theme;
