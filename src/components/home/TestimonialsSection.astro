@@ -3,42 +3,61 @@ interface Props {
 	locale?: string;
 }
 
+interface TestimonialItem {
+	client: string;
+	quote: string;
+	url?: string;
+	logo?: string;
+}
+
 const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 const isEn = locale === 'en';
 
-const testimonialsVi = [
+const testimonialsVi: TestimonialItem[] = [
 	{
 		client: 'Mầm Distillery',
 		quote:
 			"Đối tác chiến lược hiện thực hóa các dòng sản phẩm đậm đà phong vị Việt như các bộ sưu tập 'Đất Nước Vàng Son', 'Việt Định Thần Tích' và 'Mạch Việt'.",
+		url: 'https://ruoumam.com.vn/',
+		logo: '/logo/mam-150x150.png',
 	},
 	{
 		client: 'Vinacontrol & Upgrade',
 		quote:
 			"Lựa chọn Chạm Atelier thực hiện bộ quà tặng độc bản 'Ngũ Sắc Thăng Hoa', tôn vinh vẻ đẹp đa chiều của di sản văn hóa Việt Nam trong các dịp tiếp đón ngoại giao.",
+		url: 'https://www.vinacontrol.com.vn/',
+		logo: '/logo/vinacontrol.svg',
 	},
 	{
 		client: 'Urban Home',
 		quote:
 			'Hơn +1,000 sản phẩm Décor nội thất được chuyển giao tới tay hàng ngàn khách hàng với thiết kế ấn tượng và phản hồi vô cùng tích cực về độ hoàn thiện.',
+		url: undefined,
+		logo: '/logo/urban-home.png',
 	},
 ];
 
-const testimonialsEn = [
+const testimonialsEn: TestimonialItem[] = [
 	{
 		client: 'Mầm Distillery',
 		quote:
 			"A trusted strategic partner bringing authentic Vietnamese heritage spirit to life with prestigious collections including 'Golden Land', 'Divine Chronicles', and 'Viet Heritage Veins'.",
+		url: 'https://ruoumam.com.vn/',
+		logo: '/logo/mam-150x150.png',
 	},
 	{
 		client: 'Vinacontrol & Upgrade',
 		quote:
 			"Selected Chạm Atelier to craft the bespoke 'Five Sacred Hues' gift collection, celebrating the multidimensional beauty of Vietnamese culture during high-level diplomatic receptions.",
+		url: 'https://www.vinacontrol.com.vn/',
+		logo: '/logo/vinacontrol.svg',
 	},
 	{
 		client: 'Urban Home',
 		quote:
 			'Over +1,000 architectural and interior decor pieces delivered to thousands of clients with striking aesthetics and overwhelmingly positive reception on finishing quality.',
+		url: undefined,
+		logo: '/logo/urban-home.png',
 	},
 ];
 
@@ -57,9 +76,7 @@ const testimonials = isEn ? testimonialsEn : testimonialsVi;
 		>
 			{isEn ? 'WHAT CUSTOMERS SAY ABOUT US' : 'ĐỐI TÁC NÓI VỀ CHÚNG TÔI'}
 		</span>
-		<h3
-			class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900"
-		>
+		<h3 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900">
 			+1000 Customers & +10 COMPANY Experienced - Satisfied
 		</h3>
 	</div>
@@ -69,23 +86,69 @@ const testimonials = isEn ? testimonialsEn : testimonialsVi;
 		id="testimonial-cards-grid"
 	>
 		{testimonials.map((t) => (
-			<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 hover:border-[#b45309]/50 transition-colors flex flex-col justify-between space-y-6 shadow-xs will-change-transform cursor-pointer">
-				<blockquote class="text-stone-700 italic text-sm sm:text-base leading-relaxed">
-					"{t.quote}"
-				</blockquote>
-				<div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
-					<div>
-						<div class="font-serif font-bold text-stone-950 text-base">
-							{t.client}
+			<div class="testimonial-card bg-[#fdfbf7] p-8 rounded-3xl border border-stone-200 hover:border-[#b45309]/50 transition-colors flex flex-col justify-between space-y-6 shadow-xs will-change-transform">
+				<div class="space-y-5">
+					<div class="flex items-center justify-between gap-4 h-20">
+						{t.logo ? (
+							t.url ? (
+								<a
+									href={t.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center transition-opacity hover:opacity-80"
+									title={t.client}
+								>
+									<img
+										src={t.logo}
+										alt={t.client}
+										class="h-16 sm:h-20 max-w-[220px] sm:max-w-[250px] w-auto object-contain object-left"
+										loading="lazy"
+									/>
+								</a>
+							) : (
+								<img
+									src={t.logo}
+									alt={t.client}
+									class="h-16 sm:h-20 max-w-[220px] sm:max-w-[250px] w-auto object-contain object-left"
+									loading="lazy"
+								/>
+							)
+						) : (
+							<span />
+						)}
+						<div class="w-10 h-10 rounded-full bg-[#b45309]/10 flex items-center justify-center text-[#b45309] shrink-0">
+							<svg class="size-5" fill="currentColor" viewBox="0 0 24 24">
+								<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+							</svg>
 						</div>
+					</div>
+					<blockquote class="text-stone-700 italic text-sm sm:text-base leading-relaxed">
+						"{t.quote}"
+					</blockquote>
+				</div>
+
+				<div class="pt-4 border-t border-stone-200/80 flex items-center justify-between gap-3">
+					<div class="min-w-0">
+						{t.url ? (
+							<a
+								href={t.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="font-serif font-bold text-stone-950 text-base hover:text-[#b45309] transition-colors inline-flex items-center gap-1.5 group/link"
+							>
+								<span class="truncate">{t.client}</span>
+								<svg class="size-3.5 text-stone-400 group-hover/link:text-[#b45309] transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+								</svg>
+							</a>
+						) : (
+							<div class="font-serif font-bold text-stone-950 text-base truncate">
+								{t.client}
+							</div>
+						)}
 						<div class="text-xs text-[#b45309] font-medium mt-0.5">
 							{isEn ? 'Strategic Partner' : 'Đối tác Chiến lược'}
 						</div>
-					</div>
-					<div class="w-8 h-8 rounded-full bg-[#b45309]/10 flex items-center justify-center text-[#b45309]">
-						<svg class="size-4" fill="currentColor" viewBox="0 0 24 24">
-							<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-						</svg>
 					</div>
 				</div>
 			</div>
