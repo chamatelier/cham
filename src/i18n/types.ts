@@ -8,7 +8,6 @@ export interface UIStrings {
 		search: string;
 		products: string;
 		services: string;
-		projects: string;
 		policy: string;
 		contact: string;
 	};

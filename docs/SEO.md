@@ -49,5 +49,5 @@ Below are the most common SEO issues flagged by `@capgo/seo-checker` in this pro
 
 * Issue: Pages have too few words (less than 50 words for utility pages, or less than 300 words for main content pages).
 * Fix:
-  - Add more unique, helpful text content to the main pages (e.g., `services`, `projects`, `contact`).
+  - Add more unique, helpful text content to the main pages (e.g., `services`, `contact`).
   - For utility/technical pages (like `404.html`, `search/index.html`, `archives/index.html`), thin content is normal and these can be ignored or marked with `<meta name="robots" content="noindex">` if they shouldn't be indexed.

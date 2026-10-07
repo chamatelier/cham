@@ -33,11 +33,6 @@ const navItems = [
 		active: isActive('/products'),
 	},
 	{
-		label: t.nav.projects,
-		href: getRelativeLocaleUrl(locale, 'projects'),
-		active: isActive('/projects'),
-	},
-	{
 		label: locale === 'vi' ? 'Đối tác' : 'Partners',
 		href: `${getRelativeLocaleUrl(locale, '')}#customers`,
 		active: false,

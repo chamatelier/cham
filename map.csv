@@ -127,7 +127,6 @@ herocentercontent,,src/components/home/HeroCenterContent.astro
 herogalleryleft,,src/components/home/HeroGalleryLeft.astro
 herogalleryright,,src/components/home/HeroGalleryRight.astro
 processstepcard,,src/components/home/ProcessStepCard.astro
-projectcarousel,,src/components/home/ProjectCarousel.astro
 servicetrustcard,,src/components/home/ServiceTrustCard.astro
 servicestrustbanner,,src/components/home/ServicesTrustBanner.astro
 testimonialssection,,src/components/home/TestimonialsSection.astro
@@ -140,10 +139,6 @@ categorytabs,,src/components/products/CategoryTabs.astro
 productcard,,src/components/products/ProductCard.astro
 productsgrid,,src/components/products/ProductsGrid.astro
 productsheader,,src/components/products/ProductsHeader.astro
-,Projects,src/components/projects/
-projectsgallery,,src/components/projects/ProjectsGallery.astro
-projectsgrid,,src/components/projects/ProjectsGrid.astro
-projectsheader,,src/components/projects/ProjectsHeader.astro
 config,Internal resolved configuration used throughout the codebase.,src/config.ts
 content-config,TypeScript module: content-config.,src/content.config.ts
 ,Content,src/content/
@@ -205,7 +200,6 @@ products,,src/pages/products.astro
 productrelated,,src/pages/products/[...slug]/_components/ProductRelated.astro
 productspecactions,,src/pages/products/[...slug]/_components/ProductSpecActions.astro
 index,,src/pages/products/[...slug]/index.astro
-projects,,src/pages/projects.astro
 robots-txt,TypeScript module: robots-txt.,src/pages/robots.txt.ts
 rss-xml,TypeScript module: rss-xml.,src/pages/rss.xml.ts
 search,,src/pages/search.astro
