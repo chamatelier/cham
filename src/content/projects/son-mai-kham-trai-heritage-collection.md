@@ -1,16 +1,20 @@
 ---
-title: "Thiết kế & chế tác bộ quà tặng sơn mài cao cấp khảm trai kỷ niệm thành lập"
+title: "Charm - Lacquer: Hộp Sơn Mài Khảm Trai Cao Cấp"
 client: "Heritage Collection Partner"
-service: "CHARM - LACQUER"
+service: "VIP CULTURAL GIFTS"
 status: "Đã bàn giao"
+badge: "BESPOKE"
+origin: "Làng nghề Hạ Thái & Chuôn Ngọ, Hà Nội"
 author: "Chạm Atelier"
-pubDatetime: 2026-06-10T14:00:00Z
+pubDatetime: 2026-09-20T14:00:00Z
 description: "Dòng hộp quà tặng sơn mài bóng gương kết hợp nghệ thuật cẩn xà cừ Chuôn Ngọ khắc họa hoa văn hoa sen thanh cao, phục vụ sự kiện 20 năm thành lập tập đoàn."
 tags:
-  - "Sơn mài"
-  - "Khảm trai"
-  - "Kỷ niệm"
-featured: false
+  - "Sơn mài Hạ Thái"
+  - "Khảm xà cừ"
+  - "Quà tặng VIP"
+  - "Bespoke"
+image: "/images/charm.webp"
+featured: true
 draft: false
 ---
 

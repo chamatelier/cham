@@ -3,6 +3,8 @@ title: "Giải pháp trang trí nội thất không gian nghỉ dưỡng với g
 client: "Boutique Resort & Spa"
 service: "ARCHITECTURAL DECO"
 status: "Hợp tác dài hạn"
+badge: "DÉCOR"
+origin: "Gốm Bát Tràng & Mây tre Phú Vinh"
 author: "Chạm Atelier"
 pubDatetime: 2026-04-12T15:45:00Z
 description: "Dự án tạo hình và trang hoàng không gian nghỉ dưỡng boutique mộc mạc, tĩnh tại với hệ thống đèn lồng mây tre đan tinh xảo và bình gốm điêu khắc Bát Tràng."
@@ -10,6 +12,7 @@ tags:
   - "Resort & Spa"
   - "Gốm Bát Tràng"
   - "Đèn mây tre"
+image: "/images/ceramics.webp"
 featured: false
 draft: false
 ---

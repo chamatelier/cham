@@ -3,6 +3,8 @@ title: "Bộ quà tặng du lịch sinh thái & văn phòng thân thiện môi t
 client: "Vietnam Eco Travel Group"
 service: "TOURISM & COMMERCIAL"
 status: "Dự án hoàn thành"
+badge: "ECO CRAFT"
+origin: "Làng nghề Mây tre đan Phú Vinh"
 author: "Chạm Atelier"
 pubDatetime: 2026-05-18T11:20:00Z
 description: "Dòng sản phẩm quà tặng xanh bền vững làm từ mây tre đan Phú Vinh kết hợp lụa tự nhiên, định hình phong cách sống xanh cho du khách và đối tác quốc tế."
@@ -10,6 +12,7 @@ tags:
   - "Mây tre đan"
   - "Sinh thái"
   - "Làng nghề"
+image: "/images/cham/basket_hero_card1.webp"
 featured: false
 draft: false
 ---

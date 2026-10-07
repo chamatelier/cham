@@ -3,6 +3,8 @@ title: "Hiện thực hóa dòng sản phẩm đậm đà phong vị Việt: 'Đ
 client: "Mầm Distillery"
 service: "VIP CULTURAL GIFTS"
 status: "Đối tác chiến lược"
+badge: "BESPOKE"
+origin: "Hà Nội"
 author: "Chạm Atelier"
 pubDatetime: 2026-09-15T09:00:00Z
 description: "Dự án phát triển và chế tác trọn gói hệ sinh thái quà tặng văn hóa thủ công cao cấp kết hợp thức uống bản địa thượng hạng cùng bao bì sơn mài và hộp gỗ khảm trai độc bản."
@@ -10,6 +12,7 @@ tags:
   - "Quà tặng VIP"
   - "Sơn mài Hạ Thái"
   - "Bespoke"
+image: "/images/cham/cham_bat_trang_ceramic.webp"
 featured: true
 draft: false
 ---

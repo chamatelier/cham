@@ -1,0 +1,123 @@
+---
+import { getProjectUrl } from '@/utils/getProjectPaths';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const locale = Astro.currentLocale ?? 'vi';
+const projectUrl = getProjectUrl(project.id, project.filePath, locale);
+const {
+	title,
+	description,
+	client,
+	service,
+	status,
+	badge,
+	origin,
+	image,
+	pubDatetime,
+} = project.data;
+
+const dateStr = new Date(pubDatetime).toLocaleDateString(
+	locale === 'en' ? 'en-US' : 'vi-VN',
+	{
+		day: '2-digit',
+		month: '2-digit',
+		year: 'numeric',
+	},
+);
+
+const displayBadge = badge || (status ? status.toUpperCase() : 'BESPOKE');
+---
+
+<article
+	class="project-card group flex flex-col bg-white rounded-3xl border border-stone-200/80 overflow-hidden hover:border-[#b45309]/40 hover:shadow-xl transition-all duration-300"
+>
+	<!-- Project Image with Badge & Hover zoom -->
+	<a
+		href={projectUrl}
+		class="relative w-full aspect-[4/3] overflow-hidden bg-stone-100 block"
+	>
+		{displayBadge && (
+			<span class="absolute top-3.5 left-3.5 z-10 bg-[#b45309] text-white text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-xs">
+				{displayBadge}
+			</span>
+		)}
+		{image ? (
+			<img
+				src={image}
+				alt={title}
+				class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+				loading="lazy"
+			/>
+		) : (
+			<div class="w-full h-full flex items-center justify-center text-stone-400 font-serif bg-gradient-to-br from-stone-50 to-stone-100">
+				Chạm Atelier
+			</div>
+		)}
+	</a>
+
+	<!-- Project Content -->
+	<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+		<div class="space-y-2.5">
+			<div
+				class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider gap-2"
+			>
+				<span class="text-[#b45309] font-bold truncate">
+					{service || client || 'VIP CULTURAL GIFTS'}
+				</span>
+				{(origin || client) && (
+					<span class="text-stone-400 font-normal normal-case text-right truncate">
+						{origin || client}
+					</span>
+				)}
+			</div>
+
+			<a
+				href={projectUrl}
+				class="block group-hover:text-[#b45309] transition-colors"
+			>
+				<h2
+					class="text-xl sm:text-2xl font-serif font-bold text-stone-900 line-clamp-2 leading-snug"
+				>
+					{title}
+				</h2>
+			</a>
+
+			<p class="text-stone-600 text-sm line-clamp-2 leading-relaxed">
+				{description}
+			</p>
+		</div>
+
+		<div
+			class="pt-4 border-t border-stone-100 flex items-center justify-between gap-2"
+		>
+			<span class="text-xs text-stone-400 font-mono">
+				{dateStr}
+			</span>
+
+			<a
+				href={projectUrl}
+				class="inline-flex items-center gap-1.5 text-sm font-bold text-[#b45309] hover:underline"
+			>
+				<span>{locale === 'en' ? 'View details' : 'Chi tiết'}</span>
+				<svg
+					class="size-4"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke="currentColor"
+					stroke-width="2"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M8.25 4.5l7.5 7.5-7.5 7.5"
+					/>
+				</svg>
+			</a>
+		</div>
+	</div>
+</article>
