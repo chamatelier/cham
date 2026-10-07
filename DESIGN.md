@@ -97,7 +97,6 @@ Every interactive component (Buttons, Links, Inputs, Cards) must define:
 
 - Tone: Trân trọng, thanh lịch, đáng tin cậy, giàu cảm xúc nhưng súc tích và hướng đến chất lượng.
 - Language: Tiếng Việt chuẩn mực, hỗ trợ danh xưng thương hiệu nhất quán (Chạm Atelier).
-- Action Buttons: Động từ rõ ràng (e.g., "Khám phá dịch vụ", "Liên hệ tư vấn", "Xem chi tiết").
 
 ## Rules: Do's & Don'ts
 
@@ -115,8 +114,8 @@ Every interactive component (Buttons, Links, Inputs, Cards) must define:
 
 ## QA & Review Checklist
 
-- [ ] All typography uses the designated serif heading and sans body tokens.
-- [ ] Color contrast passes WCAG AA check on both default light background (`#fdfbf7`) and muted containers.
-- [ ] Hover and focus-visible states work reliably across all clickable components.
-- [ ] Sticky header and floating CTAs do not block critical content on mobile screens.
-- [ ] Images and icons scale cleanly without layout shifts.
+- All typography uses the designated serif heading and sans body tokens.
+- Color contrast passes WCAG AA check on both default light background (`#fdfbf7`) and muted containers.
+- Hover and focus-visible states work reliably across all clickable components.
+- Sticky header and floating CTAs do not block critical content on mobile screens.
+- Images and icons scale cleanly without layout shifts.
