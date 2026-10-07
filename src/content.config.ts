@@ -5,6 +5,7 @@ import config from '@/config';
 
 export const BLOG_PATH = 'src/content/posts';
 export const PRODUCTS_PATH = 'src/content/products';
+export const PROJECTS_PATH = 'src/content/projects';
 
 const posts = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.md', base: `./${BLOG_PATH}` }),
@@ -51,4 +52,27 @@ const products = defineCollection({
 		}),
 });
 
-export const collections = { posts, products };
+const projects = defineCollection({
+	loader: glob({ pattern: '**/[^_]*.md', base: `./${PROJECTS_PATH}` }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			pubDatetime: z.date().default(() => new Date()),
+			modDatetime: z.date().optional().nullable(),
+			author: z.string().default(config.site.author),
+			client: z.string().optional(),
+			service: z.string().optional(),
+			status: z.string().optional(),
+			featured: z.boolean().optional().default(false),
+			draft: z.boolean().optional().default(false),
+			tags: z.array(z.string()).default(['Dự án']),
+			image: image().or(z.string()).optional(),
+			ogImage: image().or(z.string()).optional(),
+			canonicalURL: z.string().optional(),
+			hideEditPost: z.boolean().optional(),
+			timezone: z.string().optional(),
+		}),
+});
+
+export const collections = { posts, products, projects };
