@@ -41,7 +41,18 @@ const isEn = locale === 'en';
 
 		<!-- 3 Main Pillars -->
 		<EcosystemPillars locale={locale} />
+	</div>
+</section>
 
+<!-- Services Trust Banner (Ảnh các dòng quà tặng & Quy trình 7 bước) -->
+<ServicesTrustBanner locale={locale} />
+
+<!-- 3D Products Showcase & Customer Testimonials Section -->
+<section
+	class="bg-white py-16 sm:py-20 lg:py-24 border-b border-stone-100 overflow-hidden"
+	id="showcase-testimonials-section"
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 		<!-- Product System Showcase -->
 		<FeaturedProductsShowcase locale={locale} />
 
@@ -50,5 +61,3 @@ const isEn = locale === 'en';
 	</div>
 </section>
 
-<!-- Services Trust Banner -->
-<ServicesTrustBanner locale={locale} />
