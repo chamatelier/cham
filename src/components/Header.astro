@@ -80,12 +80,6 @@ const isActive = (path: string) => {
 				{t.nav.products}
 			</a>
 			<a
-				href={`${getRelativeLocaleUrl(locale, '')}#services-section`}
-				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
-			>
-				{t.nav.services}
-			</a>
-			<a
 				href={getRelativeLocaleUrl(locale, 'projects')}
 				class:list={[
 					'py-1 transition-colors relative',
@@ -163,11 +157,6 @@ const isActive = (path: string) => {
 			href={getRelativeLocaleUrl(locale, 'products')}
 			class="block py-1 text-stone-600"
 			>{t.nav.products}</a
-		>
-		<a
-			href={`${getRelativeLocaleUrl(locale, '')}#services-section`}
-			class="block py-1 text-stone-600"
-			>{t.nav.services}</a
 		>
 		<a
 			href={getRelativeLocaleUrl(locale, 'projects')}
