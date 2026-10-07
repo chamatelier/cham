@@ -1,0 +1,117 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Layout from '@/layouts/Layout.astro';
+
+// Projects Page Sections
+import ProjectsHeader from '@/components/projects/ProjectsHeader.astro';
+import ProjectsArticles from '@/components/projects/ProjectsArticles.astro';
+import DownloadModal from '@/components/news/DownloadModal.astro';
+---
+
+<Layout
+	title="Khách hàng & Dự án tiêu biểu | Chạm Atelier"
+	description="Khám phá các dự án may đo quà tặng văn hóa, quà tặng ngoại giao và giải pháp trang trí kiến trúc do Chạm Atelier thực hiện."
+>
+	<Header />
+
+	<main
+		id="main-content"
+		data-backUrl={Astro.url.pathname}
+		class="w-full space-y-24 py-16"
+	>
+		<ProjectsHeader />
+
+		<section class="app-layout mb-32">
+			<ProjectsArticles />
+		</section>
+	</main>
+
+	<DownloadModal />
+
+	<Footer />
+</Layout>
+
+<script>
+function setupDownloads() {
+	const downloadBtns = document.querySelectorAll('.download-btn');
+	const modal = document.querySelector('#download-modal');
+	const closeModalBtn = document.querySelector('#close-modal');
+	const modalDocTitle = document.querySelector('#modal-doc-title');
+	const form = document.querySelector(
+		'#email-download-form',
+	) as HTMLFormElement;
+	const successState = document.querySelector('#modal-success-state');
+
+	if (!modal || !closeModalBtn || !modalDocTitle || !form || !successState)
+		return;
+
+	downloadBtns.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const title = btn.getAttribute('data-doc-title') || '';
+			modalDocTitle.textContent = `« ${title} »`;
+
+			// Reset form & state
+			form.classList.remove('hidden');
+			successState.classList.add('hidden');
+			form.reset();
+
+			modal.classList.remove('hidden');
+		});
+	});
+
+	closeModalBtn.addEventListener('click', () => {
+		modal.classList.add('hidden');
+	});
+
+	// Close when clicking outside of modal content
+	modal.addEventListener('click', (e) => {
+		if (e.target === modal) {
+			modal.classList.add('hidden');
+		}
+	});
+
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+
+		// Simulate form submission
+		form.classList.add('hidden');
+		successState.classList.remove('hidden');
+
+		// Trigger automatic fake file download
+		setTimeout(() => {
+			const fakeLink = document.createElement('a');
+			fakeLink.href = '#'; // Would be actual file URL
+			fakeLink.setAttribute('download', 'cham_portfolio_duan.pdf');
+			document.body.appendChild(fakeLink);
+			fakeLink.click();
+			fakeLink.remove();
+
+			// Auto-close modal after 2 seconds
+			setTimeout(() => {
+				modal.classList.add('hidden');
+			}, 2000);
+		}, 1000);
+	});
+}
+
+// Setup on page load
+setupDownloads();
+
+function setBackUrl() {
+	const mainContent = document.querySelector(
+		'#main-content',
+	) as HTMLElement | null;
+	const backUrl = mainContent?.dataset?.backurl;
+	if (backUrl) {
+		sessionStorage.setItem('backUrl', backUrl);
+	}
+}
+setBackUrl();
+
+// Setup after Astro ClientRouter swap
+document.addEventListener('astro:after-swap', () => {
+	setupDownloads();
+	setBackUrl();
+});
+</script>
