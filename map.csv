@@ -1,0 +1,236 @@
+name,description,path
+design,Design System & Guidelines — Chạm Atelier,DESIGN.md
+readme,"""Chạm"" - AstroPaper",README.md
+astro-paper-config,TypeScript module: astro-paper-config.,astro-paper.config.ts
+astro-config,TypeScript module: astro-config.,astro.config.ts
+bun,,bun.lock
+bunfig,,bunfig.toml
+codedb,,codedb.snapshot
+,Docs,docs/
+seo,Development,docs/SEO.md
+deployment,Deployment,docs/deployment.md
+design,"Đã hoàn thành chuyển đổi và tái thiết kế toàn bộ trang chủ ""Chạm"" (BAMBOO CRAFT) chính xác theo cấu trúc và phong cách nghệ thuật từ các hình ảnh tham khảo:",docs/design.md
+images,2. Quick One-Liners,docs/images.md
+review,const navLinkClass = (path: string) => [,docs/review.md
+spec,"""Chạm""",docs/spec.md
+valibot-migration,Replacing astro/zod with Valibot,docs/valibot-migration.md
+,Logs,logs/
+,Diff,logs/diff/
+,Public,public/
+favicon,,public/favicon.svg
+,Images,public/images/
+box,,public/images/box.webp
+carpentry,,public/images/carpentry.webp
+ceramics,,public/images/ceramics.webp
+,Cham,public/images/cham/
+basket-hero-card1,,public/images/cham/basket_hero_card1.webp
+basket-hero-card2,,public/images/cham/basket_hero_card2.webp
+basket-hero-card3,,public/images/cham/basket_hero_card3.webp
+basket-side-square,,public/images/cham/basket_side_square.webp
+cham-bat-trang-ceramic,,public/images/cham/cham_bat_trang_ceramic.webp
+cham-lacquer-box,,public/images/cham/cham_lacquer_box.webp
+hero-basket-1,,public/images/cham/hero_basket_1.webp
+product-folding-stool,,public/images/cham/product_folding_stool.webp
+product-hubert-lamp,,public/images/cham/product_hubert_lamp.webp
+product-petite-lamp,,public/images/cham/product_petite_lamp.webp
+product-teapot,,public/images/cham/product_teapot.webp
+side-lifestyle-basket,,public/images/cham/side_lifestyle_basket.webp
+story-bathroom-basket,,public/images/cham/story_bathroom_basket.webp
+charm,,public/images/charm.webp
+deco-0,,public/images/deco-0.png
+deco-1,,public/images/deco-1.png
+handmade,,public/images/handmade.webp
+steps,,public/images/steps.webp
+llms,# Chạm Atelier,public/llms.txt
+logo-64,,public/logo-64.webp
+logo,,public/logo.webp
+,Logo,public/logo/
+,SVG,public/logo/SVG/
+1,,public/logo/SVG/1.svg
+2,,public/logo/SVG/2.svg
+3,,public/logo/SVG/3.svg
+4,,public/logo/SVG/4.svg
+5,,public/logo/SVG/5.svg
+6,,public/logo/SVG/6.svg
+7,,public/logo/SVG/7.svg
+8,,public/logo/SVG/8.svg
+9,,public/logo/SVG/9.svg
+logo-gold,,public/logo/logo-gold.webp
+logo-white,,public/logo/logo-white.webp
+,Png,public/logo/png/
+1,,public/logo/png/1.webp
+3,,public/logo/png/3.webp
+4,,public/logo/png/4.webp
+5,,public/logo/png/5.webp
+og,,public/og.webp
+site,,public/site.webmanifest
+rumdl,,rumdl.toml
+,Scripts,scripts/
+readme,Legacy Bash Script (Requires cwebp),scripts/README.md
+convert-all-to-webp,"Script that searches all images (*.png, *.jpeg, *.jpg, *.tiff, *.bmp) in input directory",scripts/convert-all-to-webp.ts
+convert-images,,scripts/convert-images.sh
+convert-webp,TypeScript module: convert-webp.,scripts/convert-webp.ts
+copy-blog-posts-for-llm,Copy blog posts to public/blog for LLM training.,scripts/copy-blog-posts-for-llm.ts
+cwebp,cwebp,scripts/cwebp.md
+generate-og,TypeScript module: generate-og.,scripts/generate-og.ts
+remove-jpg,,scripts/remove-jpg.sh
+,Src,src/
+,Assets,src/assets/
+,Icons,src/assets/icons/
+iconarrowleft,,src/assets/icons/IconArrowLeft.svg
+iconarrownarrowup,,src/assets/icons/IconArrowNarrowUp.svg
+iconarrowright,,src/assets/icons/IconArrowRight.svg
+iconcalendar,,src/assets/icons/IconCalendar.svg
+iconchevronleft,,src/assets/icons/IconChevronLeft.svg
+iconedit,,src/assets/icons/IconEdit.svg
+iconhash,,src/assets/icons/IconHash.svg
+iconmenudeep,,src/assets/icons/IconMenuDeep.svg
+iconx,,src/assets/icons/IconX.svg
+,Socials,src/assets/icons/socials/
+facebook,,src/assets/icons/socials/facebook.svg
+instagram,,src/assets/icons/socials/instagram.svg
+mail,,src/assets/icons/socials/mail.svg
+,Components,src/components/
+brandlogo,,src/components/BrandLogo.astro
+breadcrumb,,src/components/Breadcrumb.astro
+card,,src/components/Card.astro
+datetime,,src/components/Datetime.astro
+footer,,src/components/Footer.astro
+header,,src/components/Header.astro
+languagepicker,,src/components/LanguagePicker.astro
+linkbutton,,src/components/LinkButton.astro
+main,,src/components/Main.astro
+navmenu,,src/components/NavMenu.astro
+pagination,,src/components/Pagination.astro
+socials,,src/components/Socials.astro
+tag,,src/components/Tag.astro
+zalobutton,,src/components/ZaloButton.astro
+,About,src/components/about/
+aboutheader,,src/components/about/AboutHeader.astro
+corevalues,,src/components/about/CoreValues.astro
+letter,,src/components/about/Letter.astro
+mission,,src/components/about/Mission.astro
+orgprofile,,src/components/about/OrgProfile.astro
+vision,,src/components/about/Vision.astro
+,Contact,src/components/contact/
+contactheader,,src/components/contact/ContactHeader.astro
+contactsection,,src/components/contact/ContactSection.astro
+,Home,src/components/home/
+aboutsnippet,,src/components/home/AboutSnippet.astro
+craftvillagesnetwork,,src/components/home/CraftVillagesNetwork.astro
+ecosystempillars,,src/components/home/EcosystemPillars.astro
+featuredproductsshowcase,,src/components/home/FeaturedProductsShowcase.astro
+featuredservices,,src/components/home/FeaturedServices.astro
+hero,,src/components/home/Hero.astro
+herobackground,,src/components/home/HeroBackground.astro
+herocentercontent,,src/components/home/HeroCenterContent.astro
+herogalleryleft,,src/components/home/HeroGalleryLeft.astro
+herogalleryright,,src/components/home/HeroGalleryRight.astro
+processstepcard,,src/components/home/ProcessStepCard.astro
+projectcarousel,,src/components/home/ProjectCarousel.astro
+servicetrustcard,,src/components/home/ServiceTrustCard.astro
+servicestrustbanner,,src/components/home/ServicesTrustBanner.astro
+testimonialssection,,src/components/home/TestimonialsSection.astro
+,News,src/components/news/
+downloadmodal,,src/components/news/DownloadModal.astro
+newsarticles,,src/components/news/NewsArticles.astro
+newsheader,,src/components/news/NewsHeader.astro
+,Products,src/components/products/
+categorytabs,,src/components/products/CategoryTabs.astro
+productcard,,src/components/products/ProductCard.astro
+productsgrid,,src/components/products/ProductsGrid.astro
+productsheader,,src/components/products/ProductsHeader.astro
+,Projects,src/components/projects/
+projectsgallery,,src/components/projects/ProjectsGallery.astro
+projectsgrid,,src/components/projects/ProjectsGrid.astro
+projectsheader,,src/components/projects/ProjectsHeader.astro
+config,Internal resolved configuration used throughout the codebase.,src/config.ts
+content-config,TypeScript module: content-config.,src/content.config.ts
+,Content,src/content/
+,Posts,src/content/posts/
+bo-suu-tap-qua-tang-ngu-sac-thang-hoa,"Bộ sưu tập **Ngũ Sắc Thăng Hoa** là một trong những dự án quà tặng văn hóa tiêu biểu nhất của **Chạm Atelier**, kết tinh từ 5 chất liệu truyền thống đại diện cho ngũ hành: Kim (Khảm ốc) - Mộc (Gỗ tự nhiên) - Thủy (Thức uống bản địa) - Hỏa (Sơn mài) - Thổ (Gốm Bát Tràng).",src/content/posts/bo-suu-tap-qua-tang-ngu-sac-thang-hoa.md
+bon-lang-nghe-son-mai-truyen-thong-viet-nam,"Nghệ thuật sơn mài là một trong những niềm tự hào lớn của nền thủ công mỹ nghệ Việt Nam. Khác biệt với nghệ thuật sơn thếp phương Tây hay kỹ thuật phủ sơn của nhiều quốc gia châu Á, sơn mài Việt Nam độc đáo ở chỗ ""mài để thấy sáng, mài để thấy hình"" – dùng mủ cây sơn ta tự nhiên kết hợp cùng vàng, bạc, vỏ trứng, xà cừ qua hàng chục lớp mài nước kỳ công.",src/content/posts/bon-lang-nghe-son-mai-truyen-thong-viet-nam.md
+gom-bat-trang-trong-kien-truc-duong-dai,"Trải qua hơn 700 năm thăng trầm lịch sử, **gốm sứ Bát Tràng** đã vượt ra khỏi khuôn khổ đồ dùng sinh hoạt để trở thành ngôn ngữ kiến trúc biểu cảm đầy thi vị trong không gian sống hiện đại.",src/content/posts/gom-bat-trang-trong-kien-truc-duong-dai.md
+kham-pha-lang-gom-bat-trang-tinh-hoa-dat-va-lua,"[Làng gốm Bát Tràng](https://www.google.com/search?kgmid=/g/11llhpxskj), nằm tại xã Bát Tràng, huyện Gia Lâm, Hà Nội, là một trong những làng nghề thủ công truyền thống trứ danh bậc nhất Việt Nam với lịch sử hình thành hơn 600 năm, khởi nguồn từ khoảng thế kỷ XIV - XV vào thời cuối nhà Trần, đầu nhà Lê.",src/content/posts/kham-pha-lang-gom-bat-trang-tinh-hoa-dat-va-lua.md
+may-tre-dan-phu-vinh-va-lua-van-phuc,"Trong bức tranh đa sắc của các làng nghề cổ truyền ven kinh thành Thăng Long, **mây tre đan Phú Vinh** và **lụa tơ tằm Vạn Phúc** luôn giữ một vị thế đặc biệt nhờ kỹ nghệ thủ công tài hoa và độ bền đẹp vượt thời gian.",src/content/posts/may-tre-dan-phu-vinh-va-lua-van-phuc.md
+nghe-thuat-son-mai-ha-thai,"Nằm bên dòng sông Nhuệ hiền hòa, làng nghề **Sơn mài Hạ Thái** (Duyên Thái, Thường Tín, Hà Nội) từ lâu đã nổi danh là cái nôi của nghệ thuật sơn mài đỉnh cao đất Kinh Kỳ.",src/content/posts/nghe-thuat-son-mai-ha-thai.md
+quy-trinh-che-tac-son-mai-truyen-thong,"Để làm ra một tác phẩm sơn mài hoàn chỉnh theo phương pháp thủ công truyền thống, người nghệ nhân phải trải qua một hành trình lao động nghệ thuật vô cùng công phu, kéo dài từ vài tuần đến hàng tháng trời.",src/content/posts/quy-trinh-che-tac-son-mai-truyen-thong.md
+,Products,src/content/products/
+ban-xep-go-duyen-thai-tb01,Tinh hoa Mộc Việt trong Thiết Kế Hiện Đại,src/content/products/ban-xep-go-duyen-thai-tb01.md
+bo-tra-gom-men-moc-bat-trang,Nét mộc mạc từ Đất & Lửa Kinh Kỳ,src/content/products/bo-tra-gom-men-moc-bat-trang.md
+charm-lacquer-hop-son-mai-kham-trai,Tinh hoa Sơn mài Bóng gương & Khảm Xà cừ Chuôn Ngọ,src/content/products/charm-lacquer-hop-son-mai-kham-trai.md
+gio-may-tre-dan-phu-vinh,Nhịp Đan Thủ Công Gìn Giữ Hồn Xứ Đoài,src/content/products/gio-may-tre-dan-phu-vinh.md
+,I18n,src/i18n/
+dictionaries,TypeScript module: dictionaries.,src/i18n/dictionaries.ts
+format,Replace `{{key}}` placeholders in UI strings.,src/i18n/format.ts
+index,Returns the UI translation strings for the given locale.,src/i18n/index.ts
+types,TypeScript module: types.,src/i18n/types.ts
+,Layouts,src/layouts/
+layout,,src/layouts/Layout.astro
+postlayout,,src/layouts/PostLayout.astro
+,Pages,src/pages/
+404,,src/pages/404.astro
+about,,src/pages/about.astro
+,Archives,src/pages/archives/
+, Utils,src/pages/archives/_utils/
+getpostsbygroupcondition,TypeScript module: getpostsbygroupcondition.,src/pages/archives/_utils/getPostsByGroupCondition.ts
+index,,src/pages/archives/index.astro
+contact,,src/pages/contact.astro
+,En,src/pages/en/
+about,,src/pages/en/about.astro
+contact,,src/pages/en/contact.astro
+index,,src/pages/en/index.astro
+news,,src/pages/en/news.astro
+policy,,src/pages/en/policy.astro
+products,,src/pages/en/products.astro
+index,,src/pages/index.astro
+news,,src/pages/news.astro
+,News,src/pages/news/
+,Slug,src/pages/news/[...slug]/
+, Components,src/pages/news/[...slug]/_components/
+adjacentpostnav,,src/pages/news/[...slug]/_components/AdjacentPostNav.astro
+backbutton,,src/pages/news/[...slug]/_components/BackButton.astro
+backtotopbutton,,src/pages/news/[...slug]/_components/BackToTopButton.astro
+editpost,,src/pages/news/[...slug]/_components/EditPost.astro
+postscripts,,src/pages/news/[...slug]/_components/PostScripts.astro
+sharelinks,,src/pages/news/[...slug]/_components/ShareLinks.astro
+index,,src/pages/news/[...slug]/index.astro
+index-png,Generates dynamic Open Graph (OG) images for each news post.,src/pages/news/[...slug]/index.png.ts
+og-png,Generates the default Open Graph (OG) image for the site.,src/pages/og.png.ts
+policy,,src/pages/policy.astro
+products,,src/pages/products.astro
+,Products,src/pages/products/
+,Slug,src/pages/products/[...slug]/
+, Components,src/pages/products/[...slug]/_components/
+productrelated,,src/pages/products/[...slug]/_components/ProductRelated.astro
+productspecactions,,src/pages/products/[...slug]/_components/ProductSpecActions.astro
+index,,src/pages/products/[...slug]/index.astro
+projects,,src/pages/projects.astro
+robots-txt,TypeScript module: robots-txt.,src/pages/robots.txt.ts
+rss-xml,TypeScript module: rss-xml.,src/pages/rss.xml.ts
+search,,src/pages/search.astro
+,Tags,src/pages/tags/
+,Tag,src/pages/tags/[tag]/
+----page-,,src/pages/tags/[tag]/[...page].astro
+index,,src/pages/tags/index.astro
+,Styles,src/styles/
+global,,src/styles/global.css
+theme,,src/styles/theme.css
+typography,,src/styles/typography.css
+,Types,src/types/
+config,"Deployed URL of the site, e.g. ""https://example.com""",src/types/config.ts
+,Utils,src/utils/
+formatdate-test,TypeScript module: formatdate-test.,src/utils/formatDate.test.ts
+formatdate,Format a Date as DD/MM/YYYY in the given IANA timezone.,src/utils/formatDate.ts
+getfontpathbyweight,TypeScript module: getfontpathbyweight.,src/utils/getFontPathByWeight.ts
+getpostpaths,Returns the slug-only path for use as a route param in `getStaticPaths`.,src/utils/getPostPaths.ts
+getproductpaths,Returns the slug-only path for use as a route param in `getStaticPaths`.,src/utils/getProductPaths.ts
+getsortedposts,"Returns posts that are eligible to be shown to users, sorted by “last updated”",src/utils/getSortedPosts.ts
+getuniquetags,"Builds a de-duplicated, sorted tag list from posts.",src/utils/getUniqueTags.ts
+postfilter,Determines whether a post is eligible to be listed/rendered.,src/utils/postFilter.ts
+resolvedefaultogimagepath,Resolves the absolute OG image path used for pages/posts.,src/utils/resolveDefaultOgImagePath.ts
+slugify-test,TypeScript module: slugify-test.,src/utils/slugify.test.ts
+slugify,Slugify a string using a hybrid approach:,src/utils/slugify.ts
+totransitionname,Produce a valid CSS <custom-ident> for view-transition-name.,src/utils/toTransitionName.ts
+withbase,Strip a locale prefix from a root-relative pathname.,src/utils/withBase.ts
+wrangler,,wrangler.jsonc
