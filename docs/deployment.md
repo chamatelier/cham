@@ -28,7 +28,8 @@ CLOUDFLARE_ACCOUNT_ID=77999a6adf8623a938a76b5217525680
 bun run deploy
 
 # Or run directly:
-rm -rf dist && bun run build && bunx wrangler pages deploy
+rm -rf dist && bun run build
+CLOUDFLARE_ACCOUNT_ID=77999a6adf8623a938a76b5217525680 bunx wrangler pages deploy
 ```
 
 ## Notes
