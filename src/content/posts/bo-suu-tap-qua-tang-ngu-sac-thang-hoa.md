@@ -10,6 +10,7 @@ tags:
   - Di sản
   - Chạm Atelier
 description: Chiêm ngưỡng bộ quà tặng độc bản Ngũ Sắc Thăng Hoa được may đo riêng cho các sự kiện văn hóa, ngoại giao cấp cao.
+image: "/images/handmade.webp"
 ---
 
 Bộ sưu tập **Ngũ Sắc Thăng Hoa** là một trong những dự án quà tặng văn hóa tiêu biểu nhất của **Chạm Atelier**, kết tinh từ 5 chất liệu truyền thống đại diện cho ngũ hành: Kim (Khảm ốc) - Mộc (Gỗ tự nhiên) - Thủy (Thức uống bản địa) - Hỏa (Sơn mài) - Thổ (Gốm Bát Tràng).

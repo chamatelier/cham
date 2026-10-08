@@ -10,6 +10,7 @@ tags:
   - Hạ Thái
   - Thủ công tinh hoa
 description: Khám phá quy trình chế tác sơn mài truyền thống tại làng Hạ Thái cùng Chạm Atelier, từ từng lớp sơn tự nhiên đến ánh xà cừ khảm trai độc bản.
+image: "/images/charm.webp"
 ---
 
 Nằm bên dòng sông Nhuệ hiền hòa, làng nghề **Sơn mài Hạ Thái** (Duyên Thái, Thường Tín, Hà Nội) từ lâu đã nổi danh là cái nôi của nghệ thuật sơn mài đỉnh cao đất Kinh Kỳ. 

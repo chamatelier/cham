@@ -11,6 +11,7 @@ tags:
   - Du lịch Hà Nội
   - Di sản
 description: Cẩm nang toàn diện về Làng gốm Bát Tràng với hơn 600 năm lịch sử, quy trình 8 bước làm gốm thủ công trứ danh và kinh nghiệm du lịch khám phá trọn vẹn.
+image: "/images/cham/cham_bat_trang_ceramic.webp"
 ---
 
 [Làng gốm Bát Tràng](https://www.google.com/search?kgmid=/g/11llhpxskj), nằm tại xã Bát Tràng, huyện Gia Lâm, Hà Nội, là một trong những làng nghề thủ công truyền thống trứ danh bậc nhất Việt Nam với lịch sử hình thành hơn 600 năm, khởi nguồn từ khoảng thế kỷ XIV - XV vào thời cuối nhà Trần, đầu nhà Lê.

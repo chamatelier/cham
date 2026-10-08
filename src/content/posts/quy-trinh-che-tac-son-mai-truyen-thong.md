@@ -11,6 +11,7 @@ tags:
   - Di sản
   - Chế tác
 description: Khám phá quy trình chế tác sơn mài truyền thống Việt Nam qua 3 giai đoạn cốt lõi từ làm vóc, trang trí họa tiết đến tuyệt kỹ mài nước và toát bóng độc nhất vô nhị.
+image: "/images/steps.webp"
 ---
 
 Để làm ra một tác phẩm sơn mài hoàn chỉnh theo phương pháp thủ công truyền thống, người nghệ nhân phải trải qua một hành trình lao động nghệ thuật vô cùng công phu, kéo dài từ vài tuần đến hàng tháng trời.

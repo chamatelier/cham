@@ -10,6 +10,7 @@ tags:
   - Kiến trúc
   - Architectural Deco
 description: Đưa chất liệu gốm men mộc Bát Tràng vào không gian sống hiện đại, F&B và khách sạn nghỉ dưỡng tạo nên điểm nhấn văn hóa sâu sắc.
+image: "/images/ceramics.webp"
 ---
 
 Trải qua hơn 700 năm thăng trầm lịch sử, **gốm sứ Bát Tràng** đã vượt ra khỏi khuôn khổ đồ dùng sinh hoạt để trở thành ngôn ngữ kiến trúc biểu cảm đầy thi vị trong không gian sống hiện đại.

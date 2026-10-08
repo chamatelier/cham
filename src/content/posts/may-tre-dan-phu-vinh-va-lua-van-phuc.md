@@ -10,6 +10,7 @@ tags:
   - Lụa Vạn Phúc
   - Thủ công
 description: Khám phá sự uyển chuyển của mây tre đan Phú Vinh và nhịp thoi dệt lụa Vạn Phúc trong bộ sưu tập quà tặng văn hóa Chạm Atelier.
+image: "/images/cham/hero_basket_1.webp"
 ---
 
 Trong bức tranh đa sắc của các làng nghề cổ truyền ven kinh thành Thăng Long, **mây tre đan Phú Vinh** và **lụa tơ tằm Vạn Phúc** luôn giữ một vị thế đặc biệt nhờ kỹ nghệ thủ công tài hoa và độ bền đẹp vượt thời gian.

@@ -12,6 +12,7 @@ tags:
   - Tương Bình Hiệp
   - Thủ công tinh hoa
 description: Khám phá bốn cái nôi sơn mài truyền thống lâu đời và tinh hoa nhất Việt Nam trải dài từ Bắc vào Nam - Hạ Thái, Tương Bình Hiệp, Cát Đằng và Bối Khê.
+image: "/images/cham/cham_lacquer_box.webp"
 ---
 
 Nghệ thuật sơn mài là một trong những niềm tự hào lớn của nền thủ công mỹ nghệ Việt Nam. Khác biệt với nghệ thuật sơn thếp phương Tây hay kỹ thuật phủ sơn của nhiều quốc gia châu Á, sơn mài Việt Nam độc đáo ở chỗ "mài để thấy sáng, mài để thấy hình" – dùng mủ cây sơn ta tự nhiên kết hợp cùng vàng, bạc, vỏ trứng, xà cừ qua hàng chục lớp mài nước kỳ công.

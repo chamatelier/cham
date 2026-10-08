@@ -17,6 +17,7 @@ content:
       - { name: featured, label: Featured, type: boolean, default: false }
       - { name: draft, label: Draft, type: boolean, default: false }
       - { name: tags, label: Tags, type: string, list: true, default: ["others"] }
+      - { name: image, label: Image, type: image }
       - { name: ogImage, label: OG Image, type: image }
       - { name: canonicalURL, label: Canonical URL, type: string }
       - { name: hideEditPost, label: Hide Edit Post, type: boolean }
