@@ -20,16 +20,6 @@ const categories = [
 ---
 
 <div class="space-y-10" id="news-container">
-	<div class="border-border flex items-center justify-between border-b pb-4">
-		<h2 class="text-stone-900 font-serif text-2xl font-bold">
-			{locale === 'en' ? 'Heritage Chronicles & Craft Stories' : 'Câu chuyện làng nghề & Tinh hoa chế tác'}
-		</h2>
-		<span
-			class="text-[#b45309] bg-[#b45309]/10 rounded-lg px-3 py-1 font-semibold text-xs uppercase tracking-wider"
-			>{locale === 'en' ? 'Latest' : 'Mới nhất'}</span
-		>
-	</div>
-
 	<!-- News Category Filter Tabs -->
 	<NewsCategoryTabs {categories} />
 
