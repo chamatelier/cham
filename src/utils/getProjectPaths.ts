@@ -1,4 +1,4 @@
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLocaleUrl } from '@/i18n';
 import { PROJECTS_PATH } from '@/content.config';
 import { slugifyStr } from './slugify';
 import config from '@/config';
@@ -48,8 +48,8 @@ export function getProjectUrl(
 	filePath: string | undefined,
 	locale: string | undefined = config.site.lang,
 ): string {
-	return getRelativeLocaleUrl(
-		locale,
+	return getLocaleUrl(
 		`projects/${getProjectSlugPath(id, filePath)}`,
+		locale,
 	);
 }

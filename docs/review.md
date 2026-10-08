@@ -45,23 +45,13 @@ Consider using a lightweight state manager or URL params for category filtering.
 
 ## 🟢 Low Priority / Nice-to-Haves
 
-### 4. Consider extracting repeated `getRelativeLocaleUrl(locale, ...)` calls
-
-Every component calls `getRelativeLocaleUrl(locale, "...")` repeatedly. A thin wrapper or constant map could reduce noise:
-
-```ts
-const routes = {
-  home: getRelativeLocaleUrl(locale, ''),
-  about: getRelativeLocaleUrl(locale, 'about'),
-  products: getRelativeLocaleUrl(locale, 'products'),
-  // ...
-};
-```
+*(No low priority issues remaining)*
 
 ## ✅ Resolved / Verified OK
 
 | Item | Resolution |
 |---|---|
+| Route URL helpers | Created `src/i18n/routes.ts` (`getRoutes`, `getLocaleUrl`) and re-exported from `@/i18n`. Replaced repeated `getRelativeLocaleUrl` calls across components with type-safe, centralized route helpers. |
 | Header nav link duplication & active states | Extracted `navLinkClass` / `mobileNavLinkClass` helpers and `navItems` array in `Header.astro`. Unified active-state detection across all desktop and mobile links (including Contact). |
 | Dark mode CSS cleanup | Removed `[data-theme="dark"]` and `@custom-variant dark`. Single light theme enforced. |
 | `getLocale()` redundancy | Removed; `useTranslations()` cleanly handles language fallback. |
@@ -89,6 +79,6 @@ const routes = {
 |---|---|
 | 🔴 High | 0 |
 | 🟡 Medium | 3 |
-| 🟢 Low | 1 |
+| 🟢 Low | 0 |
 
-The codebase is clean and well-maintained. All high-priority issues have been resolved. Remaining improvements: centralizing contact info in config and evaluating URL query params for filters.
+The codebase is clean and well-maintained. All high and low priority issues have been resolved. Remaining improvements: centralizing contact info in config and evaluating URL query params for filters.

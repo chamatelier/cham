@@ -1,4 +1,4 @@
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLocaleUrl } from '@/i18n';
 import { BLOG_PATH } from '@/content.config';
 import { slugifyStr } from './slugify';
 import config from '@/config';
@@ -48,5 +48,5 @@ export function getPostUrl(
 	filePath: string | undefined,
 	locale: string | undefined = config.site.lang,
 ): string {
-	return getRelativeLocaleUrl(locale, `news/${getPostSlugPath(id, filePath)}`);
+	return getLocaleUrl(`news/${getPostSlugPath(id, filePath)}`, locale);
 }

@@ -1,6 +1,6 @@
 ---
 import { getProductSlug } from '@/utils/getProductPaths';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRoutes, getLocaleUrl } from '@/i18n';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
+const routes = getRoutes(locale);
 ---
 
 {relatedProducts.length > 0 && (
@@ -18,7 +19,7 @@ const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 				Sản phẩm cùng bộ sưu tập
 			</h3>
 			<a
-				href={getRelativeLocaleUrl(locale, 'products')}
+				href={routes.products}
 				class="text-sm font-bold text-[#b45309] hover:underline"
 			>
 				Xem tất cả →
@@ -28,7 +29,7 @@ const { relatedProducts, locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 		<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
 			{relatedProducts.map((rel) => {
 				const relSlug = getProductSlug(rel.id, rel.filePath);
-				const relUrl = getRelativeLocaleUrl(locale, `products${relSlug}`);
+				const relUrl = getLocaleUrl(`products${relSlug}`, locale);
 				return (
 					<a
 						href={relUrl}

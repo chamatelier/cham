@@ -4,10 +4,11 @@ import Footer from '@/components/Footer.astro';
 import Layout from '@/layouts/Layout.astro';
 import ProductsHeader from '@/components/products/ProductsHeader.astro';
 import ProductsGrid from '@/components/products/ProductsGrid.astro';
-import { useTranslations } from '@/i18n';
+import { useTranslations, getRoutes } from '@/i18n';
 
 const locale = Astro.currentLocale ?? 'vi';
 const t = useTranslations(locale);
+const routes = getRoutes(locale);
 ---
 
 <Layout
@@ -46,7 +47,7 @@ const t = useTranslations(locale);
 					</p>
 				</div>
 				<a
-					href="/contact"
+					href={routes.contact}
 					class="px-8 py-4 bg-[#b45309] hover:bg-[#d97706] text-white font-bold rounded-2xl text-center transition-all duration-300 shadow-lg whitespace-nowrap"
 				>
 					{t.products.bespokeBannerCta}
