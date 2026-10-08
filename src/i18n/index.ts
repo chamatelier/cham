@@ -8,6 +8,7 @@ import type { UIStrings } from './types';
 export { tplStr } from './format';
 export * from './types';
 export * from './dictionaries';
+export * from './routes';
 
 /**
  * Returns the UI translation strings for the given locale.
