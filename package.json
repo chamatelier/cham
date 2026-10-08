@@ -1,7 +1,5 @@
 {
 	"name": "cham",
-	"type": "module",
-	"packageManager": "bun@1.4.1",
 	"engines": {
 		"bun": ">=1.4.1"
 	},
@@ -15,13 +13,12 @@
 		"deploy": "astro build && pagefind --site dist && cp -r dist/pagefind public/ && wrangler pages deploy",
 		"deploy:dry": "astro build && pagefind --site dist && cp -r dist/pagefind public/ && wrangler pages deploy --dry-run",
 		"astro": "astro",
-		"generate:og": "bun scripts/generate-og.ts",
-		"convert:webp": "bun scripts/convert-webp.ts",
 		"format:check": "biome check .",
 		"format": "biome check --write .",
 		"lint": "biome check .",
 		"type": "tsc --noEmit"
 	},
+	"type": "module",
 	"dependencies": {
 		"@astrojs/check": "^0.9.10",
 		"@astrojs/rss": "^4.0.19",
@@ -32,11 +29,7 @@
 		"@types/bun": "^1.4.2",
 		"astro": "^7.3.5",
 		"pagefind": "^1.5.2",
-		"satori": "^0.35.0",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^7.0.2"
-	},
-	"devDependencies": {
-		"@resvg/resvg-js": "^2.6.2"
 	}
 }
