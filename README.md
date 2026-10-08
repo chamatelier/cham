@@ -2,27 +2,21 @@
 
 AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro blog theme.
 
-Read [the blog posts](https://astro-paper.pages.dev/posts/) or check [the README Documentation Section](#-documentation) for more info.
-
 ## Features
 
-- [x] type-safe markdown
-- [x] super fast performance
-- [x] accessible (Keyboard/VoiceOver)
-- [x] responsive (mobile ~ desktops)
-- [x] SEO-friendly
-- [x] light & dark mode
-- [x] static search ([Pagefind](https://pagefind.app/))
-- [x] draft posts & pagination
-- [x] sitemap & rss feed
-- [x] MDX support
-- [x] collapsible table of contents
-- [x] followed best practices
-- [x] highly customizable
-- [x] dynamic OG image generation for blog posts ([Blog Post](https://astro-paper.pages.dev/posts/dynamic-og-image-generation-in-astropaper-blog-posts/))
-- [x] i18n ready
-
-Note: I've tested screen-reader accessibility of AstroPaper using VoiceOver on Mac and TalkBack on Android. I couldn't test all other screen-readers out there. However, accessibility enhancements in AstroPaper should be working fine on others as well.
+- Type-safe markdown
+- Super fast performance
+- Accessible (Keyboard/VoiceOver)
+- Responsive (mobile ~ desktops)
+- SEO-friendly
+- Light & dark mode
+- Static search ([Pagefind](https://pagefind.app/))
+- Draft posts & pagination
+- Sitemap & rss feed
+- Collapsible table of contents
+- Followed best practices
+- Highly customizable
+- i18n ready
 
 ## Project Structure
 
@@ -55,26 +49,6 @@ Inside of AstroPaper, you'll see the following folders and files:
 ├── astro-paper.config.ts # user-defined configurations
 └── astro.config.ts
 ```
-
-All blog posts are stored in the `src/content/posts/` directory. You can organise posts into subdirectories — the subdirectory name becomes part of the post URL.
-
-## Documentation
-
-Documentation can be read in two formats\ markdown & blog post_.
-
-- Configuration - [markdown](src/content/posts/how-to-configure-astropaper-theme.md) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
-- Add Posts - [markdown](src/content/posts/adding-new-post.md) | [blog post](https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/)
-- Customize Color Schemes - [markdown](src/content/posts/customizing-astropaper-theme-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/)
-- Predefined Color Schemes - [markdown](src/content/posts/predefined-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/predefined-color-schemes/)
-
-## Tech Stack
-
-Main Framework - [Astro](https://astro.build/)
-Type Checking - [TypeScript](https://www.typescriptlang.org/)
-Styling - [TailwindCSS](https://tailwindcss.com/)
-Static Search - [Pagefind](https://pagefind.app/)
-Icons - [Tablers](https://tabler-icons.io/)
-Deployment - [Cloudflare Pages](https://pages.cloudflare.com/)
 
 ## Running Locally
 
