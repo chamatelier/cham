@@ -75,7 +75,6 @@ Styling - [TailwindCSS](https://tailwindcss.com/)
 Static Search - [Pagefind](https://pagefind.app/)
 Icons - [Tablers](https://tabler-icons.io/)
 Deployment - [Cloudflare Pages](https://pages.cloudflare.com/)
-Dynamic OG images - [Satori](https://github.com/vercel/satori) + [Sharp](https://sharp.pixelplumbing.com/) + [Astro Fonts](https://docs.astro.build/en/guides/fonts/)
 
 ## Running Locally
 

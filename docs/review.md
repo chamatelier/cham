@@ -118,10 +118,6 @@ This is correct usage for Tailwind v4, but the `prose` classes in `typography.cs
 
 Vietnamese filenames with diacritics (e.g., `kham-pha-lang-gom-bat-trang-tinh-hoa-dat-va-lua.md`) work correctly via the `slugify` hybrid approach, but ensure no edge cases exist with special chars in slugs.
 
-### 13. `satori` and `@resvg/resvg-js` are heavy dependencies
-
-Used only for OG image generation. If `dynamicOgImage` stays disabled, these could be moved to devDependencies or removed entirely.
-
 ## ✅ What's Done Well
 
 | Area | Notes |
