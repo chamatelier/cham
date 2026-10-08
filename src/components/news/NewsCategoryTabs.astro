@@ -1,0 +1,27 @@
+---
+interface Props {
+	categories: string[];
+}
+
+const { categories } = Astro.props;
+---
+
+<!-- News Category Filter Tabs -->
+<div
+	class="flex flex-wrap items-center gap-2 border-b border-stone-200/80 pb-4"
+>
+	{categories.map((cat, idx) => (
+		<button
+			type="button"
+			class:list={[
+				'news-category-tab px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer',
+				idx === 0
+					? 'bg-stone-900 text-white shadow-xs active-tab'
+					: 'bg-stone-100 text-stone-600 hover:bg-stone-200/80 hover:text-stone-900',
+			]}
+			data-category={cat}
+		>
+			{cat}
+		</button>
+	))}
+</div>

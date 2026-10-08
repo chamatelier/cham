@@ -2,13 +2,24 @@
 import { getCollection } from 'astro:content';
 import { getSortedPosts } from '@/utils/getSortedPosts';
 import NewsCard from './NewsCard.astro';
+import NewsCategoryTabs from './NewsCategoryTabs.astro';
 
+const locale = Astro.currentLocale ?? 'vi';
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const sortedPosts = getSortedPosts(posts);
-const locale = Astro.currentLocale ?? 'vi';
+
+const allLabel = locale === 'en' ? 'All' : 'Tất cả';
+
+// Extract unique categories from posts
+const categories = [
+	allLabel,
+	...Array.from(
+		new Set(sortedPosts.map((p) => p.data.tags[0]).filter(Boolean)),
+	),
+];
 ---
 
-<div class="space-y-10">
+<div class="space-y-10" id="news-container">
 	<div class="border-border flex items-center justify-between border-b pb-4">
 		<h2 class="text-stone-900 font-serif text-2xl font-bold">
 			{locale === 'en' ? 'Heritage Chronicles & Craft Stories' : 'Câu chuyện làng nghề & Tinh hoa chế tác'}
@@ -19,6 +30,9 @@ const locale = Astro.currentLocale ?? 'vi';
 		>
 	</div>
 
+	<!-- News Category Filter Tabs -->
+	<NewsCategoryTabs {categories} />
+
 	<!-- News Grid matching Projects and Products layout -->
 	<div
 		class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
@@ -26,4 +40,99 @@ const locale = Astro.currentLocale ?? 'vi';
 	>
 		{sortedPosts.map((post) => <NewsCard {post} />)}
 	</div>
+
+	<!-- Empty state if no news matches filter -->
+	<div id="no-news" class="hidden text-center py-16 space-y-3">
+		<p class="text-stone-500 font-serif text-lg">
+			{locale === 'en' ? 'No articles found in this category.' : 'Không có bài viết nào trong chủ đề này.'}
+		</p>
+		<button
+			type="button"
+			id="reset-news-filter-btn"
+			class="text-sm font-semibold text-[#b45309] hover:underline cursor-pointer"
+		>
+			{locale === 'en' ? 'View all articles' : 'Xem tất cả bài viết'}
+		</button>
+	</div>
 </div>
+
+<script>
+function setupNewsTabs() {
+	const tabs =
+		document.querySelectorAll<HTMLButtonElement>('.news-category-tab');
+	const cards = document.querySelectorAll<HTMLElement>('.news-card');
+	const noNews = document.getElementById('no-news');
+	const resetBtn = document.getElementById('reset-news-filter-btn');
+
+	const allLabel = document.documentElement.lang === 'en' ? 'All' : 'Tất cả';
+
+	function filterCategory(targetCategory: string) {
+		let visibleCount = 0;
+
+		tabs.forEach((tab) => {
+			const cat = tab.getAttribute('data-category');
+			if (cat === targetCategory) {
+				tab.classList.add(
+					'bg-stone-900',
+					'text-white',
+					'shadow-xs',
+					'active-tab',
+				);
+				tab.classList.remove('bg-stone-100', 'text-stone-600');
+			} else {
+				tab.classList.remove(
+					'bg-stone-900',
+					'text-white',
+					'shadow-xs',
+					'active-tab',
+				);
+				tab.classList.add('bg-stone-100', 'text-stone-600');
+			}
+		});
+
+		cards.forEach((card) => {
+			const cardCat = card.getAttribute('data-category');
+			const cardTagsStr = card.getAttribute('data-tags') || '[]';
+			let cardTags: string[] = [];
+			try {
+				cardTags = JSON.parse(cardTagsStr);
+			} catch {}
+
+			if (
+				targetCategory === allLabel ||
+				cardCat === targetCategory ||
+				cardTags.includes(targetCategory)
+			) {
+				card.classList.remove('hidden');
+				visibleCount++;
+			} else {
+				card.classList.add('hidden');
+			}
+		});
+
+		if (noNews) {
+			if (visibleCount === 0) {
+				noNews.classList.remove('hidden');
+			} else {
+				noNews.classList.add('hidden');
+			}
+		}
+	}
+
+	tabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			const cat = tab.getAttribute('data-category') || allLabel;
+			filterCategory(cat);
+		});
+	});
+
+	if (resetBtn) {
+		resetBtn.addEventListener('click', () => {
+			filterCategory(allLabel);
+		});
+	}
+}
+
+setupNewsTabs();
+document.addEventListener('astro:after-swap', setupNewsTabs);
+</script>

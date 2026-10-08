@@ -25,6 +25,8 @@ const displayBadge = tags[0] || (locale === 'en' ? 'HERITAGE' : 'DI SẢN');
 
 <article
 	class="news-card group flex flex-col bg-white rounded-3xl border border-stone-200/80 overflow-hidden hover:border-[#b45309]/40 hover:shadow-xl transition-all duration-300"
+	data-category={tags[0] || 'Tin tức'}
+	data-tags={JSON.stringify(tags)}
 >
 	<!-- News Image with Badge & Hover zoom -->
 	<a
