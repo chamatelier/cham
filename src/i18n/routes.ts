@@ -13,8 +13,6 @@ export function getRoutes(locale: string = config.site.lang) {
 		news: getRelativeLocaleUrl(locale, 'news'),
 		policy: getRelativeLocaleUrl(locale, 'policy'),
 		contact: getRelativeLocaleUrl(locale, 'contact'),
-		search: getRelativeLocaleUrl(locale, 'search'),
-		archives: getRelativeLocaleUrl(locale, 'archives'),
 	};
 }
 
