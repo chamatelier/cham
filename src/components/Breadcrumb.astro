@@ -1,5 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLocaleUrl } from '@/i18n';
 import { stripBase, stripLocale } from '@/utils/withBase';
 import config from '@/config';
 
@@ -55,7 +55,7 @@ if (breadcrumbList[0] === 'tags' && !Number.isNaN(Number(breadcrumbList[2]))) {
 	>
 		<li>
 			<a
-				href={getRelativeLocaleUrl(locale, '')}
+				href={getLocaleUrl('', locale)}
 				class="opacity-80 hover:text-accent transition-colors"
 			>
 				Trang chủ
@@ -76,7 +76,7 @@ if (breadcrumbList[0] === 'tags' && !Number.isNaN(Number(breadcrumbList[2]))) {
 			) : (
 				<li>
 					<a
-						href={getRelativeLocaleUrl(locale, breadcrumb)}
+						href={getLocaleUrl(breadcrumb, locale)}
 						class="capitalize opacity-70 hover:text-accent transition-colors"
 					>
 						{navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}

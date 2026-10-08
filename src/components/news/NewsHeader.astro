@@ -1,6 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { useTranslations } from '@/i18n';
+import { useTranslations, getLocaleUrl } from '@/i18n';
 
 const locale = Astro.currentLocale ?? 'vi';
 const t = useTranslations(locale);
@@ -12,7 +11,7 @@ const t = useTranslations(locale);
 		aria-label="Breadcrumb"
 	>
 		<a
-			href={getRelativeLocaleUrl(locale, '')}
+			href={getLocaleUrl('', locale)}
 			class="hover:text-[#b45309] transition-colors"
 			>{t.news.breadcrumbHome}</a
 		>

@@ -1,14 +1,14 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import IconMenuDeep from '@/assets/icons/IconMenuDeep.svg';
 import BrandLogo from './BrandLogo.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import config from '@/config';
 import { stripBase, stripLocale } from '@/utils/withBase';
-import { useTranslations } from '@/i18n';
+import { useTranslations, getRoutes } from '@/i18n';
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+const routes = getRoutes(locale);
 
 // Strip the base prefix so isActive comparisons work regardless of deploy subdirectory.
 const relativePath = stripBase(Astro.url.pathname);
@@ -45,13 +45,13 @@ const mobileNavLinkClass = (path: string) => [
 ];
 
 const navItems = [
-	{ href: getRelativeLocaleUrl(locale, ''), path: '', label: t.nav.home },
-	{ href: getRelativeLocaleUrl(locale, 'about'), path: 'about', label: t.nav.about },
-	{ href: getRelativeLocaleUrl(locale, 'products'), path: 'products', label: t.nav.products },
-	{ href: getRelativeLocaleUrl(locale, 'projects'), path: 'projects', label: t.nav.projects },
-	{ href: getRelativeLocaleUrl(locale, 'news'), path: 'news', label: t.nav.posts },
-	{ href: getRelativeLocaleUrl(locale, 'policy'), path: 'policy', label: t.nav.policy },
-	{ href: getRelativeLocaleUrl(locale, 'contact'), path: 'contact', label: t.nav.contact },
+	{ href: routes.home, path: '', label: t.nav.home },
+	{ href: routes.about, path: 'about', label: t.nav.about },
+	{ href: routes.products, path: 'products', label: t.nav.products },
+	{ href: routes.projects, path: 'projects', label: t.nav.projects },
+	{ href: routes.news, path: 'news', label: t.nav.posts },
+	{ href: routes.policy, path: 'policy', label: t.nav.policy },
+	{ href: routes.contact, path: 'contact', label: t.nav.contact },
 ];
 ---
 

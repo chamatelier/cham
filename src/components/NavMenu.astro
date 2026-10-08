@@ -1,6 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { useTranslations } from '@/i18n';
+import { useTranslations, getRoutes } from '@/i18n';
 
 interface Props {
 	locale: string;
@@ -9,6 +8,7 @@ interface Props {
 
 const { locale, currentPath } = Astro.props;
 const t = useTranslations(locale);
+const routes = getRoutes(locale);
 
 const isActive = (path: string) => {
 	const currentPathArray = currentPath.split('/').filter((p) => p.trim());
@@ -19,32 +19,32 @@ const isActive = (path: string) => {
 const navItems = [
 	{
 		label: t.nav.home,
-		href: getRelativeLocaleUrl(locale, ''),
+		href: routes.home,
 		active: currentPath === '/' || currentPath === '',
 	},
 	{
 		label: t.nav.about,
-		href: getRelativeLocaleUrl(locale, 'about'),
+		href: routes.about,
 		active: isActive('/about'),
 	},
 	{
 		label: t.nav.products,
-		href: getRelativeLocaleUrl(locale, 'products'),
+		href: routes.products,
 		active: isActive('/products'),
 	},
 	{
 		label: locale === 'vi' ? 'Đối tác' : 'Partners',
-		href: `${getRelativeLocaleUrl(locale, '')}#customers`,
+		href: `${routes.home}#customers`,
 		active: false,
 	},
 	{
 		label: t.nav.posts,
-		href: getRelativeLocaleUrl(locale, 'news'),
+		href: routes.news,
 		active: isActive('/news'),
 	},
 	{
 		label: t.nav.contact,
-		href: getRelativeLocaleUrl(locale, 'contact'),
+		href: routes.contact,
 		active: isActive('/contact'),
 	},
 ];

@@ -1,6 +1,6 @@
 ---
 import { Font } from 'astro:assets';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLocaleUrl } from '@/i18n';
 import { ClientRouter } from 'astro:transitions';
 import config from '@/config';
 import { resolveDefaultOgImagePath } from '@/utils/resolveDefaultOgImagePath';
@@ -27,10 +27,7 @@ const {
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
-const rssHref = getRelativeLocaleUrl(
-	Astro.currentLocale ?? config.site.lang,
-	'rss.xml',
-);
+const rssHref = getLocaleUrl('rss.xml', Astro.currentLocale ?? config.site.lang);
 ---
 
 <!doctype html>

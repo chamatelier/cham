@@ -1,5 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRoutes } from '@/i18n';
 
 interface Props {
 	locale?: string;
@@ -7,6 +7,7 @@ interface Props {
 
 const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 const isEn = locale === 'en';
+const routes = getRoutes(locale);
 
 const productCollectionsVi = [
 	{
@@ -110,7 +111,7 @@ const productCollections = isEn ? productCollectionsEn : productCollectionsVi;
 			</h3>
 		</div>
 		<a
-			href={getRelativeLocaleUrl(locale, 'products')}
+			href={routes.products}
 			class="inline-flex items-center gap-1.5 font-bold text-[#b45309] hover:underline text-sm sm:text-base group"
 		>
 			<span>{isEn ? 'View all catalog' : 'Xem tất cả danh mục'}</span>

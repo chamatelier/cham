@@ -1,5 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLocaleUrl } from '@/i18n';
 import { stripBase, stripLocale } from '@/utils/withBase';
 
 interface Props {
@@ -22,8 +22,8 @@ const currentSubpath = stripLocale(pathWithoutTrailingSlash, locale).replace(
 	'',
 );
 
-const viUrl = getRelativeLocaleUrl('vi', currentSubpath);
-const enUrl = getRelativeLocaleUrl('en', currentSubpath);
+const viUrl = getLocaleUrl(currentSubpath, 'vi');
+const enUrl = getLocaleUrl(currentSubpath, 'en');
 ---
 
 <nav

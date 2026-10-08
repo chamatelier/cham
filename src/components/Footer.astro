@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { HTMLAttributes } from 'astro/types';
 import Socials from './Socials.astro';
 import LanguagePicker from './LanguagePicker.astro';
-import { useTranslations } from '@/i18n';
+import { useTranslations, getRoutes } from '@/i18n';
 
 type Props = {
 	noMarginTop?: boolean;
@@ -13,6 +13,7 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 const currentYear = new Date().getFullYear();
 const locale = Astro.currentLocale ?? 'vi';
 const t = useTranslations(locale);
+const routes = getRoutes(locale);
 ---
 
 <footer
@@ -32,7 +33,7 @@ const t = useTranslations(locale);
 			<!-- Col 1: About the Brand -->
 			<div class="space-y-4 lg:col-span-6">
 				<a
-					href={getRelativeLocaleUrl(locale, '')}
+					href={routes.home}
 					class="inline-flex items-center gap-3 group"
 				>
 					<img
@@ -69,35 +70,35 @@ const t = useTranslations(locale);
 				<ul class="space-y-2 text-stone-400 text-sm">
 					<li>
 						<a
-							href={getRelativeLocaleUrl(locale, 'products')}
+							href={routes.products}
 							class="hover:text-white transition-colors"
 							>{t.footerServices.vipCulturalGifts}</a
 						>
 					</li>
 					<li>
 						<a
-							href={getRelativeLocaleUrl(locale, 'products')}
+							href={routes.products}
 							class="hover:text-white transition-colors"
 							>{t.footerServices.architecturalDeco}</a
 						>
 					</li>
 					<li>
 						<a
-							href={getRelativeLocaleUrl(locale, 'products')}
+							href={routes.products}
 							class="hover:text-white transition-colors"
 							>{t.footerServices.tourismCommercial}</a
 						>
 					</li>
 					<li>
 						<a
-							href={getRelativeLocaleUrl(locale, 'products')}
+							href={routes.products}
 							class="hover:text-white transition-colors"
 							>{t.footerServices.charmLacquer}</a
 						>
 					</li>
 					<li>
 						<a
-							href={getRelativeLocaleUrl(locale, 'products')}
+							href={routes.products}
 							class="hover:text-white transition-colors"
 							>{t.footerServices.woodenDecor}</a
 						>
@@ -163,19 +164,19 @@ const t = useTranslations(locale);
 				class="flex flex-wrap items-center gap-5 text-stone-400 text-xs sm:text-sm"
 			>
 				<a
-					href={getRelativeLocaleUrl(locale, 'policy')}
+					href={routes.policy}
 					class="transition-colors hover:text-white"
 					>{t.footer.returnPolicy}</a
 				>
 				<span>•</span>
 				<a
-					href={getRelativeLocaleUrl(locale, 'about')}
+					href={routes.about}
 					class="transition-colors hover:text-white"
 					>{t.footer.heritageStory}</a
 				>
 				<span>•</span>
 				<a
-					href={getRelativeLocaleUrl(locale, 'contact')}
+					href={routes.contact}
 					class="transition-colors hover:text-white"
 					>{t.footer.partnerTerms}</a
 				>

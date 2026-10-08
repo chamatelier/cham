@@ -1,5 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRoutes } from '@/i18n';
 import CraftVillagesNetwork from './CraftVillagesNetwork.astro';
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 
 const { locale = Astro.currentLocale ?? 'vi' } = Astro.props;
 const isEn = locale === 'en';
+const routes = getRoutes(locale);
 ---
 
 <!-- Story & Craft Village Capacity Section -->
@@ -100,7 +101,7 @@ const isEn = locale === 'en';
 				<!-- Button "Xem thêm" -->
 				<div class="pt-2 about-button-wrap will-change-transform">
 					<a
-						href={getRelativeLocaleUrl(locale, 'about')}
+						href={routes.about}
 						class="about-cta-btn inline-flex items-center gap-2 px-7 py-2.5 rounded-full border border-stone-800 text-stone-900 font-medium text-sm hover:bg-stone-900 hover:text-white transition-colors duration-300 group cursor-pointer shadow-xs"
 					>
 						<span>{isEn ? 'About Chạm Atelier' : 'Về Chạm Atelier'}</span>

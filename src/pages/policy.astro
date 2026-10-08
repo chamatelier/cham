@@ -2,8 +2,7 @@
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import Layout from '@/layouts/Layout.astro';
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { useTranslations } from '@/i18n';
+import { useTranslations, getLocaleUrl } from '@/i18n';
 
 const locale = Astro.currentLocale ?? 'vi';
 const t = useTranslations(locale);
@@ -23,7 +22,7 @@ const t = useTranslations(locale);
 				aria-label="Breadcrumb"
 			>
 				<a
-					href={getRelativeLocaleUrl(locale, '')}
+					href={getLocaleUrl('', locale)}
 					class="hover:text-[#b45309] transition-colors"
 					>{t.policy.breadcrumbHome}</a
 				>
