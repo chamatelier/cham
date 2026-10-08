@@ -27,7 +27,6 @@ export default defineAstroPaperConfig({
 		editPost: {
 			enabled: false,
 		},
-		search: false,
 	},
 	socials: [
 		{ name: 'mail', url: 'mailto:chamatelierforwork@gmail.com' },

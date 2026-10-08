@@ -10,7 +10,6 @@ AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro blog them
 - Responsive (mobile ~ desktops)
 - SEO-friendly
 - Light & dark mode
-- Static search ([Pagefind](https://pagefind.app/))
 - Draft posts & pagination
 - Sitemap & rss feed
 - Collapsible table of contents
@@ -25,7 +24,6 @@ Inside of AstroPaper, you'll see the following folders and files:
 ```bash
 /
 ├── public/
-│   ├── pagefind/ # auto-generated on build
 │   └── logo.webp
 ├── src/
 │   ├── assets/
@@ -65,7 +63,7 @@ All commands are run from the root of the project, from a terminal:
 |---|---|
 | `bun i` | Installs dependencies |
 | `bun dev` | Starts local dev server at `localhost:4321` |
-| `bun build` | Type-checks, builds the site, runs Pagefind indexing, and copies the index to `public/pagefind/` |
+| `bun build` | Type-checks and builds the site |
 | `bun preview` | Preview your build locally, before deploying |
 | `bun sync` | Generates TypeScript types for all Astro modules. [Learn more](https://docs.astro.build/en/reference/cli-reference/#astro-sync). |
 | `bun astro ...` | Run CLI commands like `astro add`, `astro check` |
