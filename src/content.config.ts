@@ -24,6 +24,8 @@ const posts = defineCollection({
 			canonicalURL: z.string().optional(),
 			hideEditPost: z.boolean().optional(),
 			timezone: z.string().optional(),
+			lang: z.enum(['vi', 'en']).optional(),
+			locale: z.enum(['vi', 'en']).optional(),
 		}),
 });
 
@@ -50,6 +52,8 @@ const products = defineCollection({
 			sku: z.string().optional(),
 			buyUrl: z.string().url().or(z.string()).optional(),
 			ogImage: image().or(z.string()).optional(),
+			lang: z.enum(['vi', 'en']).optional(),
+			locale: z.enum(['vi', 'en']).optional(),
 		}),
 });
 
@@ -72,6 +76,8 @@ const projects = defineCollection({
 			canonicalURL: z.string().optional(),
 			hideEditPost: z.boolean().optional(),
 			timezone: z.string().optional(),
+			lang: z.enum(['vi', 'en']).optional(),
+			locale: z.enum(['vi', 'en']).optional(),
 		}),
 });
 

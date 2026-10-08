@@ -1,0 +1,189 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { getProductSlug } from '@/utils/getProductPaths';
+import { getContentLocale } from '@/utils/contentLocale';
+import { getRoutes, useTranslations } from '@/i18n';
+import ProductSpecActions from '@/pages/products/[...slug]/_components/ProductSpecActions.astro';
+import ProductRelated from '@/pages/products/[...slug]/_components/ProductRelated.astro';
+
+export async function getStaticPaths() {
+	const products = await getCollection('products');
+	const enProducts = products.filter((p) => getContentLocale(p) === 'en');
+
+	return enProducts.map((product) => ({
+		params: {
+			slug: getProductSlug(product.id, product.filePath).replace(/^\//, ''),
+		},
+		props: { product },
+	}));
+}
+
+type Props = {
+	product: CollectionEntry<'products'>;
+};
+
+const { product } = Astro.props;
+const locale = 'en';
+const t = useTranslations(locale);
+const routes = getRoutes(locale);
+
+const {
+	title,
+	description,
+	price,
+	originalPrice,
+	category,
+	badge,
+	material,
+	origin,
+	dimensions,
+	sku,
+	image,
+	tags,
+	buyUrl,
+} = product.data;
+
+const { Content } = await render(product);
+
+// Other related products
+const allProducts = await getCollection('products', ({ data }) => !data.draft);
+const relatedProducts = allProducts
+	.filter((p) => p.id !== product.id && getContentLocale(p) === locale)
+	.slice(0, 3);
+---
+
+<Layout
+	title={`${title} | Chạm Atelier`}
+	description={description}
+	ogImage={image}
+>
+	<Header />
+
+	<main id="main-content" class="w-full bg-[#fdfbf7] py-12 sm:py-16">
+		<div class="app-layout space-y-12">
+			<!-- Breadcrumb -->
+			<nav
+				class="text-muted-foreground flex gap-2 text-sm"
+				aria-label="Breadcrumb"
+			>
+				<a href={routes.home} class="hover:text-[#b45309] transition-colors">
+					{t.nav.home}
+				</a>
+				<span>/</span>
+				<a
+					href={routes.products}
+					class="hover:text-[#b45309] transition-colors"
+				>
+					{t.nav.products}
+				</a>
+				<span>/</span>
+				<span class="text-stone-900 font-medium truncate max-w-xs sm:max-w-md"
+					>{title}</span
+				>
+			</nav>
+
+			<!-- Product Overview Hero (2 columns) -->
+			<div
+				class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+			>
+				<!-- Image Gallery Preview -->
+				<div class="lg:col-span-6 space-y-4">
+					<div
+						class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-sm"
+					>
+						{badge && (
+							<span class="absolute top-4 left-4 z-10 bg-[#b45309] text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-md">
+								{badge}
+							</span>
+						)}
+						{image ? (
+							<img src={image} alt={title} class="w-full h-full object-cover" />
+						) : (
+							<div class="w-full h-full flex items-center justify-center text-stone-400">
+								Chạm Atelier
+							</div>
+						)}
+					</div>
+				</div>
+
+				<!-- Product Key Info & Order Action -->
+				<div class="lg:col-span-6 space-y-6">
+					<div class="space-y-2">
+						<span
+							class="text-xs font-semibold tracking-widest text-[#b45309] uppercase"
+						>
+							{category}
+						</span>
+						<h1
+							class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight"
+						>
+							{title}
+						</h1>
+					</div>
+
+					<!-- Pricing -->
+					<div class="flex items-baseline gap-3 pb-4 border-b border-stone-200">
+						<span class="text-3xl font-bold text-stone-950">
+							{price || 'Contact for Pricing'}
+						</span>
+						{originalPrice && (
+							<span class="text-base text-stone-400 line-through">
+								{originalPrice}
+							</span>
+						)}
+					</div>
+
+					<!-- Short description -->
+					<p class="text-stone-600 text-base leading-relaxed">
+						{description}
+					</p>
+
+					<!-- Spec details & CTAs -->
+					<ProductSpecActions
+						origin={origin}
+						material={material}
+						dimensions={dimensions}
+						sku={sku}
+						title={title}
+						buyUrl={buyUrl}
+						locale={locale}
+					/>
+
+					<!-- Tags -->
+					{tags.length > 0 && (
+						<div class="pt-4 flex flex-wrap items-center gap-2">
+							<span class="text-xs text-stone-400 font-medium">Tags:</span>
+							{tags.map((tag) => (
+								<span class="text-xs px-2.5 py-1 bg-stone-100 text-stone-600 rounded-lg">
+									#{tag}
+								</span>
+							))}
+						</div>
+					)}
+				</div>
+			</div>
+
+			<!-- Product Story & Details (Markdown Content) -->
+			<div class="mt-16 pt-12 border-t border-stone-200">
+				<div class="max-w-4xl mx-auto space-y-6">
+					<div class="border-b border-stone-200 pb-4">
+						<h2 class="text-2xl sm:text-3xl font-bold text-stone-900">
+							Artisan Heritage & Product Details
+						</h2>
+					</div>
+					<article class="app-prose max-w-none w-full">
+						<Content />
+					</article>
+				</div>
+			</div>
+
+			<!-- Related Products Carousel/Grid -->
+			<ProductRelated {relatedProducts} locale={locale} />
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

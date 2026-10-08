@@ -7,6 +7,7 @@ import Datetime from '@/components/Datetime.astro';
 import Tag from '@/components/Tag.astro';
 import { getPostSlug } from '@/utils/getPostPaths';
 import { getSortedPosts } from '@/utils/getSortedPosts';
+import { getContentLocale } from '@/utils/contentLocale';
 import { slugifyStr } from '@/utils/slugify';
 import { toTransitionName } from '@/utils/toTransitionName';
 import EditPost from './_components/EditPost.astro';
@@ -19,7 +20,8 @@ import config from '@/config';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('posts');
-	const sortedPosts = getSortedPosts(posts);
+	const viPosts = posts.filter((p) => getContentLocale(p) === 'vi');
+	const sortedPosts = getSortedPosts(viPosts);
 
 	return sortedPosts.map((post, index) => ({
 		params: { slug: getPostSlug(post.id, post.filePath) },

@@ -4,6 +4,7 @@ import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { getProductSlug } from '@/utils/getProductPaths';
+import { getContentLocale } from '@/utils/contentLocale';
 import { getRoutes } from '@/i18n';
 import config from '@/config';
 import ProductSpecActions from './_components/ProductSpecActions.astro';
@@ -11,8 +12,9 @@ import ProductRelated from './_components/ProductRelated.astro';
 
 export async function getStaticPaths() {
 	const products = await getCollection('products');
+	const viProducts = products.filter((p) => getContentLocale(p) === 'vi');
 
-	return products.map((product) => ({
+	return viProducts.map((product) => ({
 		params: {
 			slug: getProductSlug(product.id, product.filePath).replace(/^\//, ''),
 		},
@@ -49,7 +51,7 @@ const { Content } = await render(product);
 // Other related products
 const allProducts = await getCollection('products', ({ data }) => !data.draft);
 const relatedProducts = allProducts
-	.filter((p) => p.id !== product.id)
+	.filter((p) => p.id !== product.id && getContentLocale(p) === locale)
 	.slice(0, 3);
 ---
 
@@ -67,10 +69,7 @@ const relatedProducts = allProducts
 				class="text-muted-foreground flex gap-2 text-sm"
 				aria-label="Breadcrumb"
 			>
-				<a
-					href={routes.home}
-					class="hover:text-[#b45309] transition-colors"
-				>
+				<a href={routes.home} class="hover:text-[#b45309] transition-colors">
 					Trang chủ
 				</a>
 				<span>/</span>

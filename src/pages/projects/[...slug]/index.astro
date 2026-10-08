@@ -7,6 +7,7 @@ import Datetime from '@/components/Datetime.astro';
 import Tag from '@/components/Tag.astro';
 import { getProjectSlug } from '@/utils/getProjectPaths';
 import { getSortedProjects } from '@/utils/getSortedProjects';
+import { getContentLocale } from '@/utils/contentLocale';
 import { slugifyStr } from '@/utils/slugify';
 import { toTransitionName } from '@/utils/toTransitionName';
 import ShareLinks from '@/pages/news/[...slug]/_components/ShareLinks.astro';
@@ -18,7 +19,8 @@ import config from '@/config';
 
 export async function getStaticPaths() {
 	const projects = await getCollection('projects');
-	const sortedProjects = getSortedProjects(projects);
+	const viProjects = projects.filter((p) => getContentLocale(p) === 'vi');
+	const sortedProjects = getSortedProjects(viProjects);
 
 	return sortedProjects.map((project, index) => ({
 		params: { slug: getProjectSlug(project.id, project.filePath) },

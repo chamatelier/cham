@@ -6,9 +6,18 @@ interface Props {
 	sku?: string;
 	title: string;
 	buyUrl?: string;
+	locale?: string;
 }
 
-const { origin, material, dimensions, sku, title, buyUrl } = Astro.props;
+const {
+	origin,
+	material,
+	dimensions,
+	sku,
+	title,
+	buyUrl,
+	locale = Astro.currentLocale ?? 'vi',
+} = Astro.props;
 ---
 
 <div class="space-y-6">
@@ -18,25 +27,33 @@ const { origin, material, dimensions, sku, title, buyUrl } = Astro.props;
 	>
 		{origin && (
 			<div class="flex justify-between py-1 border-b border-stone-100">
-				<span class="text-stone-500 font-medium">Xuất xứ / Làng nghề:</span>
+				<span class="text-stone-500 font-medium">
+					{locale === 'en' ? 'Origin / Village:' : 'Xuất xứ / Làng nghề:'}
+				</span>
 				<span class="text-stone-900 font-semibold">{origin}</span>
 			</div>
 		)}
 		{material && (
 			<div class="flex justify-between py-1 border-b border-stone-100">
-				<span class="text-stone-500 font-medium">Chất liệu:</span>
+				<span class="text-stone-500 font-medium">
+					{locale === 'en' ? 'Material:' : 'Chất liệu:'}
+				</span>
 				<span class="text-stone-900 font-medium text-right">{material}</span>
 			</div>
 		)}
 		{dimensions && (
 			<div class="flex justify-between py-1 border-b border-stone-100">
-				<span class="text-stone-500 font-medium">Kích thước:</span>
+				<span class="text-stone-500 font-medium">
+					{locale === 'en' ? 'Dimensions:' : 'Kích thước:'}
+				</span>
 				<span class="text-stone-900 font-medium">{dimensions}</span>
 			</div>
 		)}
 		{sku && (
 			<div class="flex justify-between py-1">
-				<span class="text-stone-500 font-medium">Mã sản phẩm:</span>
+				<span class="text-stone-500 font-medium">
+					{locale === 'en' ? 'SKU Code:' : 'Mã sản phẩm:'}
+				</span>
 				<span class="font-mono text-stone-700">{sku}</span>
 			</div>
 		)}
@@ -54,17 +71,17 @@ const { origin, material, dimensions, sku, title, buyUrl } = Astro.props;
 				<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
 					<path d="M19.5 7.5h-2.25V6.75C17.25 3.85 14.9 1.5 12 1.5S6.75 3.85 6.75 6.75v.75H4.5C3.67 7.5 3 8.17 3 9v11c0 1.65 1.35 3 3 3h12c1.65 0 3-1.35 3-3V9c0-.83-.67-1.5-1.5-1.5zm-11.25-.75C8.25 4.68 9.93 3 12 3s3.75 1.68 3.75 3.75v.75h-7.5v-.75zM19.5 20c0 .83-.67 1.5-1.5 1.5H6c-.83 0-1.5-.67-1.5-1.5V9h2.25v2.25c0 .41.34.75.75.75s.75-.34.75-.75V9h7.5v2.25c0 .41.34.75.75.75s.75-.34.75-.75V9h2.25v11z" />
 				</svg>
-				<span>Mua ngay trên Shopee</span>
+				<span>{locale === 'en' ? 'Buy on Shopee' : 'Mua ngay trên Shopee'}</span>
 			</a>
 		) : null}
 		<a
-			href={`/contact?product=${encodeURIComponent(title)}`}
+			href={locale === 'en' ? `/en/contact?product=${encodeURIComponent(title)}` : `/contact?product=${encodeURIComponent(title)}`}
 			class="flex-1 text-center px-6 py-3.5 bg-stone-950 hover:bg-stone-800 text-white font-bold rounded-2xl transition-colors shadow-md flex items-center justify-center"
 		>
-			Tư vấn & Đặt hàng
+			{locale === 'en' ? 'Custom Consultation & Order' : 'Tư vấn & Đặt hàng'}
 		</a>
 		<a
-			href="https://zalo.me/0981999999"
+			href="https://zalo.me/0838340904"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="px-5 py-3.5 bg-[#b45309] hover:bg-[#92400e] text-white font-bold rounded-2xl text-center transition-colors shadow-md flex items-center justify-center"

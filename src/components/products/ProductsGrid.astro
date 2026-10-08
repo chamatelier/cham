@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getContentLocale } from '@/utils/contentLocale';
 import CategoryTabs from './CategoryTabs.astro';
 import ProductCard from './ProductCard.astro';
 import { useTranslations } from '@/i18n';
@@ -10,9 +11,10 @@ const t = useTranslations(locale);
 const allLabel = locale === 'vi' ? 'Tất cả' : 'All';
 
 const products = await getCollection('products', ({ data }) => !data.draft);
+const localeProducts = products.filter((p) => getContentLocale(p) === locale);
 
 // Sort products by date descending or featured
-const sortedProducts = products.sort((a, b) => {
+const sortedProducts = localeProducts.sort((a, b) => {
 	if (a.data.featured && !b.data.featured) return -1;
 	if (!a.data.featured && b.data.featured) return 1;
 	return (
@@ -24,21 +26,39 @@ const sortedProducts = products.sort((a, b) => {
 // Categories list for tabs
 const categories = [
 	allLabel,
-	...Array.from(new Set(products.map((p) => p.data.category))),
+	...Array.from(new Set(localeProducts.map((p) => p.data.category))),
 ];
 ---
 
 <div class="space-y-10" id="products-container">
-	<!-- Category Filter Tabs -->
-	<CategoryTabs {categories} />
+	{sortedProducts.length === 0 ? (
+		<div class="text-center py-20 space-y-4">
+			<p class="text-stone-500 font-serif text-lg">
+				{locale === 'en'
+					? 'No English products available yet. Please check back soon.'
+					: 'Chưa có sản phẩm nào.'}
+			</p>
+			{locale === 'en' && (
+				<a
+					href="/products"
+					class="inline-block text-sm font-semibold text-[#b45309] hover:underline"
+				>
+					Explore Vietnamese products →
+				</a>
+			)}
+		</div>
+	) : (
+		<>
+			<CategoryTabs {categories} />
 
-	<!-- Product Cards Grid -->
-	<div
-		class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-		id="products-grid"
-	>
-		{sortedProducts.map((product) => <ProductCard {product} />)}
-	</div>
+			<div
+				class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+				id="products-grid"
+			>
+				{sortedProducts.map((product) => <ProductCard {product} />)}
+			</div>
+		</>
+	)}
 
 	<!-- Empty state if no products match filter -->
 	<div id="no-products" class="hidden text-center py-16 space-y-3">

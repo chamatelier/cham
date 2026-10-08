@@ -1,7 +1,7 @@
 import { getLocaleUrl } from '@/i18n';
 import { PROJECTS_PATH } from '@/content.config';
+import { getContentLocale } from './contentLocale';
 import { slugifyStr } from './slugify';
-import config from '@/config';
 
 function getProjectPathSegments(filePath: string | undefined): string[] {
 	return (
@@ -15,13 +15,22 @@ function getProjectPathSegments(filePath: string | undefined): string[] {
 	);
 }
 
+function cleanLocaleSegments(segments: string[]): string[] {
+	if (segments.length > 0 && (segments[0] === 'en' || segments[0] === 'vi')) {
+		return segments.slice(1);
+	}
+	return segments;
+}
+
 function getIdSlug(id: string): string {
 	const projectId = id.split('/');
-	return projectId.length > 0 ? String(projectId[projectId.length - 1]) : id;
+	const rawSlug =
+		projectId.length > 0 ? String(projectId[projectId.length - 1]) : id;
+	return rawSlug.replace(/\.(en|vi)$/, '');
 }
 
 function getProjectSlugPath(id: string, filePath: string | undefined): string {
-	const pathSegments = getProjectPathSegments(filePath);
+	const pathSegments = cleanLocaleSegments(getProjectPathSegments(filePath));
 	const slug = getIdSlug(id);
 	return pathSegments.length > 0
 		? [...pathSegments, slug].join('/')
@@ -46,10 +55,11 @@ export function getProjectSlug(
 export function getProjectUrl(
 	id: string,
 	filePath: string | undefined,
-	locale: string | undefined = config.site.lang,
+	locale?: string,
 ): string {
+	const targetLocale = locale ?? getContentLocale({ id, filePath });
 	return getLocaleUrl(
 		`projects/${getProjectSlugPath(id, filePath)}`,
-		locale,
+		targetLocale,
 	);
 }

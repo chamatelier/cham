@@ -1,12 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import { getSortedPosts } from '@/utils/getSortedPosts';
+import { getContentLocale } from '@/utils/contentLocale';
 import NewsCard from './NewsCard.astro';
 import NewsCategoryTabs from './NewsCategoryTabs.astro';
 
 const locale = Astro.currentLocale ?? 'vi';
 const posts = await getCollection('posts', ({ data }) => !data.draft);
-const sortedPosts = getSortedPosts(posts);
+const localePosts = posts.filter((p) => getContentLocale(p) === locale);
+const sortedPosts = getSortedPosts(localePosts);
 
 const allLabel = locale === 'en' ? 'All' : 'Tất cả';
 
@@ -20,16 +22,34 @@ const categories = [
 ---
 
 <div class="space-y-10" id="news-container">
-	<!-- News Category Filter Tabs -->
-	<NewsCategoryTabs {categories} />
+	{sortedPosts.length === 0 ? (
+		<div class="text-center py-20 space-y-4">
+			<p class="text-stone-500 font-serif text-lg">
+				{locale === 'en'
+					? 'No English articles available yet. Please check back soon.'
+					: 'Chưa có bài viết nào.'}
+			</p>
+			{locale === 'en' && (
+				<a
+					href="/news"
+					class="inline-block text-sm font-semibold text-[#b45309] hover:underline"
+				>
+					Explore Vietnamese articles →
+				</a>
+			)}
+		</div>
+	) : (
+		<>
+			<NewsCategoryTabs {categories} />
 
-	<!-- News Grid matching Projects and Products layout -->
-	<div
-		class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-		id="news-grid"
-	>
-		{sortedPosts.map((post) => <NewsCard {post} />)}
-	</div>
+			<div
+				class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+				id="news-grid"
+			>
+				{sortedPosts.map((post) => <NewsCard {post} />)}
+			</div>
+		</>
+	)}
 
 	<!-- Empty state if no news matches filter -->
 	<div id="no-news" class="hidden text-center py-16 space-y-3">

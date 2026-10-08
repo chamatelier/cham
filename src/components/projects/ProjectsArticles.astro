@@ -1,11 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import { getSortedProjects } from '@/utils/getSortedProjects';
+import { getContentLocale } from '@/utils/contentLocale';
 import ProjectCard from './ProjectCard.astro';
 
-const projects = await getCollection('projects', ({ data }) => !data.draft);
-const sortedProjects = getSortedProjects(projects);
 const locale = Astro.currentLocale ?? 'vi';
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+const localeProjects = projects.filter((p) => getContentLocale(p) === locale);
+const sortedProjects = getSortedProjects(localeProjects);
 ---
 
 <div class="space-y-10">
@@ -19,11 +21,28 @@ const locale = Astro.currentLocale ?? 'vi';
 		>
 	</div>
 
-	<!-- Projects Grid matching Products layout -->
-	<div
-		class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-		id="projects-grid"
-	>
-		{sortedProjects.map((project) => <ProjectCard {project} />)}
-	</div>
+	{sortedProjects.length === 0 ? (
+		<div class="text-center py-20 space-y-4">
+			<p class="text-stone-500 font-serif text-lg">
+				{locale === 'en'
+					? 'No English projects available yet. Please check back soon.'
+					: 'Chưa có dự án nào.'}
+			</p>
+			{locale === 'en' && (
+				<a
+					href="/projects"
+					class="inline-block text-sm font-semibold text-[#b45309] hover:underline"
+				>
+					Explore Vietnamese projects →
+				</a>
+			)}
+		</div>
+	) : (
+		<div
+			class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+			id="projects-grid"
+		>
+			{sortedProjects.map((project) => <ProjectCard {project} />)}
+		</div>
+	)}
 </div>

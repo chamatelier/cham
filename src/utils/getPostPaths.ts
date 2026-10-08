@@ -1,7 +1,7 @@
 import { getLocaleUrl } from '@/i18n';
 import { BLOG_PATH } from '@/content.config';
+import { getContentLocale } from './contentLocale';
 import { slugifyStr } from './slugify';
-import config from '@/config';
 
 function getPostPathSegments(filePath: string | undefined): string[] {
 	return (
@@ -15,13 +15,21 @@ function getPostPathSegments(filePath: string | undefined): string[] {
 	);
 }
 
+function cleanLocaleSegments(segments: string[]): string[] {
+	if (segments.length > 0 && (segments[0] === 'en' || segments[0] === 'vi')) {
+		return segments.slice(1);
+	}
+	return segments;
+}
+
 function getIdSlug(id: string): string {
 	const postId = id.split('/');
-	return postId.length > 0 ? String(postId[postId.length - 1]) : id;
+	const rawSlug = postId.length > 0 ? String(postId[postId.length - 1]) : id;
+	return rawSlug.replace(/\.(en|vi)$/, '');
 }
 
 function getPostSlugPath(id: string, filePath: string | undefined): string {
-	const pathSegments = getPostPathSegments(filePath);
+	const pathSegments = cleanLocaleSegments(getPostPathSegments(filePath));
 	const slug = getIdSlug(id);
 	return pathSegments.length > 0
 		? [...pathSegments, slug].join('/')
@@ -41,12 +49,13 @@ export function getPostSlug(id: string, filePath: string | undefined): string {
  * Returns a fully navigable URL for use in `<a href>` and RSS links.
  * Applies both locale routing and the configured Astro base via
  * `getRelativeLocaleUrl`.
- * e.g. `/posts/my-post` or `/en/posts/my-post`
+ * e.g. `/news/my-post` or `/en/news/my-post`
  */
 export function getPostUrl(
 	id: string,
 	filePath: string | undefined,
-	locale: string | undefined = config.site.lang,
+	locale?: string,
 ): string {
-	return getLocaleUrl(`news/${getPostSlugPath(id, filePath)}`, locale);
+	const targetLocale = locale ?? getContentLocale({ id, filePath });
+	return getLocaleUrl(`news/${getPostSlugPath(id, filePath)}`, targetLocale);
 }
