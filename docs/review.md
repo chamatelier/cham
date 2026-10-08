@@ -9,28 +9,11 @@ The project is well-structured and production-ready. The i18n system, content co
 
 ## 🔴 High Priority
 
-### 1. Header nav link classes are duplicated ~8 times
-
-File: `src/components/Header.astro`
-
-The same `class:list` conditional active-state pattern is copy-pasted for every nav link (desktop + mobile = ~14 blocks). Extract a helper:
-
-```astro
----
-const navLinkClass = (path: string) => [
-  "py-1 transition-colors relative",
-  isActive(path)
-    ? "font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900"
-    : "text-stone-600 hover:text-stone-950"
-];
----
-```
-
-This reduces duplicated markup and makes future style changes one-line edits.
+*(No high priority issues remaining)*
 
 ## 🟡 Medium Priority
 
-### 2. Footer has hardcoded contact info alongside i18n strings
+### 1. Footer has hardcoded contact info alongside i18n strings
 
 File: `src/components/Footer.astro`
 
@@ -38,7 +21,7 @@ Phone number, email, Facebook URL, and Instagram URL are hardcoded in the templa
 
 Fix: Move contact details to `config.ts` or the i18n dictionaries.
 
-### 3. ZaloButton phone number is hardcoded
+### 2. ZaloButton phone number is hardcoded
 
 File: `src/components/ZaloButton.astro`
 
@@ -48,7 +31,7 @@ const phoneNumber = '0838340904';
 
 This should come from `config.ts` to avoid duplication with Footer.
 
-### 4. Product & News filtering uses DOM manipulation instead of reactive state
+### 3. Product & News filtering uses DOM manipulation instead of reactive state
 
 Files: `src/components/products/ProductsGrid.astro`, `src/components/news/NewsArticles.astro`
 
@@ -60,15 +43,9 @@ The client-side script toggles `hidden` classes on cards. This works but:
 
 Consider using a lightweight state manager or URL params for category filtering.
 
-### 5. Several nav items lack active-state highlighting
-
-File: `src/components/Header.astro`
-
-"Contact" link doesn't have `class:list` active-state logic (uses static classes), and mobile dropdown links do not dynamically highlight the current active route. Either add active detection or align styling.
-
 ## 🟢 Low Priority / Nice-to-Haves
 
-### 6. Consider extracting repeated `getRelativeLocaleUrl(locale, ...)` calls
+### 4. Consider extracting repeated `getRelativeLocaleUrl(locale, ...)` calls
 
 Every component calls `getRelativeLocaleUrl(locale, "...")` repeatedly. A thin wrapper or constant map could reduce noise:
 
@@ -85,6 +62,7 @@ const routes = {
 
 | Item | Resolution |
 |---|---|
+| Header nav link duplication & active states | Extracted `navLinkClass` / `mobileNavLinkClass` helpers and `navItems` array in `Header.astro`. Unified active-state detection across all desktop and mobile links (including Contact). |
 | Dark mode CSS cleanup | Removed `[data-theme="dark"]` and `@custom-variant dark`. Single light theme enforced. |
 | `getLocale()` redundancy | Removed; `useTranslations()` cleanly handles language fallback. |
 | OG image generation empty body | Dynamic OG image endpoint removed in favor of static asset (`public/og.webp`); clean build with 0 warnings. |
@@ -109,8 +87,8 @@ const routes = {
 
 | Severity | Remaining Count |
 |---|---|
-| 🔴 High | 1 |
-| 🟡 Medium | 4 |
+| 🔴 High | 0 |
+| 🟡 Medium | 3 |
 | 🟢 Low | 1 |
 
-The codebase is clean and well-maintained. The remaining improvements are: extracting the duplicated nav link helper in Header, centralizing contact info in config, and refining nav active states.
+The codebase is clean and well-maintained. All high-priority issues have been resolved. Remaining improvements: centralizing contact info in config and evaluating URL query params for filters.

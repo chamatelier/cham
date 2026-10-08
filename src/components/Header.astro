@@ -22,8 +22,37 @@ const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
 const isActive = (path: string) => {
 	const currentPathArray = currentPath.split('/').filter((p) => p.trim());
 	const pathArray = path.split('/').filter((p) => p.trim());
-	return currentPath === path || currentPathArray[0] === pathArray[0];
+
+	if (pathArray.length === 0) {
+		return currentPathArray.length === 0;
+	}
+
+	return currentPathArray[0] === pathArray[0];
 };
+
+const navLinkClass = (path: string) => [
+	'py-1 transition-colors relative',
+	isActive(path)
+		? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
+		: 'text-stone-600 hover:text-stone-950',
+];
+
+const mobileNavLinkClass = (path: string) => [
+	'block py-1 transition-colors',
+	isActive(path)
+		? 'font-bold text-stone-950'
+		: 'text-stone-600 hover:text-stone-950',
+];
+
+const navItems = [
+	{ href: getRelativeLocaleUrl(locale, ''), path: '', label: t.nav.home },
+	{ href: getRelativeLocaleUrl(locale, 'about'), path: 'about', label: t.nav.about },
+	{ href: getRelativeLocaleUrl(locale, 'products'), path: 'products', label: t.nav.products },
+	{ href: getRelativeLocaleUrl(locale, 'projects'), path: 'projects', label: t.nav.projects },
+	{ href: getRelativeLocaleUrl(locale, 'news'), path: 'news', label: t.nav.posts },
+	{ href: getRelativeLocaleUrl(locale, 'policy'), path: 'policy', label: t.nav.policy },
+	{ href: getRelativeLocaleUrl(locale, 'contact'), path: 'contact', label: t.nav.contact },
+];
 ---
 
 <a
@@ -46,78 +75,13 @@ const isActive = (path: string) => {
 		<nav
 			class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-stone-700 text-[15px]"
 		>
-			<a
-				href={getRelativeLocaleUrl(locale, '')}
-				class:list={[
-					'py-1 transition-colors relative',
-					isActive('') || isActive('/')
-						? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
-						: 'text-stone-600 hover:text-stone-950',
-				]}
-			>
-				{t.nav.home}
-			</a>
-			<a
-				href={getRelativeLocaleUrl(locale, 'about')}
-				class:list={[
-					'py-1 transition-colors relative',
-					isActive('/about')
-						? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
-						: 'text-stone-600 hover:text-stone-950',
-				]}
-			>
-				{t.nav.about}
-			</a>
-			<a
-				href={getRelativeLocaleUrl(locale, 'products')}
-				class:list={[
-					'py-1 transition-colors relative',
-					isActive('/products')
-						? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
-						: 'text-stone-600 hover:text-stone-950',
-				]}
-			>
-				{t.nav.products}
-			</a>
-			<a
-				href={getRelativeLocaleUrl(locale, 'projects')}
-				class:list={[
-					'py-1 transition-colors relative',
-					isActive('/projects')
-						? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
-						: 'text-stone-600 hover:text-stone-950',
-				]}
-			>
-				{t.nav.projects}
-			</a>
-			<a
-				href={getRelativeLocaleUrl(locale, 'news')}
-				class:list={[
-					'py-1 transition-colors relative',
-					isActive('/news')
-						? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
-						: 'text-stone-600 hover:text-stone-950',
-				]}
-			>
-				{t.nav.posts}
-			</a>
-			<a
-				href={getRelativeLocaleUrl(locale, 'policy')}
-				class:list={[
-					'py-1 transition-colors relative',
-					isActive('/policy')
-						? 'font-bold text-stone-950 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-stone-900'
-						: 'text-stone-600 hover:text-stone-950',
-				]}
-			>
-				{t.nav.policy}
-			</a>
-			<a
-				href={getRelativeLocaleUrl(locale, 'contact')}
-				class="py-1 text-stone-600 hover:text-stone-950 transition-colors"
-			>
-				{t.nav.contact}
-			</a>
+			{
+				navItems.map((item) => (
+					<a href={item.href} class:list={navLinkClass(item.path)}>
+						{item.label}
+					</a>
+				))
+			}
 		</nav>
 
 		<!-- Right: Status / Actions / Language Switcher -->
@@ -143,41 +107,13 @@ const isActive = (path: string) => {
 		id="mobile-menu"
 		class="hidden md:hidden border-t border-stone-200 bg-white px-6 py-4 space-y-3"
 	>
-		<a
-			href={getRelativeLocaleUrl(locale, '')}
-			class="block py-1 font-bold text-stone-900"
-			>{t.nav.home}</a
-		>
-		<a
-			href={getRelativeLocaleUrl(locale, 'about')}
-			class="block py-1 text-stone-600"
-			>{t.nav.about}</a
-		>
-		<a
-			href={getRelativeLocaleUrl(locale, 'products')}
-			class="block py-1 text-stone-600"
-			>{t.nav.products}</a
-		>
-		<a
-			href={getRelativeLocaleUrl(locale, 'projects')}
-			class="block py-1 text-stone-600"
-			>{t.nav.projects}</a
-		>
-		<a
-			href={getRelativeLocaleUrl(locale, 'news')}
-			class="block py-1 text-stone-600"
-			>{t.nav.posts}</a
-		>
-		<a
-			href={getRelativeLocaleUrl(locale, 'policy')}
-			class="block py-1 text-stone-600"
-			>{t.nav.policy}</a
-		>
-		<a
-			href={getRelativeLocaleUrl(locale, 'contact')}
-			class="block py-1 text-stone-600"
-			>{t.nav.contact}</a
-		>
+		{
+			navItems.map((item) => (
+				<a href={item.href} class:list={mobileNavLinkClass(item.path)}>
+					{item.label}
+				</a>
+			))
+		}
 		<div
 			class="flex items-center justify-between pt-3 border-t border-stone-100"
 		>
