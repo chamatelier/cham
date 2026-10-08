@@ -48,7 +48,9 @@ const isEn = locale === 'en';
 							? 'Preserving the Soul of Heritage in Contemporary Life'
 							: 'Gìn giữ hồn cốt di sản trong nhịp sống đương đại'}
 					</h2>
-					<p class="text-stone-600 text-base sm:text-lg leading-relaxed pt-2 text-justify">
+					<p
+						class="text-stone-600 text-base sm:text-lg leading-relaxed pt-2 text-justify"
+					>
 						{isEn ? (
 							<>
 								Born from an ardent passion for traditional cultural heritage
@@ -125,15 +127,15 @@ const isEn = locale === 'en';
 
 		<!-- Brand Philosophy & Mission Quote Section -->
 		<div
-			class="mt-20 pt-12 border-t border-stone-200/80 max-w-4xl mx-auto text-center space-y-6"
+			class="mt-20 pt-12 border-t border-stone-200/80 max-w-6xl mx-auto text-center space-y-6"
 			id="brand-quote-section"
 		>
 			<blockquote
 				class="quote-text text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-snug px-4 will-change-transform"
 			>
-				{isEn
-					? `"Where every 'Touch' is a lasting 'Impression', and every gift tells a proud story of our origins."`
-					: `"Nơi mỗi cái 'Chạm' là một dấu 'Ấn', và mỗi món quà trở thành câu chuyện tự hào về nguồn cội."`}
+				{isEn ? `"Where every Touch is a lasting Impression,` : `"Nơi mỗi cái Chạm là một dấu Ấn,`}
+				<br>
+				{isEn ? `and every gift tells a proud story of our origins." ` : `mỗi món quà trở thành câu chuyện tự hào về nguồn cội." `}
 			</blockquote>
 
 			<!-- Signature & Title -->
