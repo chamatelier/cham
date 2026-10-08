@@ -276,6 +276,8 @@ export const vi: UIStrings = {
 	notFound: {
 		title: '404 - Không Tìm Thấy Trang',
 		message: 'Rất tiếc, chúng tôi không tìm thấy trang bạn yêu cầu.',
+		notice:
+			'Nếu bạn không thấy bài viết, tin tức, sản phẩm thì có thể do bản Tiếng Anh không có sẵn cho bài viết, tin tức, sản phẩm đó.',
 		goHome: 'Quay lại trang chủ',
 	},
 	zaloButton: {
@@ -559,6 +561,8 @@ export const en: UIStrings = {
 	notFound: {
 		title: '404 - Page Not Found',
 		message: 'Sorry, the page you requested could not be found.',
+		notice:
+			'If you cannot find an article, news, or product, it may be because an English version is not available for that item.',
 		goHome: 'Back to Home',
 	},
 	zaloButton: {

@@ -234,6 +234,7 @@ export interface UIStrings {
 	notFound: {
 		title: string;
 		message: string;
+		notice: string;
 		goHome: string;
 	};
 	zaloButton: {

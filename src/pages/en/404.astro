@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import LinkButton from '@/components/LinkButton.astro';
+import { getLocaleUrl, useTranslations } from '@/i18n';
+import config from '@/config';
+
+const locale = 'en';
+const t = useTranslations(locale);
+---
+
+<Layout
+	title={`${t.notFound.title} | ${config.site.title}`}
+	description={t.notFound.message}
+	robots="noindex, nofollow"
+>
+	<Header />
+
+	<main
+		id="main-content"
+		class="app-layout flex flex-1 items-center justify-center"
+	>
+		<div class="mb-14 flex flex-col items-center justify-center">
+			<h1 class="text-accent text-6xl font-bold p-16">
+				{t.notFound.title}
+			</h1>
+			<span aria-hidden="true"> v1.0.4 </span>
+			<p class="mt-4 text-2xl sm:text-3xl text-center">
+				{t.notFound.message}
+			</p>
+			<p
+				class="mt-3 max-w-lg text-center text-sm sm:text-base text-stone-500 leading-relaxed"
+			>
+				{t.notFound.notice}
+			</p>
+			<LinkButton
+				href={getLocaleUrl('', locale)}
+				class="my-6 text-lg underline decoration-dashed underline-offset-8"
+			>
+				{t.notFound.goHome}
+			</LinkButton>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
