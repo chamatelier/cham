@@ -1,7 +1,5 @@
 ---
 title: "Hiện thực hóa dòng sản phẩm đậm đà phong vị Việt: 'Đất Nước Vàng Son', 'Việt Định Thần Tích' & 'Mạch Việt'"
-client: "Mầm Distillery"
-service: "VIP CULTURAL GIFTS"
 status: "Đối tác chiến lược"
 badge: "BESPOKE"
 origin: "Hà Nội"
@@ -13,7 +11,6 @@ tags:
   - "Sơn mài Hạ Thái"
   - "Bespoke"
 image: "/images/cham/cham_bat_trang_ceramic.webp"
-featured: true
 draft: false
 ---
 

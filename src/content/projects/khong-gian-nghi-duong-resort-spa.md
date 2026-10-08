@@ -1,7 +1,5 @@
 ---
 title: "Giải pháp trang trí nội thất không gian nghỉ dưỡng với gốm mộc & mây tre đan Phú Vinh"
-client: "Boutique Resort & Spa"
-service: "ARCHITECTURAL DECO"
 status: "Hợp tác dài hạn"
 badge: "DÉCOR"
 origin: "Gốm Bát Tràng & Mây tre Phú Vinh"
@@ -13,7 +11,6 @@ tags:
   - "Gốm Bát Tràng"
   - "Đèn mây tre"
 image: "/images/ceramics.webp"
-featured: false
 draft: false
 ---
 

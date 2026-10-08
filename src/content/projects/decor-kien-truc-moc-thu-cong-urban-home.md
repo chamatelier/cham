@@ -1,7 +1,5 @@
 ---
 title: "Cung cấp hơn +1,000 sản phẩm Décor kiến trúc & Mộc thủ công đa dạng thiết kế"
-client: "Urban Home"
-service: "ARCHITECTURAL DECO"
 status: "Hợp tác cung ứng"
 badge: "CUNG ỨNG"
 origin: "Làng mộc Duyên Thái, Hà Nội"
@@ -13,7 +11,6 @@ tags:
   - "Mộc Duyên Thái"
   - "Nội thất"
 image: "/images/carpentry.webp"
-featured: false
 draft: false
 ---
 

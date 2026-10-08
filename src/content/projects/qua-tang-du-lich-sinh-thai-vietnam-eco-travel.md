@@ -1,7 +1,5 @@
 ---
 title: "Bộ quà tặng du lịch sinh thái & văn phòng thân thiện môi trường từ mây tre đan"
-client: "Vietnam Eco Travel Group"
-service: "TOURISM & COMMERCIAL"
 status: "Dự án hoàn thành"
 badge: "ECO CRAFT"
 origin: "Làng nghề Mây tre đan Phú Vinh"
@@ -13,7 +11,6 @@ tags:
   - "Sinh thái"
   - "Làng nghề"
 image: "/images/cham/basket_hero_card1.webp"
-featured: false
 draft: false
 ---
 

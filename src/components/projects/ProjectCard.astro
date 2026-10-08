@@ -9,17 +9,8 @@ interface Props {
 const { project } = Astro.props;
 const locale = Astro.currentLocale ?? 'vi';
 const projectUrl = getProjectUrl(project.id, project.filePath, locale);
-const {
-	title,
-	description,
-	client,
-	service,
-	status,
-	badge,
-	origin,
-	image,
-	pubDatetime,
-} = project.data;
+const { title, description, status, badge, origin, tags, image, pubDatetime } =
+	project.data;
 
 const dateStr = new Date(pubDatetime).toLocaleDateString(
 	locale === 'en' ? 'en-US' : 'vi-VN',
@@ -67,11 +58,11 @@ const displayBadge = badge || (status ? status.toUpperCase() : 'BESPOKE');
 				class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider gap-2"
 			>
 				<span class="text-[#b45309] font-bold truncate">
-					{service || client || 'VIP CULTURAL GIFTS'}
+					{tags[0] || 'DỰ ÁN'}
 				</span>
-				{(origin || client) && (
+				{origin && (
 					<span class="text-stone-400 font-normal normal-case text-right truncate">
-						{origin || client}
+						{origin}
 					</span>
 				)}
 			</div>

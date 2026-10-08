@@ -53,19 +53,16 @@ content:
     type: collection
     path: src/content/projects
     view:
-      fields: [ title, client, draft, pubDatetime ]
+      fields: [ title, badge, draft, pubDatetime ]
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: client, label: Client, type: string }
-      - { name: service, label: Service, type: string }
-      - { name: status, label: Status, type: string }
       - { name: badge, label: Badge, type: string }
       - { name: origin, label: Origin, type: string }
+      - { name: status, label: Status, type: string }
       - { name: author, label: Author, type: string, default: "Chạm Atelier" }
       - { name: pubDatetime, label: Published Date, type: date, required: true }
       - { name: modDatetime, label: Modified Date, type: date }
       - { name: description, label: Description, type: string, required: true }
-      - { name: featured, label: Featured, type: boolean, default: false }
       - { name: draft, label: Draft, type: boolean, default: false }
       - { name: tags, label: Tags, type: string, list: true, default: ["Dự án"] }
       - { name: image, label: Image, type: image }

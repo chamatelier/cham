@@ -1,7 +1,5 @@
 ---
 title: "Charm - Lacquer: Hộp Sơn Mài Khảm Trai Cao Cấp"
-client: "Heritage Collection Partner"
-service: "VIP CULTURAL GIFTS"
 status: "Đã bàn giao"
 badge: "BESPOKE"
 origin: "Làng nghề Hạ Thái & Chuôn Ngọ, Hà Nội"
@@ -14,7 +12,6 @@ tags:
   - "Quà tặng VIP"
   - "Bespoke"
 image: "/images/charm.webp"
-featured: true
 draft: false
 ---
 

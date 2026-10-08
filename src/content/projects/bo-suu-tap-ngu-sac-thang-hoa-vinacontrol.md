@@ -1,7 +1,5 @@
 ---
 title: "Bespoke Gift Set độc bản 'Ngũ Sắc Thăng Hoa' tôn vinh vẻ đẹp đa chiều của di sản"
-client: "Vinacontrol & Upgrade"
-service: "DIPLOMATIC GIFTS"
 status: "Dự án hoàn thành"
 badge: "BESPOKE"
 origin: "Làng nghề Hạ Thái & Chuôn Ngọ"
@@ -13,7 +11,6 @@ tags:
   - "Ngũ hành"
   - "Khảm trai"
 image: "/images/box.webp"
-featured: true
 draft: false
 ---
 
