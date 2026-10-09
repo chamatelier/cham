@@ -97,11 +97,6 @@ const rssHref = getLocaleUrl('rss.xml', Astro.currentLocale ?? config.site.lang)
 
 		<!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
 		<slot name="head" />
-
-		{site.googleVerification && (
-			<meta name="google-site-verification" content={site.googleVerification} />
-		)}
-
 		<ClientRouter />
 	</head>
 	<body
