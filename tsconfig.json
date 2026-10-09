@@ -3,7 +3,7 @@
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist", "scripts"],
 	"compilerOptions": {
-		"types": ["@types/bun"],
+		"types": ["node"],
 		"paths": {
 			"@/*": ["./src/*"],
 			"@/astro-paper.config": ["./astro-paper.config"]

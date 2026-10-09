@@ -23,7 +23,7 @@ export type Routes = ReturnType<typeof getRoutes>;
  */
 export function getLocaleUrl(
 	path: string = '',
-	locale: string = config.site.lang
+	locale: string = config.site.lang,
 ): string {
 	return getRelativeLocaleUrl(locale, path);
 }

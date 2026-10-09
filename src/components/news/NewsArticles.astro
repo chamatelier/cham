@@ -46,7 +46,9 @@ const categories = [
 				class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
 				id="news-grid"
 			>
-				{sortedPosts.map((post) => <NewsCard {post} />)}
+				{sortedPosts.map((post) => (
+					<NewsCard {post} />
+				))}
 			</div>
 		</>
 	)}
@@ -54,7 +56,9 @@ const categories = [
 	<!-- Empty state if no news matches filter -->
 	<div id="no-news" class="hidden text-center py-16 space-y-3">
 		<p class="text-stone-500 font-serif text-lg">
-			{locale === 'en' ? 'No articles found in this category.' : 'Không có bài viết nào trong chủ đề này.'}
+			{locale === 'en'
+				? 'No articles found in this category.'
+				: 'Không có bài viết nào trong chủ đề này.'}
 		</p>
 		<button
 			type="button"
