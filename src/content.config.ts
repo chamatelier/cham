@@ -50,7 +50,7 @@ const products = defineCollection({
 			origin: z.string().optional(),
 			dimensions: z.string().optional(),
 			sku: z.string().optional(),
-			buyUrl: z.string().url().or(z.string()).optional(),
+			buyUrl: z.url().or(z.string()).optional(),
 			ogImage: image().or(z.string()).optional(),
 			lang: z.enum(['vi', 'en']).optional(),
 			locale: z.enum(['vi', 'en']).optional(),
