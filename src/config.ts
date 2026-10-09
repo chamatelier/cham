@@ -5,7 +5,6 @@
  * apply defaults and expose a fully-resolved config shape (`ResolvedAstroPaperConfig`).
  */
 
-import { PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
 import userConfig from '@/astro-paper.config';
 import type { ResolvedAstroPaperConfig } from './types/config';
 
@@ -18,8 +17,6 @@ const config: ResolvedAstroPaperConfig = {
 		lang: userConfig.site.lang ?? 'vi',
 		timezone: userConfig.site.timezone ?? 'Asia/Ho_Chi_Minh',
 		dir: userConfig.site.dir ?? 'ltr',
-		googleVerification:
-			userConfig.site.googleVerification || PUBLIC_GOOGLE_SITE_VERIFICATION,
 	},
 	posts: {
 		perPage: userConfig.posts?.perPage ?? 4,
