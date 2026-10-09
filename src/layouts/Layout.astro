@@ -27,7 +27,10 @@ const {
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
-const rssHref = getLocaleUrl('rss.xml', Astro.currentLocale ?? config.site.lang);
+const rssHref = getLocaleUrl(
+	'rss.xml',
+	Astro.currentLocale ?? config.site.lang,
+);
 ---
 
 <!doctype html>

@@ -1,0 +1,5 @@
+{
+	"name": "Chạm Atelier - A Touch to Remember",
+	"description": "Website giới thiệu Chạm Atelier - hệ sinh thái sản phẩm thủ công mỹ nghệ, quà tặng doanh nghiệp và văn hóa Việt đương đại.",
+	"capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

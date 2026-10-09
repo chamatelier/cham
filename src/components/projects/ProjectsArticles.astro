@@ -13,7 +13,9 @@ const sortedProjects = getSortedProjects(localeProjects);
 <div class="space-y-10">
 	<div class="border-border flex items-center justify-between border-b pb-4">
 		<h2 class="text-stone-900 font-serif text-2xl font-bold">
-			{locale === 'en' ? 'Featured Projects & Collaborations' : 'Dự án may đo & Hợp tác tiêu biểu'}
+			{locale === 'en'
+				? 'Featured Projects & Collaborations'
+				: 'Dự án may đo & Hợp tác tiêu biểu'}
 		</h2>
 		<span
 			class="text-[#b45309] bg-[#b45309]/10 rounded-lg px-3 py-1 font-semibold text-xs uppercase tracking-wider"
@@ -42,7 +44,9 @@ const sortedProjects = getSortedProjects(localeProjects);
 			class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
 			id="projects-grid"
 		>
-			{sortedProjects.map((project) => <ProjectCard {project} />)}
+			{sortedProjects.map((project) => (
+				<ProjectCard {project} />
+			))}
 		</div>
 	)}
 </div>
