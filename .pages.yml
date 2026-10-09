@@ -7,10 +7,11 @@ content:
     type: collection
     path: src/content/posts
     view:
-      fields: [ title, draft, pubDatetime ]
+      fields: [ title, lang, draft, pubDatetime ]
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: author, label: Author, type: string, default: "chammer" }
+      - { name: lang, label: Language, type: select, options: [vi, en], default: vi }
+      - { name: author, label: Author, type: string, default: "Chạm Atelier" }
       - { name: pubDatetime, label: Published Date, type: date, required: true }
       - { name: modDatetime, label: Modified Date, type: date }
       - { name: description, label: Description, type: string, required: true }
@@ -29,12 +30,13 @@ content:
     type: collection
     path: src/content/products
     view:
-      fields: [ title, price, category, featured, draft ]
+      fields: [ title, lang, price, category, featured, draft ]
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - { name: lang, label: Language, type: select, options: [vi, en], default: vi }
       - { name: description, label: Description, type: string, required: true }
       - { name: pubDatetime, label: Published Date, type: date, required: true }
-      - { name: price, label: Price, type: string, required: true }
+      - { name: price, label: Price, type: string }
       - { name: originalPrice, label: Original Price, type: string }
       - { name: category, label: Category, type: string }
       - { name: badge, label: Badge, type: string }
@@ -42,6 +44,8 @@ content:
       - { name: draft, label: Draft, type: boolean, default: false }
       - { name: tags, label: Tags, type: string, list: true }
       - { name: image, label: Image, type: image }
+      - { name: gallery, label: Gallery, type: image, list: true }
+      - { name: ogImage, label: OG Image, type: image }
       - { name: material, label: Material, type: string }
       - { name: origin, label: Origin, type: string }
       - { name: dimensions, label: Dimensions, type: string }
@@ -54,9 +58,10 @@ content:
     type: collection
     path: src/content/projects
     view:
-      fields: [ title, badge, draft, pubDatetime ]
+      fields: [ title, lang, badge, draft, pubDatetime ]
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - { name: lang, label: Language, type: select, options: [vi, en], default: vi }
       - { name: badge, label: Badge, type: string }
       - { name: origin, label: Origin, type: string }
       - { name: status, label: Status, type: string }
@@ -72,4 +77,3 @@ content:
       - { name: hideEditPost, label: Hide Edit Post, type: boolean }
       - { name: timezone, label: Timezone, type: string }
       - { name: body, label: Body, type: rich-text }
-
