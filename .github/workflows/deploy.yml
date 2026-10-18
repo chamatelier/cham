@@ -40,7 +40,7 @@ jobs:
 
       - name: Publish to Cloudflare Pages
         if: github.event_name != 'pull_request'
-        run: bunx wrangler pages deploy dist --project-name=cham
+        run: bunx wrangler pages deploy dist --project-name=chamatelier
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
