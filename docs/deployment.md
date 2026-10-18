@@ -18,7 +18,7 @@ Configures project name and output directory:
 2. `.env` (ignored in git):
 Contains your Cloudflare Account ID:
 ```env
-CLOUDFLARE_ACCOUNT_ID=77999a6adf8623a938a76b5217525680
+CLOUDFLARE_ACCOUNT_ID=739a984a1f583f913db7b92c12f076dc
 ```
 
 ### Commands
@@ -29,7 +29,7 @@ bun run deploy
 
 # Or run directly:
 rm -rf dist && bun run build
-CLOUDFLARE_ACCOUNT_ID=77999a6adf8623a938a76b5217525680 bunx wrangler pages deploy
+CLOUDFLARE_ACCOUNT_ID=739a984a1f583f913db7b92c12f076dc bunx wrangler pages deploy
 ```
 
 ## Notes
