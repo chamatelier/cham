@@ -42,8 +42,8 @@ export const vi: UIStrings = {
 		recentPosts: 'Bài viết gần đây',
 		allPosts: 'Tất cả bài viết',
 		tagline: '✦ A Touch to Remember ✦',
-		heroTitle1: 'Nghệ thuật',
-		heroTitle2: 'thủ công tinh hoa',
+		heroTitle1: 'Nghệ Thuật',
+		heroTitle2: 'Thủ Công Tinh Hoa',
 		heroDesc:
 			'Từ thiết kế sáng tạo, in ấn cao cấp đến hệ sinh thái sản phẩm thủ công mang tinh thần Việt đương đại.',
 		exploreCollection: 'Khám phá bộ sưu tập',
