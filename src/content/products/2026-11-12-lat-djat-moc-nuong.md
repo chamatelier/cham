@@ -47,8 +47,8 @@ Ghi điểm tuyệt đối với đối tác, cấp trên qua thiết kế hộp
 
 
 |  |
-| ------------------------------------------------------- |
-| Chất liệu: Gỗ + sơn mài truyền thống Kèm hộp gỗ lót lụa |
+| --------------------------------------------------------- |
+| Chất liệu: Gỗ + sơn mài truyền thống - Kèm hộp gỗ lót lụa |
 
 
 ### **Đơn giá theo số lượng ( chưa gồm VAT )**
