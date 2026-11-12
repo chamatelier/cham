@@ -9,7 +9,7 @@ export const PROJECTS_PATH = 'src/content/projects';
 
 const posts = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.md', base: `./${BLOG_PATH}` }),
-	schema: ({ image }) =>
+	schema: () =>
 		z.object({
 			author: z.string().default(config.site.author),
 			pubDatetime: z.date(),
@@ -18,7 +18,7 @@ const posts = defineCollection({
 			featured: z.boolean().optional(),
 			draft: z.boolean().optional(),
 			tags: z.array(z.string()).default(['others']),
-			ogImage: image().or(z.string()).optional(),
+			ogImage: z.string().optional(),
 			image: z.string().optional(),
 			description: z.string(),
 			canonicalURL: z.string().optional(),
@@ -31,7 +31,7 @@ const posts = defineCollection({
 
 const products = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.md', base: `./${PRODUCTS_PATH}` }),
-	schema: ({ image }) =>
+	schema: () =>
 		z.object({
 			title: z.string(),
 			description: z.string(),
@@ -51,7 +51,7 @@ const products = defineCollection({
 			dimensions: z.string().optional(),
 			sku: z.string().optional(),
 			buyUrl: z.url().or(z.string()).optional(),
-			ogImage: image().or(z.string()).optional(),
+			ogImage: z.string().optional(),
 			lang: z.enum(['vi', 'en']).optional(),
 			locale: z.enum(['vi', 'en']).optional(),
 		}),
@@ -59,7 +59,7 @@ const products = defineCollection({
 
 const projects = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.md', base: `./${PROJECTS_PATH}` }),
-	schema: ({ image }) =>
+	schema: () =>
 		z.object({
 			title: z.string(),
 			description: z.string(),
@@ -72,7 +72,7 @@ const projects = defineCollection({
 			draft: z.boolean().optional().default(false),
 			tags: z.array(z.string()).default(['Dự án']),
 			image: z.string().optional(),
-			ogImage: image().or(z.string()).optional(),
+			ogImage: z.string().optional(),
 			canonicalURL: z.string().optional(),
 			hideEditPost: z.boolean().optional(),
 			timezone: z.string().optional(),
