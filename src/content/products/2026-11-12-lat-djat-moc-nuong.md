@@ -5,6 +5,7 @@ description: Lật đật Mộc Nương – nét duyên dáng của hình tượ
 pubDatetime: 2026-11-12
 price: 1.400.000
 originalPrice: 1.400.000
+category: VIP Cultural Gifts
 badge: New
 featured: true
 draft: false
