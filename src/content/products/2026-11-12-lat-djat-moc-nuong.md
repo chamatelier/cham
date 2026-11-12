@@ -45,6 +45,12 @@ Mang hơi thở an yên của nghệ thuật thiền tịnh, vật phẩm giúp 
 
 Ghi điểm tuyệt đối với đối tác, cấp trên qua thiết kế hộp cứng cao cấp đi kèm thiệp ép kim tinh tế, sang trọng.
 
+
+|  |
+| ------------------------------------------------------- |
+| Chất liệu: Gỗ + sơn mài truyền thống Kèm hộp gỗ lót lụa |
+
+
 ### **Đơn giá theo số lượng ( chưa gồm VAT )**
 
 **Số lượng từ 0-4: 1.400.000 vnđ**
