@@ -44,3 +44,12 @@ Mang hơi thở an yên của nghệ thuật thiền tịnh, vật phẩm giúp 
 ### Tặng phẩm ngoại giao
 
 Ghi điểm tuyệt đối với đối tác, cấp trên qua thiết kế hộp cứng cao cấp đi kèm thiệp ép kim tinh tế, sang trọng.
+
+### **Đơn giá theo số lượng ( chưa gồm VAT )**
+
+**Số lượng từ 0-4: 1.400.000 vnđ**
+
+**Số lượng từ 4-21: 910.000 vnđ**
+
+**Số lượng từ 22: 700.000 vnđ**
+
