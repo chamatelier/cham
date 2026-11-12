@@ -4,7 +4,7 @@ description: Lật đật Mộc Nương – nét duyên dáng của hình tượ
   tinh thần lạc quan và sự cân bằng trong cuộc sống
 pubDatetime: 2026-11-12
 price: 1.400.000
-category: Wooden Decor
+originalPrice: 1.400.000
 badge: New
 featured: true
 draft: false
