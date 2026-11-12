@@ -25,22 +25,22 @@ dimensions: 15x9 cm
 sku: Cham-D01
 buyUrl: https://www.facebook.com/chamatelier
 ---
-LẬT ĐẬT MỘC NƯƠNG - KHÔNG CHỈ LÀ VẬT PHẨM, ĐÓ LÀ KHÍ CHẤT & BẢN LĨNH!
+## LẬT ĐẬT MỘC NƯƠNG - KHÔNG CHỈ LÀ VẬT PHẨM, ĐÓ LÀ KHÍ CHẤT & BẢN LĨNH!
 
 Vượt lên trên một món đồ trang trí, Lật đật Mộc Nương từ thương hiệu Chạm là một kiệt tác sơn mài độc bản, mang đến những giá trị sâu sắc cho người sở hữu:
 
-![🏔️](https://static.xx.fbcdn.net/images/emoji.php/v9/t5b/1/16/1f3d4.png)
+### Bản lĩnh lãnh đạo
 
- Bản lĩnh lãnh đạo: Luôn tự cân bằng và đứng vững sau mọi dao động, vật phẩm là báu vật truyền động lực, nhắc nhở triết lý "vững vàng trước giông bão" trên thương trường.
+ Luôn tự cân bằng và đứng vững sau mọi dao động, vật phẩm là báu vật truyền động lực, nhắc nhở triết lý "vững vàng trước giông bão" trên thương trường.
 
-![✨](https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png)
+### Thẩm mỹ độc bản
 
- Thẩm mỹ độc bản: Bề mặt sơn mài bóng bẩy như gương được chế tác thủ công tỉ mỉ. Đặt Mộc Nương trên bàn làm việc là cách tinh tế để nâng tầm không gian và khẳng định vị thế.
+Bề mặt sơn mài bóng bẩy như gương được chế tác thủ công tỉ mỉ. Đặt Mộc Nương trên bàn làm việc là cách tinh tế để nâng tầm không gian và khẳng định vị thế.
 
-![🌿](https://static.xx.fbcdn.net/images/emoji.php/v9/t1e/1/16/1f33f.png)
+### Tĩnh tại thân tâm
 
- Tĩnh tại thân tâm: Mang hơi thở an yên của nghệ thuật thiền tịnh, vật phẩm giúp xoa dịu tinh thần, thu hút năng lượng tích cực và may mắn.
+Mang hơi thở an yên của nghệ thuật thiền tịnh, vật phẩm giúp xoa dịu tinh thần, thu hút năng lượng tích cực và may mắn.
 
-![🎁](https://static.xx.fbcdn.net/images/emoji.php/v9/t84/1/16/1f381.png)
+### Tặng phẩm ngoại giao
 
- Tặng phẩm ngoại giao: Ghi điểm tuyệt đối với đối tác, cấp trên qua thiết kế hộp cứng cao cấp đi kèm thiệp ép kim tinh tế, sang trọng.
+Ghi điểm tuyệt đối với đối tác, cấp trên qua thiết kế hộp cứng cao cấp đi kèm thiệp ép kim tinh tế, sang trọng.
