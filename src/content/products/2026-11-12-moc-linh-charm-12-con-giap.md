@@ -1,6 +1,6 @@
 ---
 title: Mộc Linh - Charm 12 con giáp
-description: ấy cảm hứng từ triết lý ấy, Bộ sưu tập Charm 12 Con Giáp MỘC LINH
+description: Lấy cảm hứng từ triết lý ấy, Bộ sưu tập Charm 12 Con Giáp MỘC LINH
   chính thức ra mắt — một bản giao hưởng giữa chất mộc mạc, tĩnh tại của GỖ TỰ
   NHIÊN và sự rực rỡ, phồn hoa của SƠN MÀI truyền thống.
 pubDatetime: 2026-11-12
