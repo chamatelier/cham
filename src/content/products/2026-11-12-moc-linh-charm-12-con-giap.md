@@ -49,6 +49,8 @@ Từng chiếc charm Mộc Linh được thắt nút cát tường, đặt chỉ
 
 Khước từ những chạm trổ rườm rà, Mộc Linh được tái hiện qua lăng kính đồ họa Tối giản (Minimalism) và nghệ thuật nét thanh (Line-art). Những đường nét vàng kim điểm xuyết trên nền vân gỗ trầm ấm chỉ phác họa đúng cái "Thần" của từng linh vật – đôi mắt oai phong của Dần, dáng vẻ uyển chuyển của Tỵ hay sự bứt phá của Ngọ. Ít chi tiết hơn, để nhường chỗ cho trí tưởng tượng và sự tĩnh tại của tâm trí lên ngôi.
 
+> ***Chạm nhận đặt đơn thiết kế theo yêu cầu của khách hàng - Vui lòng liên hệ để được tư vấn kĩ hơn sản phẩm độc bản thiết kế riêng***
+
 ### **Đơn giá theo số lượng ( chưa gồm VAT )**
 
 Số lượng từ 10: 550.000 vnđ
