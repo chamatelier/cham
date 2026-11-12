@@ -10,13 +10,22 @@ category: Wooden Decor
 badge: New
 featured: true
 draft: false
+tags:
+  - Wooden Decor
+image: /Untitled-1.jpg
+gallery:
+  - /838881848_122243171036051674_2849076520473376857_n.jpg
+  - /836668480_122243171042051674_4979767017338547925_n.jpg
+  - /839726990_122243171006051674_6737246495837784686_n.jpg
+  - /838047060_122243171054051674_7382439964049323224_n.jpg
+ogImage: /841232204_122243261552051674_3335406219437423162_n.jpg
 material: "Gỗ tự nhiên "
 origin: Xưởng Mộc Duyên Thái, Thường Tín, Hà Nội
 dimensions: 20x30cm
 sku: Cham-D05
 buyUrl: https://www.facebook.com/chamatelier
 ---
-## BST KHAY TRÀ SƠN MÀI: ĐƯA CẢ KHU VƯỜN RỰC RỠ VÀO TỪNG NẾP NHÀ 
+## BST KHAY TRÀ SƠN MÀI: ĐƯA CẢ KHU VƯỜN RỰC RỠ VÀO TỪNG NẾP NHÀ
 
 Sự kết hợp tinh tế giữa nghệ thuật thủ công mang đậm tính di sản và lăng kính thẩm mỹ đương đại đã tạo nên những dải màu sống động, chân thực. 
 
