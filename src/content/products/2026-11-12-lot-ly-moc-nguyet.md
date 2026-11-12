@@ -41,9 +41,11 @@ Chịu nhiệt bền bỉ – Chống thấm hoàn hảo: Bảo vệ mặt bàn 
 
 Kích thước chuẩn chỉnh – Sắc loang độc bản: Thông số 10cm x 1.2cm vừa vặn. Hiệu ứng tạo màu thủ công đảm bảo tính độc bản – không có chiếc thứ hai giống hệt của bạn.
 
-### Dấu ấn thương hiệu:
+### Dấu ấn thương hiệu
 
 Chạm Atelier hỗ trợ thiết kế và in/khắc logo doanh nghiệp tinh tế lên từng sản phẩm, biến mỗi chiếc lót ly thành một đại sứ thương hiệu thầm lặng nhưng đầy sức nặng.
+
+> ***Chạm nhận đặt đơn thiết kế theo yêu cầu của khách hàng - Vui lòng liên hệ để được tư vấn kĩ hơn sản phẩm độc bản thiết kế riêng***
 
 ### **Đơn giá theo số lượng ( chưa gồm VAT )**
 
