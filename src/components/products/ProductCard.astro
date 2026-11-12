@@ -21,6 +21,9 @@ const {
 	origin,
 	buyUrl,
 } = product.data;
+
+// Khong hien nhan danh muc neu la "Tat ca" / "All"
+const showCategory = category && !['Tất cả', 'All'].includes(category);
 ---
 
 <article
@@ -30,7 +33,7 @@ const {
 	<!-- Product Image with Badge & Hover zoom -->
 	<a
 		href={productUrl}
-		class="relative w-full aspect-[4/3] overflow-hidden bg-stone-50 block"
+		class="relative w-full aspect-square overflow-hidden bg-stone-50 block"
 	>
 		{badge && (
 			<span class="absolute top-3.5 left-3.5 z-10 bg-[#b45309] text-white text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
@@ -41,7 +44,7 @@ const {
 			<img
 				src={image}
 				alt={title}
-				class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+				class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
 				loading="lazy"
 			/>
 		) : (
@@ -57,7 +60,7 @@ const {
 			<div
 				class="flex items-center justify-between text-xs font-semibold text-[#b45309] uppercase tracking-wider"
 			>
-				<span>{category}</span>
+				{showCategory && <span>{category}</span>}
 				{origin && (
 					<span class="text-stone-400 font-normal normal-case">{origin}</span>
 				)}
@@ -93,7 +96,7 @@ const {
 				<span class="text-lg font-bold text-stone-950">
 					{price || 'Liên hệ'}
 				</span>
-				{originalPrice && (
+				{originalPrice && originalPrice !== price && (
 					<span class="text-xs text-stone-400 line-through">
 						{originalPrice}
 					</span>
