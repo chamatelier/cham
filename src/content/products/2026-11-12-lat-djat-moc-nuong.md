@@ -6,8 +6,8 @@ pubDatetime: 2026-11-12
 price: 1.400.000
 category: Wooden Decor
 badge: New
-featured: false
-draft: true
+featured: true
+draft: false
 tags:
   - VIP Cultural Gifts
 image: /841208992_122243450426051674_4852883844859225962_n.jpg
