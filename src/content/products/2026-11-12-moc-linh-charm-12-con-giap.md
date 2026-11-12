@@ -4,8 +4,8 @@ description: ấy cảm hứng từ triết lý ấy, Bộ sưu tập Charm 12 C
   chính thức ra mắt — một bản giao hưởng giữa chất mộc mạc, tĩnh tại của GỖ TỰ
   NHIÊN và sự rực rỡ, phồn hoa của SƠN MÀI truyền thống.
 pubDatetime: 2026-11-12
-price: "550000"
-originalPrice: "550000"
+price: "550.000"
+originalPrice: "550.000"
 category: VIP Cultural Gifts
 badge: New
 featured: true
