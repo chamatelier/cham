@@ -42,11 +42,15 @@ const {
 	dimensions,
 	sku,
 	image,
+	gallery,
 	tags,
 	buyUrl,
 } = product.data;
 
 const { Content } = await render(product);
+
+// Danh sach anh: anh chinh + gallery (bo anh trung)
+const galleryImages = [...new Set([image, ...(gallery ?? [])].filter(Boolean))] as string[];
 
 // Other related products
 const allProducts = await getCollection('products', ({ data }) => !data.draft);
@@ -89,10 +93,10 @@ const relatedProducts = allProducts
 			<div
 				class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
 			>
-				<!-- Image Gallery Preview -->
-				<div class="lg:col-span-6 space-y-4">
+				<!-- Image Gallery -->
+				<div class="lg:col-span-6 space-y-4" data-product-gallery>
 					<div
-						class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-sm"
+						class="relative w-full aspect-square rounded-3xl overflow-hidden bg-stone-50 border border-stone-200 shadow-sm"
 					>
 						{badge && (
 							<span class="absolute top-4 left-4 z-10 bg-[#b45309] text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-md">
@@ -100,13 +104,39 @@ const relatedProducts = allProducts
 							</span>
 						)}
 						{image ? (
-							<img src={image} alt={title} class="w-full h-full object-cover" />
+							<img
+								data-gallery-main
+								src={image}
+								alt={title}
+								class="w-full h-full object-contain"
+							/>
 						) : (
 							<div class="w-full h-full flex items-center justify-center text-stone-400">
 								Chạm Atelier
 							</div>
 						)}
 					</div>
+
+					{galleryImages.length > 1 && (
+						<div class="grid grid-cols-4 sm:grid-cols-5 gap-3">
+							{galleryImages.map((src, i) => (
+								<button
+									type="button"
+									data-gallery-thumb
+									data-src={src}
+									aria-label={`${title} ${i + 1}`}
+									class={`aspect-square rounded-xl overflow-hidden border-2 bg-stone-50 transition-colors cursor-pointer ${i === 0 ? 'border-[#b45309]' : 'border-stone-200 hover:border-stone-400'}`}
+								>
+									<img
+										src={src}
+										alt={`${title} ${i + 1}`}
+										loading="lazy"
+										class="w-full h-full object-cover"
+									/>
+								</button>
+							))}
+						</div>
+					)}
 				</div>
 
 				<!-- Product Key Info & Order Action -->
@@ -129,7 +159,7 @@ const relatedProducts = allProducts
 						<span class="text-3xl font-bold text-stone-950">
 							{price || 'Liên hệ đặt hàng'}
 						</span>
-						{originalPrice && (
+						{originalPrice && originalPrice !== price && (
 							<span class="text-base text-stone-400 line-through">
 								{originalPrice}
 							</span>
@@ -186,3 +216,20 @@ const relatedProducts = allProducts
 
 	<Footer />
 </Layout>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-product-gallery]').forEach((root) => {
+		const main = root.querySelector<HTMLImageElement>('[data-gallery-main]');
+		const thumbs = root.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
+		thumbs.forEach((thumb) => {
+			thumb.addEventListener('click', () => {
+				if (main && thumb.dataset.src) main.src = thumb.dataset.src;
+				thumbs.forEach((t) => {
+					const active = t === thumb;
+					t.classList.toggle('border-[#b45309]', active);
+					t.classList.toggle('border-stone-200', !active);
+				});
+			});
+		});
+	});
+</script>
