@@ -7,8 +7,8 @@ price: "0"
 originalPrice: "0"
 category: Wooden Decor
 badge: New
-featured: true
-draft: false
+featured: false
+draft: true
 tags:
   - Gỗ tự nhiên
   - Duyên Thái
