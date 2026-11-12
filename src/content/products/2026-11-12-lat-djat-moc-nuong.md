@@ -52,6 +52,8 @@ Ghi điểm tuyệt đối với đối tác, cấp trên qua thiết kế hộp
 | Chất liệu: Gỗ + sơn mài truyền thống - Kèm hộp gỗ lót lụa |
 
 
+> ***Chạm nhận đặt đơn thiết kế theo yêu cầu của khách hàng - Vui lòng liên hệ để được tư vấn kĩ hơn sản phẩm độc bản thiết kế riêng***
+
 ### **Đơn giá theo số lượng ( chưa gồm VAT )**
 
 **Số lượng từ 0-4: 1.400.000 vnđ**
