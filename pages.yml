@@ -1,0 +1,79 @@
+media:
+  input: public
+  output: /
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/content/posts
+    view:
+      fields: [ title, lang, draft, pubDatetime ]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: lang, label: Language, type: select, options: { values: [ { value: vi, label: "Tiếng Việt (vi)" }, { value: en, label: "English (en)" } ] }, default: vi }
+      - { name: author, label: Author, type: string, default: "Chạm Atelier" }
+      - { name: pubDatetime, label: Published Date, type: date, required: true }
+      - { name: modDatetime, label: Modified Date, type: date }
+      - { name: description, label: Description, type: string, required: true }
+      - { name: featured, label: Featured, type: boolean, default: false }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: tags, label: Tags, type: string, list: true, default: ["others"] }
+      - { name: image, label: Image, type: image }
+      - { name: ogImage, label: OG Image, type: image }
+      - { name: canonicalURL, label: Canonical URL, type: string }
+      - { name: hideEditPost, label: Hide Edit Post, type: boolean }
+      - { name: timezone, label: Timezone, type: string }
+      - { name: body, label: Body, type: rich-text }
+
+  - name: products
+    label: Products
+    type: collection
+    path: src/content/products
+    view:
+      fields: [ title, lang, price, category, featured, draft ]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: lang, label: Language, type: select, options: { values: [ { value: vi, label: "Tiếng Việt (vi)" }, { value: en, label: "English (en)" } ] }, default: vi }
+      - { name: description, label: Description, type: string, required: true }
+      - { name: pubDatetime, label: Published Date, type: date, required: true }
+      - { name: price, label: Price, type: string }
+      - { name: originalPrice, label: Original Price, type: string }
+      - { name: category, label: Category, type: string }
+      - { name: badge, label: Badge, type: string }
+      - { name: featured, label: Featured, type: boolean, default: false }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: image, label: Image, type: image }
+      - { name: gallery, label: Gallery, type: image, list: true }
+      - { name: ogImage, label: OG Image, type: image }
+      - { name: material, label: Material, type: string }
+      - { name: origin, label: Origin, type: string }
+      - { name: dimensions, label: Dimensions, type: string }
+      - { name: sku, label: SKU, type: string }
+      - { name: buyUrl, label: Buy URL, type: string }
+      - { name: body, label: Body, type: rich-text }
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    view:
+      fields: [ title, lang, badge, draft, pubDatetime ]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: lang, label: Language, type: select, options: { values: [ { value: vi, label: "Tiếng Việt (vi)" }, { value: en, label: "English (en)" } ] }, default: vi }
+      - { name: badge, label: Badge, type: string }
+      - { name: origin, label: Origin, type: string }
+      - { name: status, label: Status, type: string }
+      - { name: author, label: Author, type: string, default: "Chạm Atelier" }
+      - { name: pubDatetime, label: Published Date, type: date, required: true }
+      - { name: modDatetime, label: Modified Date, type: date }
+      - { name: description, label: Description, type: string, required: true }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: tags, label: Tags, type: string, list: true, default: ["Dự án"] }
+      - { name: image, label: Image, type: image }
+      - { name: ogImage, label: OG Image, type: image }
+      - { name: canonicalURL, label: Canonical URL, type: string }
+      - { name: hideEditPost, label: Hide Edit Post, type: boolean }
+      - { name: timezone, label: Timezone, type: string }
+      - { name: body, label: Body, type: rich-text }
